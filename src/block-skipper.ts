@@ -1,4 +1,11 @@
 import { blockSkipper } from './projects'
+import { mountSound, playCue } from './sound'
+
+mountSound()
+const header = document.querySelector('header')!
+const updateHeader = () => header.classList.toggle('scrolled', scrollY > 32)
+window.addEventListener('scroll', updateHeader, { passive: true })
+updateHeader()
 
 const play = document.querySelector<HTMLAnchorElement>('.play')!
 play.href = blockSkipper.demoUrl
@@ -10,6 +17,7 @@ const [previous, next] = viewer.querySelectorAll('div button')
 let current = 0
 
 function showPoster(index: number) {
+  if (viewer.open) playCue('filter')
   current = (index + posters.length) % posters.length
   const poster = posters[current]
   image.src = new URL(poster.dataset.full!, poster.src).href
@@ -63,6 +71,7 @@ const cells = [...rows.join('')].map((value, index) => {
 })
 place.onclick = () => {
   const filled = board.classList.toggle('filled')
+  playCue(filled ? 'blocks' : 'close')
   place.textContent = filled ? '重置示例' : '放入方块'
   // Both lines must be evaluated before changing any tile.
   const hits = new Set<number>()

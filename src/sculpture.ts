@@ -2,6 +2,7 @@ import * as T from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js'
 import studio from './studio.glsl?raw'
+import { playCue } from './sound'
 
 const vertex = `
 varying vec3 norm;
@@ -168,6 +169,7 @@ export function createSculpture(host:HTMLElement) {
   }
   function release(e:PointerEvent){
     if(!e.isPrimary)return
+    if(dragging && e.type==='pointerup')playCue('glass')
     touchStart=undefined
     if(host.hasPointerCapture(e.pointerId))host.releasePointerCapture(e.pointerId)
     dragging=undefined

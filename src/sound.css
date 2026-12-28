@@ -1,0 +1,133 @@
+/* The same small transport is mounted next to the mark or the game back link. */
+.aud-dock {
+  --aud-color: var(--sound-accent, #6be7ff);
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: 44px;
+  margin: 0 auto 0 clamp(15px, 1.85vw, 34px);
+  pointer-events: auto;
+  color: inherit;
+  text-shadow: none;
+  z-index: 2;
+}
+.aud-dock::before {
+  content: "";
+  position: absolute;
+  inset: 4px 0;
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-radius: 24px;
+  background: color-mix(in srgb, currentColor 4%, transparent);
+  transition: border-color .22s;
+  pointer-events: none;
+}
+.aud-dock:focus-within::before, .aud-dock:hover::before {border-color:currentColor}
+.aud-dock button {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 44px;
+  height: 44px;
+  min-height: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: color .2s;
+}
+.aud-dock :is(button,input):focus-visible {outline:2px solid var(--aud-color);outline-offset:0;box-shadow:none}
+.aud-dock button:active {scale:.93}
+.aud-dock .aud-more {width:34px;padding-right:4px}
+.aud-more::before {content:"";position:absolute;left:0;height:14px;border-left:1px solid currentColor;opacity:.25}
+.aud-dock .aud-more[aria-expanded=true] svg {transform:rotate(180deg)}
+.aud-dock button svg {
+  height:18px;width:18px;fill:none;stroke:currentColor;stroke-width:1.7;
+  stroke-linecap:round;stroke-linejoin:round;transition:transform .2s;
+}
+.aud-wave {height:20px;display:flex;align-items:center;gap:2.5px}
+.aud-wave i {height:6px;width:2px;background:currentColor;border-radius:4px}
+.aud-wave i:nth-child(2) {height:13px;animation-delay:-.48s}
+.aud-wave i:nth-child(3) {height:18px;animation-delay:-.2s}
+.aud-wave i:nth-child(4) {height:10px;animation-delay:-.61s}
+.aud-wave i:nth-child(5) {height:8px;animation-delay:-.34s}
+.aud-dock[data-state=playing] .aud-wave {color:var(--aud-color)}
+@media(prefers-reduced-motion:no-preference) {
+  .aud-dock[data-state=playing] i {animation-name:aud-pulse;animation-duration:.74s;animation-iteration-count:infinite;animation-direction:alternate;animation-timing-function:ease-in-out}
+}
+@keyframes aud-pulse {0%{scale:1 .4} 60%{scale:1 1.07} 100%{scale:1 .72}}
+.aud-dock:not([data-state=muted]) .aud-power svg, .aud-dock[data-state=muted] .aud-wave,
+.aud-power .aud-on, .aud-channel button[aria-pressed=true] .aud-on,
+.aud-channel button[aria-pressed=false] .aud-off, #aud-mixer[hidden] {display:none}
+#aud-mixer {
+  --aud-color:#6be7ff;
+  color-scheme:dark;
+  position:absolute;
+  top:calc(100% + 6px);
+  width:min(272px,calc(100vw - 24px));
+  max-height:calc(100dvh - 76px);
+  overflow:auto;
+  background:linear-gradient(135deg,#1b202bf7,#0c0f16f7);
+  backdrop-filter:blur(20px);
+  border:1px solid #ffffff2e;
+  box-shadow:0 16px 46px #0005;
+  color:#fbf8f2;
+  padding:17px 20px 10px;
+  border-radius:18px;
+  font:500 14px/1.4 'Helvetica Neue',Arial,'PingFang SC','Microsoft YaHei',sans-serif;
+  letter-spacing:normal;
+  text-align:left;
+}
+.aud-title {display:flex;align-items:baseline;gap:9px;font-size:17px;font-weight:650;border-bottom:1px solid #ffffff21;padding-bottom:12px}
+.aud-title span {font-size:14px;color:#a6adba;font-weight:400}
+.aud-channel {display:grid;grid-template-columns:31px 1fr auto;align-items:center;margin-top:12px}
+.aud-channel label {grid-column:1/3}
+.aud-channel span {color:#ccd2dd;font-size:13px;font-variant-numeric:tabular-nums}
+.aud-channel button {width:38px;height:38px;margin-left:-9px;color:var(--aud-color)}
+.aud-channel button[aria-pressed=true] {color:#929aaa}
+.aud-channel input {
+  grid-column:2/4;
+  appearance:none;
+  width:100%;
+  min-width:0;
+  margin:0;
+  padding:0;
+  height:34px;
+  border:0;
+  cursor:pointer;
+  touch-action:pan-y;
+  background:linear-gradient(to right,#bcedfc var(--aud-level),#3b414d var(--aud-level)) 0 center/100% 3px no-repeat;
+}
+.aud-channel input::-webkit-slider-thumb {appearance:none;width:14px;height:14px;background:#fbf8f2;border-radius:50%}
+.aud-channel input::-moz-range-thumb {border:0;width:14px;height:14px;background:#fbf8f2;border-radius:50%}
+dialog .aud-dock {
+  --aud-color:#6be7ff;
+  position:fixed;
+  top:max(8px,env(safe-area-inset-top));
+  left:max(12px,env(safe-area-inset-left));
+  margin:0;
+  color:white;
+}
+dialog .aud-dock::before {background:#0d1019d9}
+@media(max-width:960px){
+  .aud-dock {margin-left:12px}
+  .aud-dock .aud-power {width:38px}
+  .aud-dock .aud-more {width:30px;padding-right:2px}
+  .aud-dock::before {inset-block:5px}
+  .aud-wave {gap:2px}
+}
+@media(max-width:410px) {
+  .aud-dock {margin-left:7px}
+}
+/* Keep the existing return link as an arrow on compact game toolbars. */
+@media(max-width:465px) {
+  body header .back:has(+ .aud-dock) {
+    width:30px;height:44px;flex:none;gap:0;font-size:0;
+  }
+  body header .back:has(+ .aud-dock) strong {font-size:0;letter-spacing:0}
+  body header .back:has(+ .aud-dock) svg {height:22px;width:22px;flex:none}
+}

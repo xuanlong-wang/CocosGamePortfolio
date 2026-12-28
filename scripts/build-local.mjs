@@ -19,6 +19,8 @@ for (const page of pages) {
     base: './',
     build: {
       target: 'es2022',
+      // The Web Audio decoder can't fetch neighbouring file:// resources.
+      assetsInlineLimit: path => path.endsWith('.mp3') ? true : undefined,
       outDir: 'preview',
       emptyOutDir: first,
       copyPublicDir: first,

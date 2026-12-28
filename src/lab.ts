@@ -1,11 +1,13 @@
 import './lab.css'
 import { projects } from './projects'
+import { playCue, type Cue } from './sound'
 import {
   completedLines, flight, pad, pitch, reserveBlocks, roadY, solveArrows, towerPlacement,
 } from './lab-rules'
 
 interface Demo {
   id: string
+  cue: Cue
   topic: string
   stack: string
   question: [string, string]
@@ -19,7 +21,7 @@ interface Demo {
 
 const demos: Demo[] = [
   {
-    id: 'block-skipper', topic: '交叉消除', stack: 'Swift',
+    id: 'block-skipper', cue: 'blocks', topic: '交叉消除', stack: 'Swift',
     question: ['同时消掉两条线，', '交点算几次？'],
     description: '第 6 行和第 4 列只差同一个格子。补上方块，看看游戏如何处理重叠的部分。',
     action: '放入方块 ↘', reset: '重置棋盘 ↺',
@@ -28,7 +30,7 @@ const demos: Demo[] = [
     render: drawBoard,
   },
   {
-    id: 'mobile-match3', topic: '关卡求解', stack: 'Cocos Creator',
+    id: 'mobile-match3', cue: 'arrow', topic: '关卡求解', stack: 'Cocos Creator',
     question: ['三支箭头，', '谁能先离场？'],
     description: '三支箭头共用一条出口。最右边的先移走，下一支才有通道。',
     action: '逐步求解 →', reset: '重新排列 ↺',
@@ -37,7 +39,7 @@ const demos: Demo[] = [
     render: drawArrows,
   },
   {
-    id: 'twigspan-ants', topic: '工蚁调度', stack: 'Swift',
+    id: 'twigspan-ants', cue: 'wood', topic: '工蚁调度', stack: 'Swift',
     question: ['两只工蚁，', '会抢同一块吗？'],
     description: '两只工蚁同时出发。先为第一只预留最近的目标，再看看第二只会怎么选。',
     action: '分配目标 →', reset: '重新分配 ↺',
@@ -46,7 +48,7 @@ const demos: Demo[] = [
     render: drawAnts,
   },
   {
-    id: 'block-isle', topic: '航线判定', stack: 'Cocos Creator',
+    id: 'block-isle', cue: 'cards', topic: '航线判定', stack: 'Cocos Creator',
     question: ['三滴燃油，', '直飞还是绕飞？'],
     description: '第 30 关已找到两封信并接满五张牌。试试经过风车岛，比较两种路线的消耗。',
     action: '切换绕飞 →', reset: '切换直飞 ↺',
@@ -55,7 +57,7 @@ const demos: Demo[] = [
     render: drawFlight,
   },
   {
-    id: 'zombie-cleanup', topic: '炮塔选址', stack: 'Android + Cocos',
+    id: 'zombie-cleanup', cue: 'tactics', topic: '炮塔选址', stack: 'Android + Cocos',
     question: ['这座炮塔，', '为什么不能建？'],
     description: '运输车还要穿过这条路。把炮塔向上移三格，看看同一座炮塔在哪儿能建。',
     action: '上移三格 ↑', reset: '移回路中 ↓',
@@ -378,6 +380,7 @@ export function mountLab(root: HTMLElement): (id: string) => void {
 
   action.addEventListener('click', () => {
     played = !played
+    playCue(played ? active.demo.cue : 'close')
     render()
   })
   explain.addEventListener('click', () => show(how.hidden))

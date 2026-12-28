@@ -1,5 +1,6 @@
 import { projects, zombieCleanup, type Project } from './projects'
 import { createOrbit } from './orbit'
+import { playCue } from './sound'
 import { collections, mountCollections, stores } from './collections'
 
 const genres = ['全部玩法', ...new Set(projects.flatMap(p=>p.genres))]
@@ -76,6 +77,7 @@ export function mountGallery(root:HTMLElement, series:HTMLElement, go:(id:'works
   }
   function showBrief(open:boolean, reveal=false) {
     view.brief=!!selected && open
+    if (reveal) playCue(view.brief ? 'open' : 'close')
     brief.hidden=!view.brief
     toggle.setAttribute('aria-expanded',String(view.brief))
     toggle.textContent=view.brief?'收起作品 ↑':'查看作品 ↓'
@@ -230,6 +232,7 @@ export function mountGallery(root:HTMLElement, series:HTMLElement, go:(id:'works
       if (campaign.contains(e.target as Node) && selected) {
         e.preventDefault()
         const count=selected.scenes.length
+        playCue('filter')
         showScene((view.scene+step+count)%count)
         all('[data-scene]')[view.scene].focus({preventScroll:true})
         return

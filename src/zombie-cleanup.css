@@ -15,6 +15,16 @@ button,a,summary{touch-action:manipulation;-webkit-tap-highlight-color:transpare
 header{position:sticky;top:0;height:var(--header);background:#0c0e12fa;border-bottom:1px solid #ffffff19;z-index:5}
 .navbar,.brand,nav,.download,.actions,.actions>*,.kicker,.section-title,.controls,footer .wrap,.subtitle{display:flex;align-items:center}
 .navbar{height:100%;position:relative;justify-content:space-between}
+.navbar .aud-dock{--sound-accent:var(--accent)}
+@media(min-width:741px) and (max-width:1150px){
+ .navbar nav{position:static;transform:none;gap:2.1vw;margin-inline:auto}
+ .navbar .aud-dock{margin-right:0;margin-left:12px}
+}
+@media(min-width:741px) and (max-width:825px){
+ .navbar .brand strong{font-size:15px}
+ .navbar .download{font-size:12px;padding:6px}
+ .navbar nav a{font-size:13px}
+}
 .brand{gap:10px;white-space:nowrap}
 .brand strong{font-weight:950;transform:skew(-8deg);font-size:21px;letter-spacing:1px;-webkit-text-stroke:.55px currentColor}
 .back svg,.back:hover{color:var(--accent)}

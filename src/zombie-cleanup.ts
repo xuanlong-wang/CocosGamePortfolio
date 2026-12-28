@@ -1,4 +1,7 @@
 import { zombieCleanup } from './projects'
+import { mountSound, playCue } from './sound'
+
+mountSound()
 
 const get = <T extends HTMLElement = HTMLElement>(selector: string) =>
   document.querySelector<T>(selector)!
@@ -68,6 +71,7 @@ const frames = shots.map(([id, caption]) => {
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 function pageBy(direction: number) {
+  playCue('tactics')
   const end = rail.scrollWidth - rail.clientWidth
   const step = frames[1].offsetLeft - frames[0].offsetLeft
   const count = Math.max(1, Math.round(rail.clientWidth / step))
@@ -83,6 +87,7 @@ const photo = get<HTMLDialogElement>('#photo')
 const detail = get<HTMLImageElement>('#detail')
 let index = 0
 function show(next: number) {
+  playCue('tactics')
   index = (next + shots.length) % shots.length
   const [id, title] = shots[index]
   detail.src = shotsURL + id + '.webp'

@@ -330,6 +330,8 @@ body {
   .resume .game-controls button {min-width:40px}
 }
 @media (max-width:370px) {
+  .site-header nav {font-size:13px;gap:5vw}
+  .site-mark img {width:29px}
   .resume {width:94%}
   .resume-viewer {height:calc(min(133vw,82svh) + 40px)}
 }

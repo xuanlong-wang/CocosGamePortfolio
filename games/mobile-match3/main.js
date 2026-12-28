@@ -1,3 +1,7 @@
+import { mountSound, playCue } from '../../src/sound'
+
+mountSound()
+
 const one = s => document.querySelector(s)
 const all = s => [...document.querySelectorAll(s)]
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)')
@@ -44,6 +48,7 @@ const lightbox = one('#lightbox')
 const gallery = all('.prints a')
 let active = 0
 function showImage(index) {
+  if (lightbox.open) playCue('filter')
   active = (index + gallery.length) % gallery.length
   const link = gallery[active]
   const picture = one('#lightbox img')
@@ -153,6 +158,7 @@ function choose(piece) {
   if (busy || !result.hidden || !pieces.includes(piece)) return
   clearHint()
   const stopped = blocked(piece)
+  playCue(stopped ? 'filter' : 'arrow')
   busy = hint.disabled = true
   if (stopped) piece.group.classList.add('blocked')
   const start = performance.now()

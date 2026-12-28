@@ -13,6 +13,7 @@
   --ink: #493320;
   --cream: #fffbed;
   --leaf: #30551e;
+  --sound-accent: var(--leaf);
   --bar: clamp(66px, 5.6vw, 86px);
   background: var(--cream);
   color: var(--ink);

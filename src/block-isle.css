@@ -1,6 +1,7 @@
 :root {
   --ink: #502d1b;
   --green: #106153;
+  --sound-accent: var(--green);
   --cream: #fff0d9;
   --paper: linear-gradient(#fff1dac4, #fff1dac4), url(/images/block-isle/paper.webp) center / 430px;
   --bar: clamp(66px, 5.6vw, 86px);

@@ -1,4 +1,5 @@
 import { projects } from './projects'
+import { playCue } from './sound'
 
 // Prefer a landscape illustration. Newly added games can use their existing icon.
 const artwork: Record<string, string> = {
@@ -127,6 +128,7 @@ export function mountResumeCarousel() {
 
   function move(direction: 1 | -1) {
     if (controls.hidden) return
+    playCue('orbit')
     if (step) {
       advance((1 - step.progress) * step.direction)
       step = undefined

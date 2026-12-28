@@ -1,4 +1,7 @@
 import { twigspanAnts } from './projects'
+import { mountSound, playCue } from './sound'
+
+mountSound()
 
 const get = <T extends HTMLElement = HTMLElement>(selector: string) => document.querySelector<T>(selector)!
 const all = (selector: string) => [...document.querySelectorAll<HTMLButtonElement>(selector)]
@@ -31,6 +34,7 @@ const worlds = all('.atlas button')
 const atlas = get('.atlas')
 let currentWorld = 0
 function showWorld(index: number, center = false) {
+  if (center && index !== currentWorld) playCue('wood')
   currentWorld = (index + worlds.length) % worlds.length
   worlds.forEach((b, i) => b.setAttribute('aria-pressed', String(i === currentWorld)))
   get('.browse p').textContent = worldNotes[currentWorld]
@@ -73,6 +77,7 @@ const posters = [
 let album = screenshots
 let current = 0
 function display(index: number) {
+  if (viewer.open) playCue('filter')
   current = (index + album.length) % album.length
   const [src, text] = album[current]
   picture.src = src
@@ -141,13 +146,17 @@ function renderTrip() {
   clock.textContent = ' · 模拟时间 ' + elapsed.toFixed(2) + ' 秒'
 }
 function advance(now: number) {
+  const from = elapsed
   elapsed = Math.min(duration, elapsed + Math.max(0, Math.min(100, now - previous)) * rate / 1000)
+  if (from < outbound && elapsed >= outbound) playCue('wood')
+  if (from < duration && elapsed >= duration) playCue('wood')
   previous = now
   renderTrip()
   if (elapsed < duration) frame = requestAnimationFrame(advance)
   else start.textContent = '再跑一次'
 }
 start.addEventListener('click', () => {
+  playCue('nav')
   cancelAnimationFrame(frame)
   elapsed = 0
   previous = performance.now()

@@ -1,4 +1,5 @@
 import { gsap } from 'gsap'
+import { playCue } from './sound'
 
 type Slot = [number, number, number, number] // centre x/y (%), width (cqw), yaw (deg)
 const mod = (n: number, length: number) => (n % length + length) % length
@@ -55,7 +56,9 @@ export function createOrbit(stage: HTMLElement, onSelect: (index:number) => void
 
   function settle(index: number) {
     if (cards.length < 2) return
-    chosen = mod(index,cards.length)
+    const next = mod(index,cards.length)
+    if (!grid && next !== chosen) playCue('orbit')
+    chosen = next
     onSelect(chosen)
     gsap.killTweensOf(turn)
     if (grid || reduced.matches) {

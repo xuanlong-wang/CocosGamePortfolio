@@ -10,6 +10,8 @@
 
 首页模型可以拖动，作品环支持横向切换。点击「查看作品」展开游戏画面、海报、玩法说明与技术栈。查看[桌面版图文展示](docs/screenshots/briefs-desktop.png)和[手机版图文展示](docs/screenshots/briefs-mobile.png)。
 
+首次点击页面后开始循环播放《浮光 Afterglow》。顶部的声波按钮可以随时静音，旁边的箭头可打开设置，分别调整背景音乐和交互音效。主站、站内简历和五个游戏官网共用声音偏好。滚动、自动轮播和 PDF 翻页不触发音效。
+
 ## 本地预览
 
 在访达双击项目根目录的 `index.html` 即可打开本地版。它会自动进入 `preview/index.html`，无需启动服务。需要复制本地版时，请保留整个 `preview` 文件夹。游戏试玩和在线简历需要联网。
@@ -37,6 +39,7 @@ npm run dev -- --host 127.0.0.1 --port 5188
 - 在 `src/lab.ts` 用相同的项目 ID 注册演示，规则放在 `src/lab-rules.ts`。核对演示结果、重置与键盘操作后，同步更新 `scripts/checks/` 对应测试。04 与 05 的文案、对照数据和画幅映射在 `src/story.ts`。
 - 简历预览和下载共用 `public/resume/wang-xuanlong.pdf`。更换在线地址时同步更新主站和简历页。发布前请确认 PDF 中的个人信息可以公开。
 - 简历页「代表作品」轮播自动读取 `src/projects.ts` 中的全部作品。新项目默认使用游戏图标，也可以在 `src/resume-carousel.ts` 的 `artwork` 中指定项目图片目录下的横版封面。
+- `src/audio/` 存放背景音乐和 11 个交互音效。循环区间与音效顺序在 `src/sound-engine.ts` 中定义，声音面板和通用交互在 `src/sound.ts` 中维护。
 
 | 作品 | 目录 | 客户端技术 |
 | --- | --- | --- |

@@ -1,4 +1,7 @@
 import { blockIsle } from './projects'
+import { mountSound, playCue } from './sound'
+
+mountSound()
 
 const get = <T extends HTMLElement = HTMLElement>(selector: string) =>
   document.querySelector<T>(selector)!
@@ -23,6 +26,7 @@ function toggle(group: string, choose: (index: number) => void) {
   const options = document.querySelectorAll<HTMLButtonElement>(group + ' button')
   options.forEach((option, index) => {
     option.addEventListener('click', () => {
+      if (option.getAttribute('aria-pressed') !== 'true') playCue('cards')
       options.forEach(el => el.setAttribute('aria-pressed', String(el === option)))
       choose(index)
     })
@@ -54,6 +58,7 @@ let entries: HTMLAnchorElement[] = []
 let selected = 0
 
 function zoom(next: number) {
+  if (viewer.open) playCue('cards')
   selected = (next + entries.length) % entries.length
   const item = entries[selected]
   image.src = item.href
@@ -74,6 +79,7 @@ function showPosition() {
 function moveStrip(delta: number) {
   const { step, index, last } = stripLayout()
   const target = (index + delta + last + 1) % (last + 1)
+  if (target !== index) playCue('cards')
   photos.scrollTo({ left: step * target, behavior: reduced.matches ? 'instant' : 'smooth' })
 }
 function loadAlbum(album: number) {

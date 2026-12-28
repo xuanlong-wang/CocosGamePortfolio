@@ -1,3 +1,5 @@
+import { mountSound } from './sound'
+
 export const sections = {
   home:'首页', works:'作品集', series:'作品专题', lab:'技术拆解',
   platform:'多端开发', ai:'AI 协作', contact:'简历与联系',
@@ -27,6 +29,7 @@ export function mountHeader(current: Section) {
     ).join('')
   }
   document.body.prepend(nav)
+  mountSound()
   function setActive(page: Section) {
     nav.querySelectorAll('nav a').forEach(a => {
       if (a.getAttribute('data-page') === page) a.setAttribute('aria-current','page')

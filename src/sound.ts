@@ -1,0 +1,223 @@
+import './sound.css'
+import { SoundEngine, prepareEffects, type Cue, type Levels } from './sound-engine'
+export type { Cue } from './sound-engine'
+
+const settingsKey = 'portfolio.sound.v1'
+const cursorKey = 'portfolio.afterglow'
+const defaults: Levels = { muted: false, music: 44, effects: 70 }
+
+function readLevels(): Levels {
+  try {
+    const saved = JSON.parse(localStorage.getItem(settingsKey) || 'null')
+    if (typeof saved?.muted === 'boolean' && [saved.music, saved.effects].every(
+      v => Number.isInteger(v) && v >= 0 && v <= 100,
+    )) return saved
+  } catch { /* Local files and private browsing may disable storage. */ }
+  return { ...defaults }
+}
+
+let levels = readLevels()
+let engine: SoundEngine | undefined
+let refresh = () => {}
+
+function activate() {
+  if (document.hidden || levels.muted || !(levels.music || levels.effects)) return
+  if (!engine) {
+    try { engine = new SoundEngine(() => refresh()) }
+    catch { return } // Audio support is optional. Navigation always works.
+  }
+  engine.enable(levels)
+}
+
+export function playCue(name: Cue) {
+  if (levels.muted || !levels.effects || document.hidden) return
+  if (!engine?.playing) activate()
+  void engine?.cue(name)
+}
+
+// Each channel keeps its own volume. Muting the site never overwrites either.
+const speaker = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="aud-on" d="M16 8q4 4 0 8m3-11q6 7 0 14"/><path class="aud-off" d="m16 9 6 6m0-6-6 6"/></svg>'
+function channel(id: string, title: string) {
+  return `<div class="aud-channel">
+    <label for="aud-${id}">${title}</label><span></span>
+    <button type="button">${speaker}</button>
+    <input id="aud-${id}" type="range" min="0" max="100" step="1">
+  </div>`
+}
+
+export function mountSound() {
+  if (!window.AudioContext) return
+  if (!levels.muted && levels.effects) prepareEffects()
+  const anchor = document.querySelector<HTMLElement>('header .site-mark, header .back')!
+  const dock = document.createElement('div')
+  dock.className = 'aud-dock'
+  dock.innerHTML = `
+    <button type="button" class="aud-power" aria-label="开启声音">
+      <span class="aud-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      ${speaker}
+    </button>
+    <button type="button" class="aud-more" aria-expanded="false" aria-controls="aud-mixer" aria-label="声音设置" title="声音设置">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg>
+    </button>
+    <div id="aud-mixer" role="group" aria-label="声音设置" hidden>
+      <div class="aud-title">浮光 <span>Afterglow</span></div>
+      ${channel('music','背景音乐')}
+      ${channel('effects','交互音效')}
+    </div>`
+  anchor.after(dock)
+  const power = dock.querySelector<HTMLButtonElement>('.aud-power')!
+  const more = dock.querySelector<HTMLButtonElement>('.aud-more')!
+  const panel = dock.querySelector<HTMLElement>('#aud-mixer')!
+  const previous = { ...defaults }
+  const channels = (['music', 'effects'] as const).map(key => {
+    const slider = dock.querySelector<HTMLInputElement>('#aud-' + key)!
+    const row = slider.parentElement!
+    const toggle = row.querySelector('button')!
+    const title = row.querySelector('label')!.textContent!
+    const value = row.querySelector('span')!
+    function adjust(volume: number) {
+      if (volume && levels.muted) levels.muted = false
+      levels[key] = volume
+      save()
+    }
+    slider.oninput = () => adjust(slider.valueAsNumber)
+    slider.onchange = () => { if (key === 'effects') playCue('filter') }
+    toggle.onclick = () => {
+      adjust(levels[key] ? 0 : previous[key])
+      if (key === 'effects' && levels.effects) playCue('filter')
+    }
+    return () => {
+      const volume = levels[key]
+      if (volume) previous[key] = volume
+      value.textContent = volume + '%'
+      slider.value = String(volume)
+      slider.setAttribute('aria-valuetext', value.textContent)
+      slider.style.setProperty('--aud-level', value.textContent)
+      toggle.title = (volume ? '静音' : '恢复') + title
+      toggle.setAttribute('aria-label', toggle.title)
+      toggle.setAttribute('aria-pressed', String(!volume))
+    }
+  })
+
+  refresh = () => {
+    const silent = levels.muted || !(levels.music || levels.effects)
+    const live = !silent && !!engine?.playing
+    dock.dataset.state = silent ? 'muted' : live ? 'playing' : 'ready'
+    power.title = live ? '静音' : silent ? '取消静音' : '开启声音'
+    power.setAttribute('aria-label', power.title)
+    for (const update of channels) update()
+  }
+  function apply() {
+    if (levels.muted || !(levels.music || levels.effects)) engine?.pause()
+    else activate()
+    refresh()
+  }
+  function save() {
+    try { localStorage.setItem(settingsKey, JSON.stringify(levels)) } catch { /* Session only */ }
+    apply()
+  }
+  power.onclick = () => {
+    if (!levels.music && !levels.effects) levels = { ...previous, muted: false }
+    else levels.muted = !levels.muted && !!engine?.playing
+    save()
+  }
+
+  function placePanel() {
+    if (panel.hidden) return
+    const left = dock.getBoundingClientRect().left
+    panel.style.left = Math.min(0, window.innerWidth - left - panel.offsetWidth - 12) + 'px'
+  }
+  function expand(open: boolean) {
+    panel.hidden = !open
+    more.setAttribute('aria-expanded', String(open))
+    placePanel()
+  }
+  more.onclick = () => {
+    if (!engine?.playing) activate()
+    expand(panel.hidden)
+  }
+  window.addEventListener('resize', placePanel)
+  document.addEventListener('pointerdown', event => {
+    if (!dock.contains(event.target as Node)) expand(false)
+  }, true)
+  dock.addEventListener('focusout', event => {
+    if (event.relatedTarget && !dock.contains(event.relatedTarget as Node)) expand(false)
+  })
+  dock.addEventListener('keydown', event => {
+    // Arrow keys on the sliders must not turn a gallery behind the mixer.
+    event.stopPropagation()
+    if (event.key === 'Escape' && !panel.hidden) {
+      event.preventDefault()
+      expand(false)
+      more.focus({preventScroll:true})
+    }
+  })
+  // Modal image/video viewers make the header inert. Keep the same controls
+  // in the top layer until the viewer closes.
+  const dialogs = document.querySelectorAll('dialog')
+  const observer = new MutationObserver(() => {
+    expand(false)
+    const dialog = document.querySelector('dialog[open]')
+    if (dialog) dialog.append(dock)
+    else anchor.after(dock)
+  })
+  for (const dialog of dialogs) observer.observe(dialog, {attributes:true, attributeFilter:['open']})
+
+  document.addEventListener('click', event => {
+    const target = event.target
+    if (!event.isTrusted || !(target instanceof Element) || dock.contains(target)) return
+    if (!engine?.playing) activate()
+    else engine.load(levels)
+    // Snapshot toggle state before handlers replace the selected buttons.
+    const action = target.closest('button, a, summary')
+    if (!action || action.matches('[data-work], [data-turn], [disabled]')) return
+    if (action.matches('header a, a[href^="#"], a[target="_blank"], #wx-to-example, #wx-to-android, #games-toggle, #vc-next')) {
+      playCue('nav')
+    } else if (action.matches('.wx-filter, #wx-reset, #wx-show-all, #home button[aria-pressed="false"], #speed, #hint, [data-restart]')) {
+      playCue('filter')
+    } else if (action.matches('#wx-explain, [data-topic="3"], #menuKey')) {
+      playCue(action.getAttribute('aria-expanded') === 'true' ? 'close' : 'open')
+    } else if (action.matches('[data-topic], [data-dialog], #art, #watch, .shot, .posters button, [data-art], .photo')) {
+      playCue('open')
+    } else if (action.matches('dialog .close')) {
+      playCue('close')
+    } else if (action.matches('summary')) {
+      playCue(action.parentElement?.hasAttribute('open') ? 'close' : 'open')
+    }
+  }, true)
+
+  // Only an active visit may carry playback across the site's document boundaries.
+  // Fresh visits stay silent until the first click, even with saved volume settings.
+  window.addEventListener('pagehide', () => {
+    expand(false)
+    if (!engine) return
+    try {
+      sessionStorage.setItem(cursorKey, JSON.stringify({ time: Date.now(), at: engine.position }))
+    } catch { /* Stay usable without storage. */ }
+    engine.pause()
+  })
+  window.addEventListener('pageshow', () => {
+    try {
+      const cursor = JSON.parse(sessionStorage.getItem(cursorKey) || 'null')
+      sessionStorage.removeItem(cursorKey)
+      if (cursor && Date.now() - cursor.time < 30000 && cursor.at >= 0 && cursor.at < 64) {
+        levels = readLevels()
+        activate()
+        engine?.seek(cursor.at)
+      }
+    } catch { /* A new gesture can always start audio. */ }
+    refresh()
+  })
+  document.addEventListener('visibilitychange', () => {
+    if (!engine) return
+    if (document.hidden) engine.pause()
+    else apply()
+  })
+  window.addEventListener('storage', event => {
+    if (event.key !== settingsKey) return
+    levels = readLevels()
+    if (engine) apply()
+    else refresh()
+  })
+  refresh()
+}
