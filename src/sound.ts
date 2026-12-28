@@ -18,6 +18,7 @@ function readLevels(): Levels {
 
 let levels = readLevels()
 let engine: SoundEngine | undefined
+let pendingPosition: number | undefined
 let refresh = () => {}
 
 function activate() {
@@ -25,6 +26,10 @@ function activate() {
   if (!engine) {
     try { engine = new SoundEngine(() => refresh()) }
     catch { return } // Audio support is optional. Navigation always works.
+  }
+  if (pendingPosition !== undefined) {
+    engine.seek(pendingPosition)
+    pendingPosition = undefined
   }
   engine.enable(levels)
 }
@@ -190,27 +195,33 @@ export function mountSound() {
   // Fresh visits stay silent until the first click, even with saved volume settings.
   window.addEventListener('pagehide', () => {
     expand(false)
-    if (!engine) return
+    const at = pendingPosition ?? engine?.position
+    if (at === undefined) return
     try {
-      sessionStorage.setItem(cursorKey, JSON.stringify({ time: Date.now(), at: engine.position }))
+      sessionStorage.setItem(cursorKey, JSON.stringify({ time: Date.now(), at }))
     } catch { /* Stay usable without storage. */ }
-    engine.pause()
+    engine?.pause()
   })
-  window.addEventListener('pageshow', () => {
+  function restore() {
+    levels = readLevels()
     try {
       const cursor = JSON.parse(sessionStorage.getItem(cursorKey) || 'null')
       sessionStorage.removeItem(cursorKey)
-      if (cursor && Date.now() - cursor.time < 30000 && cursor.at >= 0 && cursor.at < 64) {
-        levels = readLevels()
-        activate()
-        engine?.seek(cursor.at)
+      if (cursor && Date.now() - cursor.time < 30000 && Number.isFinite(cursor.at) && cursor.at >= 0 && cursor.at < 64) {
+        pendingPosition = cursor.at
       }
     } catch { /* A new gesture can always start audio. */ }
-    refresh()
+    if (engine || pendingPosition !== undefined) apply()
+    else refresh()
+  }
+  // A new document can be interactive long before its images finish loading.
+  // Only restored back/forward-cache documents need a second setup here.
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) restore()
   })
   document.addEventListener('visibilitychange', () => {
-    if (!engine) return
-    if (document.hidden) engine.pause()
+    if (!engine && pendingPosition === undefined) return
+    if (document.hidden) engine?.pause()
     else apply()
   })
   window.addEventListener('storage', event => {
@@ -219,5 +230,5 @@ export function mountSound() {
     if (engine) apply()
     else refresh()
   })
-  refresh()
+  restore()
 }

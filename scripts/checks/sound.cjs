@@ -154,12 +154,30 @@ async function check(browser, width, part) {
     await click('.aud-power')
     await page.waitForFunction(() => music.context.state === 'suspended')
     await expectSound(null, '[data-page=home]')
+    // Hold the header image so that resume controls can be used before the
+    // first pageshow event. Finishing a slow image must never restart music.
+    let release
+    if (base.startsWith('http://127.0.0.1:')) {
+      const pending = new Promise(resolve => { release = resolve })
+      await page.route('**/mark.svg', async route => {
+        await pending
+        await route.continue()
+      }, { times: 1 })
+    }
     await visit(base + 'resume/' + entry)
     await at('.aud-dock[data-state=muted]').waitFor()
     assert.equal(await at('#aud-music').inputValue(), '45')
     await expectSound(null, '#games-next')
     await click('.aud-power')
     await checkMusic()
+    if (release) {
+      const loading = await page.evaluate(() => document.readyState)
+      release()
+      assert.equal(loading, 'interactive')
+    }
+    await page.waitForLoadState('load')
+    await wait(160)
+    assert.deepEqual(await clips(), ['music'], 'music restarted when images loaded')
     await expectSound(2, '#games-prev')
     await expectSound(null, '#page-next')
     await expectSound(null, '#zoom-in')
