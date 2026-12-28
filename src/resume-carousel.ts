@@ -7,6 +7,7 @@ const artwork: Record<string, string> = {
   'block-isle': 'bay.webp',
   'block-skipper': 'harbor-wide.webp',
   'twigspan-ants': 'bridge.webp',
+  'starpatch-pier': 'puffin.webp',
 }
 
 export function mountResumeCarousel() {

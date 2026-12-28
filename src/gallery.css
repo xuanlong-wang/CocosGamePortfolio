@@ -39,6 +39,11 @@
 #home .wx-orbit.wx-grid {display:flex;align-items:center;justify-content:center;gap:2.5cqw;flex-wrap:wrap;height:auto;min-height:30cqw}
 #home .wx-orbit.wx-grid:before {display:none}
 #home .wx-orbit.wx-grid button {position:static;transform:none!important;width:16cqw!important;filter:none!important}
+@container (width > 620px) {
+ #home .wx-orbit.wx-grid[data-total="6"] button {width:13.8cqw!important}
+ #home .wx-genres {gap:.55cqw}
+ #home .wx-genres button {padding-inline:.7em}
+}
 #home .wx-orbit[data-total="1"] button {left:50%;top:48%;width:21cqw}
 #home .wx-none {position:absolute;inset:0;display:flex;justify-content:center;align-items:center;flex-direction:column;gap:12px;text-align:center;z-index:3}
 #home #wx-reset {border-radius:28px;border:1px solid var(--edge);background:#191d24;color:var(--ink);padding:10px 24px}

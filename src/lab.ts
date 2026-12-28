@@ -1,6 +1,7 @@
 import './lab.css'
 import { projects } from './projects'
 import { playCue, type Cue } from './sound'
+import { drawPier, volley, type PierPhase } from './pier-lab'
 import {
   completedLines, flight, pad, pitch, reserveBlocks, roadY, solveArrows, towerPlacement,
 } from './lab-rules'
@@ -16,7 +17,7 @@ interface Demo {
   reset: string
   principle: string
   explanation: string
-  render: (stage: SVGSVGElement, played: boolean) => string
+  render: (stage: SVGSVGElement, played: boolean, phase: PierPhase) => string
 }
 
 const demos: Demo[] = [
@@ -64,6 +65,15 @@ const demos: Demo[] = [
     principle: '先对齐网格，再检查整座炮塔的占地',
     explanation: '在 Placement.ts 中，触点先对齐到间距为 30 的网格。炮塔占地 60 × 60，选址时要给运输道路和卸货口留出空间，再排查已有设施和施工点。预览会标出禁建原因，位置合法后才能确认。',
     render: drawTower,
+  },
+  {
+    id: 'starpatch-pier', cue: 'glass', topic: '七星齐射', stack: 'Swift · SwiftUI',
+    question: ['消掉七颗星，', '能多守几秒？'],
+    description: '这是第一关棋盘的局部。点一下黄星预览，再点一次开炮。七发星弹命中后，试试给灯塔改装炮塔。',
+    action: '点选黄星', reset: '重新演示 ↺',
+    principle: '选中和开炮共用一组星星',
+    explanation: 'StarRound.swift 从点中的格子向上下左右搜索，跳过已访问的格子。普通计分为 5 × 星数²。每颗星争取 0.5 秒，第一关最多存到 41 秒。消除后先让星星下落，再移除空列，让右侧的列向左补齐。一次消掉至少六颗且仍有可消组合，就能触发本局唯一一次改装。',
+    render: (stage, _, phase) => drawPier(stage, phase),
   },
 ]
 
@@ -313,6 +323,11 @@ export function mountLab(root: HTMLElement): (id: string) => void {
       </div>
       <div class="wx-sample">
         <svg id="wx-demo" viewBox="0 0 480 416" aria-hidden="true"></svg>
+        <button id="wx-star-group" type="button" hidden></button>
+        <div id="wx-upgrades" role="group" aria-label="选择一次炮塔改装" hidden>
+          <button type="button" data-upgrade="power">强化火力 <small>每颗 +0.75 秒</small></button>
+          <button type="button" data-upgrade="freeze">冻结敌人 <small>暂停推进 8 秒</small></button>
+        </div>
         <span id="wx-status" class="wx-lab-status" role="status" aria-live="polite"></span>
       </div>
     </div>
@@ -325,6 +340,8 @@ export function mountLab(root: HTMLElement): (id: string) => void {
   const explain = get<HTMLButtonElement>('#wx-explain')
   const how = get('#wx-how')
   const question = get('#wx-q')
+  const stars = get<HTMLButtonElement>('#wx-star-group')
+  const upgrades = get('#wx-upgrades')
   const tabs = get('.wx-game-tabs')
   const examples = demos.map((demo, index) => {
     const project = projects.find(project => project.id === demo.id)!
@@ -348,6 +365,7 @@ export function mountLab(root: HTMLElement): (id: string) => void {
 
   let active = examples[0]
   let played = false
+  let phase: PierPhase = 'ready'
 
   function show(visible: boolean) {
     how.hidden = !visible
@@ -357,14 +375,20 @@ export function mountLab(root: HTMLElement): (id: string) => void {
 
   function render() {
     const { demo } = active
+    const pier = demo.id === 'starpatch-pier'
+    root.dataset.pier = String(pier)
     stage.replaceChildren()
-    get('#wx-status').textContent = demo.render(stage, played)
-    action.textContent = played ? demo.reset : demo.action
+    get('#wx-status').textContent = demo.render(stage, played, phase)
+    stars.hidden = !pier || (phase !== 'ready' && phase !== 'aim')
+    stars.setAttribute('aria-label', phase === 'aim' ? '再次点击黄星，开炮' : '预览七颗黄星')
+    upgrades.hidden = !pier || phase !== 'upgrade'
+    action.textContent = phase === 'aim' ? `开炮 · ${volley.shots} 发` : played ? demo.reset : demo.action
   }
 
   function select(id: string) {
     active = examples.find(item => item.demo.id === id) ?? examples[0]
     played = false
+    phase = 'ready'
     const { demo, project } = active
     for (const item of examples) item.button.setAttribute('aria-pressed', String(item === active))
     root.dataset.tower = String(demo.id === 'zombie-cleanup')
@@ -378,10 +402,24 @@ export function mountLab(root: HTMLElement): (id: string) => void {
     render()
   }
 
-  action.addEventListener('click', () => {
-    played = !played
-    playCue(played ? active.demo.cue : 'close')
+  function advance() {
+    if (active.demo.id === 'starpatch-pier') {
+      phase = phase === 'ready' ? 'aim' : phase === 'aim' && volley.upgrade ? 'upgrade' : 'ready'
+      played = phase !== 'ready'
+    } else played = !played
+    playCue(phase === 'upgrade' ? 'tactics' : played ? active.demo.cue : 'close')
     render()
+    if (phase === 'upgrade') upgrades.querySelector('button')!.focus({preventScroll:true})
+  }
+  action.addEventListener('click', advance)
+  stars.addEventListener('click', advance)
+  upgrades.querySelectorAll('button').forEach(button => {
+    button.addEventListener('click', () => {
+      phase = button.dataset.upgrade === 'power' ? 'power' : 'freeze'
+      playCue(phase === 'power' ? 'blocks' : 'glass')
+      render()
+      action.focus({preventScroll:true})
+    })
   })
   explain.addEventListener('click', () => show(how.hidden))
   select(active.demo.id)

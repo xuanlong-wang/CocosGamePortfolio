@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#052b75">
+  <meta name="description" content="Starpatch Pier 是一款 iOS 原生益智消除游戏。消除星星，发射星弹，抵御蟹王。在线试玩、观看首关实录，了解 30 关灯塔防守和拼块挑战。">
+  <title>Starpatch Pier · 消除星星，守住灯塔</title>
+  <link rel="icon" href="/images/starpatch-pier/icon.png">
+  <link rel="stylesheet" href="../../src/starpatch-pier.css">
+  <script type="module" src="../../src/starpatch-pier.ts"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#play">跳到玩法介绍</a>
+  <header>
+    <nav class="nav wrap" aria-label="游戏导航">
+      <a class="back" href="../../#works" aria-label="返回作品集"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3M11 4l-8 8 8 8"/></svg>返回作品集</a>
+      <button type="button" class="menu" id="menuKey" aria-label="切换导航" aria-controls="navlinks" aria-expanded="false" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18 M3 12h18 M3 19h18"/></svg>
+      </button>
+      <div class="links" id="navlinks">
+        <a href="#play">玩法介绍</a><a href="#gallery">画面与海报</a><a href="#development">开发解析</a><a href="#faq">常见问题</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="game-title">
+      <div class="stage">
+        <div class="pitch">
+          <h1 id="game-title"><img src="/images/starpatch-pier/title.webp" width="1230" height="615" fetchpriority="high" alt="Starpatch Pier"></h1>
+          <p class="slogan">消除星星，守住灯塔！</p>
+          <p class="platform">iOS 原生游戏 · 30 关海湾冒险与拼块挑战</p>
+          <div class="actions">
+            <a class="watch play-now" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 5Q5 1 9 3l15 9q3 2 0 4L9 25q-4 2-4-2Z"/></svg>Web 试玩</a>
+            <a class="movie" id="watch" href="../../images/starpatch-pier/gameplay.mp4" data-watch><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m10 9 5 3-5 3z"/></svg>实机演示</a>
+          </div>
+        </div>
+        <div class="keeper" aria-hidden="true">
+          <img src="/images/starpatch-pier/puffin.webp" width="1440" height="960" fetchpriority="high" alt="">
+          <i class="glint"></i><i class="glint"></i><i class="glint"></i>
+        </div>
+      </div>
+      <a class="below" href="#play" aria-label="向下查看玩法"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></a>
+      <div class="surf" aria-hidden="true"></div>
+    </section>
+    <section id="play" class="play wrap" aria-labelledby="play-title">
+      <h2 class="stars" id="play-title">灯塔保卫战</h2>
+      <ol class="steps">
+        <li><img loading="lazy" src="/images/starpatch-pier/bridge.webp" width="398" height="398" alt="">
+          <div><h3>点亮同色星星</h3>
+          <p>点选两颗以上相邻的同色星星，预览分数，再点一次开炮。两组同色星之间只隔一颗杂色星时，可以用星桥把它们连起来。</p></div></li>
+        <li><img loading="lazy" src="/images/starpatch-pier/tower.webp" width="412" height="412" alt="">
+          <div><h3>改装灯塔大炮</h3>
+          <p>每颗星变成一发炮弹，让敌人晚半秒抵达。一次消除至少六颗，且还有下一组可消，就能选择强化火力或冻结敌人。</p></div></li>
+        <li><img loading="lazy" src="/images/starpatch-pier/king.webp" width="432" height="432" alt="">
+          <div><h3>拦住蟹王</h3>
+          <p>每五关，蟹王就会出现。它只需 24 秒就能撞到灯塔。赶在第二次撞击前清空棋盘并达到目标分数，点亮下一盏灯。</p></div></li>
+      </ol>
+    </section>
+    <section id="gallery" class="gallery" aria-labelledby="gallery-title">
+      <div class="surf start" aria-hidden="true"></div>
+      <h2 id="gallery-title" class="stars">海湾影集</h2>
+      <div class="albums" role="group" aria-label="选择影集">
+        <button aria-pressed="true" aria-controls="screens">实机画面</button>
+        <button aria-pressed="false" aria-controls="posters">宣传海报</button>
+      </div>
+      <div id="screens" class="shots wrap">
+        <a class="photo" href="../../images/starpatch-pier/volley.webp"><img loading="lazy" width="426" height="926" src="/images/starpatch-pier/volley-small.webp" alt="第一关七颗黄星化成星弹，飞向河豚"><span>七星齐射</span></a>
+        <a class="photo" href="../../images/starpatch-pier/upgrade.webp"><img loading="lazy" width="426" height="926" src="/images/starpatch-pier/upgrade-small.webp" alt="三连块可以放进金色横排或蓝色竖列"><span>改装炮塔</span></a>
+        <a class="photo" href="../../images/starpatch-pier/freeze.webp"><img loading="lazy" width="426" height="926" src="/images/starpatch-pier/freeze-small.webp" alt="冻结中的蟹王停在灯塔对面"><span>冰封蟹王</span></a>
+        <a class="photo" href="../../images/starpatch-pier/blocks.webp"><img loading="lazy" width="426" height="926" src="/images/starpatch-pier/blocks-small.webp" alt="九乘九棋盘下方放着三块待选拼块"><span>拼块挑战</span></a>
+        <a class="photo" href="../../images/starpatch-pier/chapter.webp"><img loading="lazy" width="426" height="926" src="/images/starpatch-pier/chapter-small.webp" alt="木栈道连接第一章的五座灯塔"><span>码头地图</span></a>
+      </div>
+      <div id="posters" class="shots wrap" hidden>
+        <a class="photo" href="../../images/starpatch-pier/poster-1.webp"><img loading="lazy" width="426" height="926" src="/images/starpatch-pier/poster-1-small.webp" alt="海鹦抱着星块，炮塔向河豚开火"><span>消星开炮</span></a>
+        <a class="photo" href="../../images/starpatch-pier/poster-2.webp"><img loading="lazy" width="426" height="926" src="/images/starpatch-pier/poster-2-small.webp" alt="冻结蟹王主题海报"><span>冻结蟹王</span></a>
+        <a class="photo" href="../../images/starpatch-pier/poster-3.webp"><img loading="lazy" width="426" height="926" src="/images/starpatch-pier/poster-3-small.webp" alt="炮塔改装主题海报"><span>火力强化</span></a>
+        <a class="photo" href="../../images/starpatch-pier/poster-4.webp"><img loading="lazy" width="426" height="926" src="/images/starpatch-pier/poster-4-small.webp" alt="摆放方块填满整行的拼块挑战海报"><span>拼块消行</span></a>
+        <a class="photo" href="../../images/starpatch-pier/poster-5.webp"><img loading="lazy" width="426" height="926" src="/images/starpatch-pier/poster-5-small.webp" alt="三十关码头冒险海报"><span>点亮灯塔</span></a>
+      </div>
+      <div class="surf" aria-hidden="true"></div>
+    </section>
+    <section id="development" class="development wrap" aria-labelledby="tech-title">
+      <div class="helper">
+        <h2 id="tech-title">七颗星，七发炮弹</h2>
+        <img loading="lazy" src="/images/starpatch-pier/guide.webp" width="526" height="526" alt="">
+      </div>
+      <div class="dev-copy">
+        <h3>一次消除，如何同时算分和击退？</h3>
+        <p>首关点击一颗黄星后，程序从它出发，沿上下左右找到所有相连的黄星，标记已经查过的格子。这样不管从哪一颗点起，预览和开炮都能得到同一组七颗星。</p>
+        <p>这组星星能拿到 5 × 7² = 245 分，还能争取 3.5 秒。若剩余时间已经接近上限，预览只显示这次实际能增加的时间。</p>
+        <a class="tech-link" href="../../index.html?case=starpatch-pier#lab">动手试试七星齐射 ↗</a>
+        <details><summary>iOS 开发与屏幕适配</summary>
+          <p>在 Xcode 中用 Swift 开发。SwiftUI 组织页面，UIKit 承载棋盘，Core Animation 让星弹从不同格子飞向炮塔。消除后的重排和落子动画共用同一套格子映射，保证最终落点一致。</p>
+          <p>iPhone 上采用竖屏布局。iPad 横竖屏切换或窗口尺寸变化时，按可用区域重新计算格子大小，保留竖向棋盘。</p>
+        </details>
+      </div>
+    </section>
+    <section id="faq" class="faq wrap" aria-labelledby="faq-title">
+      <h2 id="faq-title">常见问题</h2>
+      <div class="answers">
+        <details open><summary>离线能玩吗？</summary><p>iOS 版支持 iOS 或 iPadOS 15 及以上系统，30 关主线和拼块挑战都可以离线游玩。Web 试玩在浏览器里单独保存进度，与 iOS 版各自独立。</p></details>
+        <details><summary>棋盘只剩零散的星星怎么办？</summary><p>点 Clear Rest 预览奖励。可以先用道具再凑一组，或点 Fire All 发射剩余星星。留下的散星越少，清盘奖励越高。</p></details>
+        <details><summary>拼块挑战怎么玩？</summary><p>把拼块拖到 9 × 9 棋盘上，或者先选择拼块，再轻点落点。填满一行或一列即可消除。每消除五条线可获得 10 枚贝壳。</p></details>
+        <details><summary>体力用完了怎么办？</summary><p>每 10 分钟恢复一点体力，最多五点。等待时可以重试已经开启的关卡，或者玩拼块挑战。</p></details>
+        <details><summary>怎样继续上一次的游戏？</summary><p>点 Pause，再选 Save &amp; Exit。主线和拼块挑战分别保存进度，回到首页点击相应的模式即可继续。</p></details>
+        <details><summary>怎样减少动态效果？</summary><p>点首页的齿轮进入 Settings，开启 Reduce Motion。特效会缩短，循环装饰动画也会停下。</p></details>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">
+    <a class="brand" href="#top"><img src="/images/starpatch-pier/icon.png" alt="" width="42" height="42">Starpatch Pier</a>
+    <button data-dialog="privacy">iOS 隐私政策</button>
+    <a href="../../#works">返回作品集</a>
+    <a href="#top">回到顶部 ↑</a>
+  </div></footer>
+  <dialog id="privacy" lang="en-US" aria-labelledby="privacy-title">
+    <button type="button" class="close" aria-label="关闭隐私政策" autofocus>×</button>
+    <div class="policy-body">
+      <h2 id="privacy-title">Starpatch Pier · Privacy Policy</h2>
+    <p class="date">Last updated December 28, 2026</p>
+    <p class="lead">Starpatch Pier works offline. You can play without an account. We do not collect, sell, or share personal data through the game.</p>
+    <h2>What the game saves</h2>
+    <p>The game saves your levels, scores, unfinished boards, shells, supplies, energy, tutorial progress, and settings on your device. It uses the device clock to refill energy. A local backup helps restore your progress if a save is damaged.</p>
+    <h2>Ads and tracking</h2>
+    <p>The game has no ads, analytics services, or third-party tracking tools. It does not ask for your location, contacts, photos, camera, or microphone. It does not send us your gameplay or device identifiers.</p>
+    <h2>Removing your data</h2>
+    <p>Your saves stay on your device until you replace them or delete the app and its data. Offloading the app keeps its data. Device backups may include game saves, depending on your backup settings. You can manage those backups in your device or backup service settings. We have no server copy to restore or delete.</p>
+    <h2>Opening the website</h2>
+    <p>You can read this policy in Settings without going online. If you open the website, your browser sends a request that includes your IP address and browser information to the web host. The host may process these details to deliver and protect the site. The site uses no advertising cookies or analytics scripts. The game does not attach your saves to the link.</p>
+    <h2>Policy updates</h2>
+    <p>If the way we handle data changes, we will update this policy and the date above. You can find the policy on the website and in the game under Settings.</p>
+    </div>
+  </dialog>
+  <dialog id="viewer" aria-labelledby="caption">
+    <div class="lightbox">
+      <button type="button" class="close" data-close aria-label="关闭预览" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+      <img class="full" alt="" hidden>
+      <video playsinline controls preload="none" hidden aria-label="第一关实机演示" aria-describedby="transcript"></video>
+      <p class="sr" id="transcript">玩家消除七颗黄星，开炮击退河豚，强化炮塔并连接两组蓝星。最后一次齐射清空剩余星星，点亮第一盏灯。</p>
+      <div class="viewer-bar">
+        <button type="button" data-prev aria-label="上一张"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <p id="caption" aria-live="polite"></p>
+        <button type="button" data-next aria-label="下一张"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

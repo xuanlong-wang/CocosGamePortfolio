@@ -36,7 +36,7 @@ module.exports = async page => {
     ['ios', 'web'].includes(savedPlatform) ? savedPlatform : 'cocos')
 
   for (const [id, title, count] of [
-    ['ios', 'iOS 原生开发', 1],
+    ['ios', 'iOS 原生开发', 2],
     ['web', '浏览器内直接试玩', 2],
     ['cocos', '僵尸清除计划', 2],
   ]) {
@@ -49,7 +49,8 @@ module.exports = async page => {
     if (storageAvailable) assert.equal(await stored('platform'), id)
     if (id === 'ios') {
       const links = await at('#platform .wx-facts a').evaluateAll(list => list.map(a => a.href))
-      assert.equal(links.length, 2)
+      assert.equal(links.length, 3)
+      assert.match(links[2], /\/games\/starpatch-pier\/(index\.html)?$/)
       assert.match(links[0], /\/games\/block-skipper\/(index\.html)?$/)
       assert.match(links[1], /\/games\/twigspan-ants\/(index\.html)?$/)
     }

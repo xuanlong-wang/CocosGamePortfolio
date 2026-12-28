@@ -11,7 +11,7 @@ const entry = local ? 'index.html' : ''
 const resume = base + 'resume/' + entry
 const source = 'public/resume/wang-xuanlong.pdf'
 const pdfURL = base + 'resume/wang-xuanlong.pdf'
-const games = ['zombie-cleanup', 'block-skipper', 'twigspan-ants', 'block-isle', 'mobile-match3']
+const games = ['zombie-cleanup', 'block-skipper', 'twigspan-ants', 'block-isle', 'mobile-match3', 'starpatch-pier']
 const sizes = [[1512, 784], [390, 844], [320, 568], [844, 390], [768, 1024]]
 
 async function check(browser, width, height) {

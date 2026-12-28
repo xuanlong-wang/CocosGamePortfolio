@@ -1,16 +1,18 @@
 # CocosGamePortfolio
 
-[访问作品集](https://xuanlong-wang.github.io/CocosGamePortfolio/) · [浏览五款游戏](https://xuanlong-wang.github.io/CocosGamePortfolio/#works) · [预览和下载简历](https://xuanlong-wang.github.io/CocosGamePortfolio/resume/)
+[访问作品集](https://xuanlong-wang.github.io/CocosGamePortfolio/) · [浏览六款游戏](https://xuanlong-wang.github.io/CocosGamePortfolio/#works) · [预览和下载简历](https://xuanlong-wang.github.io/CocosGamePortfolio/resume/)
 
 王璇珑的游戏客户端开发作品集。个人首页展示可拖动的 3D 场景，向下依次是作品集、作品专题、技术拆解、多端开发、AI 协作、简历与联系。每款游戏有独立官网，试玩在对应的 GitHub Pages 页面打开。
 
-查看[五款作品版制作计划](docs/网站制作计划-五款作品版.md)、[验收记录和截图](docs/五款作品版验收记录.md)。
+[Starpatch Pier](https://xuanlong-wang.github.io/CocosGamePortfolio/games/starpatch-pier/) 为第六款作品。[七星齐射演示](https://xuanlong-wang.github.io/CocosGamePortfolio/?case=starpatch-pier#lab) 展示首关同色连通、计分、击退和两种炮塔改装。当前只展示 iOS 客户端和 Web 试玩。
+
+早期版本资料见[五款作品版制作计划](docs/网站制作计划-五款作品版.md)和[验收记录](docs/五款作品版验收记录.md)。
 
 主站使用浏览器原生上下滚动。首页姓名和职业介绍依次入场，后续内容第一次滚入视野时轻微上移、淡入，回看时保持可见。[观看入场与回滚预览](docs/scroll-reveal.mp4)
 
 首页模型可以拖动，作品环支持横向切换。点击「查看作品」展开游戏画面、海报、玩法说明与技术栈。查看[桌面版图文展示](docs/screenshots/briefs-desktop.png)和[手机版图文展示](docs/screenshots/briefs-mobile.png)。
 
-首次点击页面后开始循环播放《浮光 Afterglow》。顶部的声波按钮可以随时静音，旁边的箭头可打开设置，分别调整背景音乐和交互音效。主站、站内简历和五个游戏官网共用声音偏好。滚动、自动轮播和 PDF 翻页不触发音效。
+首次点击页面后开始循环播放《浮光 Afterglow》。顶部的声波按钮可以随时静音，旁边的箭头可打开设置，分别调整背景音乐和交互音效。主站、站内简历和各游戏官网共用声音偏好。滚动、自动轮播和 PDF 翻页不触发音效。
 
 ## 本地预览
 
@@ -48,6 +50,7 @@ npm run dev -- --host 127.0.0.1 --port 5188
 | Block Skipper | `games/block-skipper/` | Swift、UIKit |
 | Twigspan Ants | `games/twigspan-ants/` | Swift、UIKit |
 | 僵尸清除计划 | `games/zombie-cleanup/` | Cocos Creator 3.8.8、TypeScript、Android |
+| Starpatch Pier | `games/starpatch-pier/` | iOS、Swift、SwiftUI、UIKit、Core Animation |
 
 ## GitHub Pages 发布
 

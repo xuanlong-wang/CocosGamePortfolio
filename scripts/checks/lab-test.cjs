@@ -18,7 +18,7 @@ module.exports = async page => {
   const tabs = lab.locator('[data-demo]')
   const results = []
   await action.waitFor({state: 'visible', timeout: 8000})
-  assert.equal(await tabs.count(), cases.length)
+  assert.equal(await tabs.count(), cases.length + 1)
   await lab.evaluate(async section => {
     await Promise.all(Array.from(section.querySelectorAll('img'), img => img.decode()))
   })
@@ -66,6 +66,30 @@ module.exports = async page => {
     assert.ok(overflow <= 1, name + ' horizontal overflow ' + overflow)
     results.push({ name, result: after })
   }
+  await tabs.nth(5).click()
+  await lab.evaluate(section => section.scrollIntoView({behavior: 'instant'}))
+  assert.match(await lab.locator('#wx-game-name').textContent(), /Starpatch Pier/)
+  assert.equal(await explain.getAttribute('aria-expanded'), 'false')
+  const cells = lab.locator('#wx-star-group')
+  for (const branch of ['power', 'freeze']) {
+    assert.match(await status.innerText(), /点选相连的黄星/)
+    assert.match(await svg.textContent(), /36\.0 s/)
+    if (branch === 'power') await cells.click()
+    else await action.press('Enter')
+    assert.match(await status.textContent(), /7 发 · \+245 分 · \+3\.5 秒/)
+    if (branch === 'power') await cells.click()
+    else await action.press('Space')
+    assert.match(await status.textContent(), /93 颗/)
+    assert.match(await svg.textContent(), /245.*39\.5 s/s)
+    assert.equal(await lab.locator('[data-upgrade]:visible').count(), 2)
+    await lab.locator('[data-upgrade="'+branch+'"]').click()
+    assert.match(await svg.textContent(), branch === 'power' ? /0\.75 秒/ : /冻结 8 秒/)
+    assert(await lab.locator('#wx-upgrades').isHidden())
+    await action.click()
+  }
+  await explain.click()
+  assert.match(await answer.textContent(), /StarRound\.swift/)
+  results.push({ name: 'Starpatch Pier', result: '7 shots, 245 points, power and freeze' })
   await select(0)
   return results
 }

@@ -4,8 +4,8 @@ const fs=require('node:fs')
 require('node:fs').mkdirSync('tmp',{recursive:true})
 const {pathToFileURL}=require('node:url')
 const root=process.env.TEST_ROOT || 'http://127.0.0.1:4188/CocosGamePortfolio/'
-const slugs=['block-isle','mobile-match3','block-skipper','twigspan-ants','zombie-cleanup']
-const demos=['CocosBlockIsleSolitaire','MobileMatch3','BlockSkipper','twigspan-ants','ZombieCleanupPlan']
+const slugs=['block-isle','mobile-match3','block-skipper','twigspan-ants','zombie-cleanup','starpatch-pier']
+const demos=['CocosBlockIsleSolitaire','MobileMatch3','BlockSkipper','twigspan-ants','ZombieCleanupPlan','starpatch-pier']
 const local=root==='local'
 const home=local?pathToFileURL('index.html').href:root
 const base=local?pathToFileURL('preview').href+'/':root
@@ -50,10 +50,10 @@ const w=Number(process.env.W||1440)
    if(run('gallery')){
      await at('[data-page=works]').click()
      const count=async n=>assert.equal(await page.locator('[data-work]').count(),n)
-     assert.deepEqual(await page.locator('[data-collection] small').allTextContents(),['5','3','0','2','0','1'])
+     assert.deepEqual(await page.locator('[data-collection] small').allTextContents(),['6','3','0','3','0','1'])
      assert.equal(await selected(),'zombie-cleanup')
      await click('[data-turn="1"]')
-     assert.equal(await selected(),slugs[0])
+     assert.equal(await selected(),slugs[5])
      await page.keyboard.press('ArrowLeft')
      assert.equal(await selected(),slugs[4])
      await click('[data-collection="1"]')
@@ -68,7 +68,27 @@ const w=Number(process.env.W||1440)
      await click('#wx-reset')
      await count(3)
      await click('[data-collection="3"]')
-     await count(2)
+     await count(3)
+     const pier=at('[data-work="starpatch-pier"]')
+     assert(await pier.isVisible())
+     if(await at('#wx-destinations').isHidden()) await click('.wx-filter')
+     await click('[data-os="2"]')
+     await click('[data-store="4"]')
+     assert(await pier.isVisible())
+     for(const i of [1,2,3]){
+       await click('[data-store="'+i+'"]')
+       await count(2)
+       assert.equal(await pier.count(),0)
+     }
+     await click('[data-store="0"]')
+     await click('[data-os="0"]')
+     await click('.wx-filter')
+     for(const label of ['益智消除','灯塔防守']){
+       await page.getByRole('button',{name:label,exact:true}).click()
+       await count(1)
+       assert.equal(await selected(),'starpatch-pier')
+     }
+     await click('[data-genre="0"]')
      for (const [n,group,qty] of [[0,2,0],[2,4,0],[1,5,1]]){
        await click('[data-topic="'+n+'"]')
        await count(qty)
@@ -89,7 +109,7 @@ const w=Number(process.env.W||1440)
      await click('#wx-to-android')
      assert.equal(await at('[data-device][aria-pressed=true]').getAttribute('data-device'),'cocos')
      await click('[data-collection="0"]')
-     await count(5)
+     await count(6)
      await click('[data-genre="2"]')
      await count(2)
      await click('[data-layout="1"]')
@@ -102,11 +122,12 @@ const w=Number(process.env.W||1440)
      assert.equal(await selected(),'twigspan-ants')
      assert(await at('.wx-grid').isVisible())
      await click('[data-collection="0"]')
-     await count(5)
+     await count(6)
      await click('[data-market="1"]')
      assert.match(await at('#wx-note').textContent(),/TapTap/)
      await click('[data-market="0"]')
      assert.equal(await page.locator('.wx-map tbody tr').count(),4)
+     assert(!(await at('.wx-map').textContent()).includes('Starpatch Pier'))
      assert.equal(await page.locator('.wx-map td.wx-no').count(),1)
      await click('[data-topic="3"]')
      assert(await at('#wx-drawer').isHidden())
@@ -137,7 +158,10 @@ const w=Number(process.env.W||1440)
       assert(links.includes(base+entry+'#works'),slug+' backlink')
       assert(links.includes('https://xuanlong-wang.github.io/'+demos[index]+'/'),slug+' demo')
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),slug+' overflow')
-      if(index===4) {
+      if(slug==='starpatch-pier') {
+        await require('./starpatch-test.cjs')(page)
+        console.log('PASS Starpatch Pier, official page, trailer, gallery, posters and lab link')
+      }else if(index===4) {
         await snap('zombie')
         console.log('PASS game',slug,await require('./zombie-test.cjs')(page))
         await click('.cases a[href$="#lab"]')

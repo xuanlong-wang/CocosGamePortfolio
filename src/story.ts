@@ -1,5 +1,5 @@
 import './story.css'
-import { blockSkipper, twigspanAnts, zombieCleanup } from './projects'
+import { blockSkipper, twigspanAnts, zombieCleanup, starpatchPier } from './projects'
 
 const images = import.meta.env.BASE_URL + 'images/'
 
@@ -13,10 +13,10 @@ const platforms = {
   ],
   ios: [
     'iOS 原生开发',
-    '以 Twigspan Ants 为例，切换到两倍速后，工蚁要按顺序完成取货和回程。用不同刷新率模拟，检查切换前后是否漏掉动作。',
-    ['开发环境', 'Xcode · Swift · UIKit'],
+    '在 Starpatch Pier 中，我用 SwiftUI 管理界面，UIKit 绘制棋盘，Core Animation 表现星弹飞行。在 Twigspan Ants 中，我用不同刷新率验证工蚁变速后仍能按顺序取货、回程。',
+    ['开发环境', 'Xcode · Swift · SwiftUI · UIKit'],
     ['验证方式', '模拟器与逻辑测试'],
-    ['原生作品', [blockSkipper, twigspanAnts]],
+    ['原生作品', [blockSkipper, twigspanAnts, starpatchPier]],
   ],
   web: [
     '浏览器内直接试玩',
@@ -95,6 +95,7 @@ const platformMarkup = `
       <figcaption>《僵尸清除计划》 · Web 试玩画面</figcaption>
     </figure>
     <div class="wx-devices" data-screens="ios" hidden>
+      <div class="wx-handset back" style="--ar:.46"><img loading="lazy" decoding="async" src="${images}starpatch-pier/volley.webp" alt="Starpatch Pier 第一关七星齐射"></div>
       <div class="wx-handset front"><img loading="lazy" decoding="async" src="${images}twigspan-ants/carry-8.webp" alt="Twigspan Ants 第八关"></div>
       <div class="wx-terminal"><i></i>FleetCheck.swift<br><b>✓</b> 30 / 60 / 120 Hz<br><b>✓</b> 1× → 2× → 1×</div>
     </div>

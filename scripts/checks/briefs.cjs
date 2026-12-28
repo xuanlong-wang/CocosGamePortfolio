@@ -9,7 +9,8 @@ const games = [
   ['mobile-match3', 'MobileMatch3'],
   ['block-skipper', 'BlockSkipper'],
   ['twigspan-ants', 'twigspan-ants'],
-  ['zombie-cleanup', 'ZombieCleanupPlan']
+  ['zombie-cleanup', 'ZombieCleanupPlan'],
+  ['starpatch-pier', 'starpatch-pier']
 ]
 
 async function check(browser, width, height) {

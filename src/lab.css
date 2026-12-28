@@ -29,7 +29,7 @@
 #lab .wx-answer {margin-top:2.3cqw;border-left:2px solid var(--pop);padding-left:18px}
 #lab .wx-answer p {font-size:clamp(13px,1.48cqw,16px);line-height:1.78;color:#cbd1df}
 #lab .wx-answer strong {display:block;font-size:clamp(15px,1.85cqw,20px);margin-bottom:6px}
-#lab .wx-game-tabs {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.45cqw;margin-top:3.6cqw}
+#lab .wx-game-tabs {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.45cqw;margin-top:3.6cqw}
 #lab .wx-game-tabs button {
   justify-content:flex-start;
   gap:1.1cqw;
@@ -61,11 +61,43 @@
   line-height:1.2;
   margin-top:5px;
 }
+@container (min-width:700px) and (max-width:1040px) {
+  #lab .wx-game-tabs {grid-template-columns:repeat(3,1fr);row-gap:2.5cqw}
+}
 @container (max-width:699px) {
   #lab .wx-sample {width:min(95%,400px);margin:16px auto 0}
   #lab .wx-game-tabs {grid-template-columns:1fr 1fr;gap:16px 10px;margin-top:22px}
   #lab .wx-game-tabs button {gap:10px;padding-top:12px}
-  #lab .wx-game-tabs [data-demo="4"] {grid-column:1 / -1}
   #lab .wx-question + .wx-para {max-width:none}
   #lab .wx-lab-status {bottom:-2%}
 }
+
+/* Opening volley. The native button covers just the seven lit SVG tiles. */
+#lab[data-pier=true] {background:radial-gradient(ellipse 42% 65% at 74% 46%,#173867,transparent),#0b101d}
+#lab[data-pier=true] .wx-sample {aspect-ratio:480/416;container-type:inline-size}
+#lab[data-pier=true] .wx-lab-status {bottom:-1.6%;font-size:clamp(12px,3.1cqw,17px);color:#ffdb8e;white-space:nowrap}
+#lab #wx-star-group {
+  position:absolute;
+  top:36.06%;left:31.875%;width:36.25%;height:41.83%;
+  clip-path:polygon(33.33% 0,100% 0,100% 100%,33.33% 100%,33.33% 66.66%,0 66.66%,0 33.33%,33.33% 33.33%);
+}
+#lab #wx-star-group:hover {background:#fff2}
+#lab #wx-star-group:focus-visible {background:#fffc9480;outline:0}
+#lab #wx-upgrades {position:absolute;inset:50% 23% auto;display:grid;gap:2.8cqw}
+#lab #wx-upgrades button {
+  background:linear-gradient(#fff0a4,#ffb938);
+  color:#442001;border-radius:2.6cqw;height:14cqw;min-height:38px;
+  box-shadow:inset 0 0 0 1px #fff7,0 3px 0 #cb7319;font-weight:700;font-size:clamp(12px,3.85cqw,23px);
+  justify-content:space-between;padding-inline:3cqw;
+}
+#lab #wx-upgrades button:last-child {background:linear-gradient(#cefaff,#60c4ff);color:#062c58;box-shadow:inset 0 0 0 1px #fff7,0 3px 0 #2575b7}
+#lab #wx-upgrades small {font-size:clamp(10px,3.25cqw,18px)}
+#lab #wx-upgrades button:hover {filter:brightness(1.12)}
+#lab #wx-upgrades button:focus-visible {outline:2px solid #fff;outline-offset:3px}
+.pier-shot {opacity:0;animation:pier-shot .54s ease-out}
+@keyframes pier-shot {
+  0% {opacity:1;transform:translate(155px,44px)}
+  50% {opacity:1;transform:translate(238px,83px) scale(1.2)}
+  100% {opacity:0;transform:translate(385px,88px)}
+}
+@media(prefers-reduced-motion:reduce){.pier-shot{animation:none}}

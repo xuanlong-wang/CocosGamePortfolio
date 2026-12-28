@@ -2,8 +2,8 @@ const {chromium}=require('playwright')
 const assert=require('node:assert/strict')
 require('node:fs').mkdirSync('tmp',{recursive:true})
 const {pathToFileURL}=require('node:url')
-const demos=['CocosBlockIsleSolitaire','MobileMatch3','BlockSkipper','twigspan-ants','ZombieCleanupPlan']
-const ids=['block-isle','mobile-match3','block-skipper','twigspan-ants','zombie-cleanup']
+const demos=['CocosBlockIsleSolitaire','MobileMatch3','BlockSkipper','twigspan-ants','ZombieCleanupPlan','starpatch-pier']
+const ids=['block-isle','mobile-match3','block-skipper','twigspan-ants','zombie-cleanup','starpatch-pier']
 const root='http://127.0.0.1:4188/CocosGamePortfolio/'
 ;(async()=>{
  const browser=await chromium.launch({headless:true,channel:'chrome',args:['--disable-background-networking','--disable-gpu']})
@@ -35,7 +35,7 @@ const root='http://127.0.0.1:4188/CocosGamePortfolio/'
    await at('[data-page=works]').click()
    await at('#wx-project').click()
  }
- console.log('PASS all five game links, tech demos, browser back',url)
+ console.log('PASS all six game links, tech demos, browser back',url)
  assert.deepEqual(errors,[])
  await page.close()
  }

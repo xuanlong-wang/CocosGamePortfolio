@@ -89,6 +89,7 @@ async function check(browser, width, part) {
         ['mobile-match3', 7, '#arrows [role=button]'],
         ['block-skipper', 8, '#place'],
         ['twigspan-ants', 9, '.browse button:last-child'],
+        ['starpatch-pier', 3, '[aria-controls="posters"]'],
         ['zombie-cleanup', 10, '#rail [data-shot]'],
       ]) {
         await visit(base + 'games/' + slug + '/' + entry)
@@ -139,7 +140,11 @@ async function check(browser, width, part) {
       await click('[data-demo="' + i + '"]')
       await expectSound(slot, '#wx-action')
     }
-    console.log('PASS', width, 'five game demos')
+    await click('[data-demo="5"]')
+    await expectSound(1, '#wx-star-group')
+    await expectSound(10, '#wx-star-group')
+    await expectSound(1, '[data-upgrade="freeze"]')
+    console.log('PASS', width, 'six game demos')
     await click('.aud-more')
     assert(await at('#aud-mixer').evaluate(el => {
       const r = el.getBoundingClientRect()

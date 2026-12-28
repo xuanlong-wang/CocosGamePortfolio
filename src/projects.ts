@@ -149,4 +149,28 @@ export const zombieCleanup: Project = {
   color: '#ff9c43',
 }
 
-export const projects: Project[] = [blockIsle, mobileMatch3, blockSkipper, twigspanAnts, zombieCleanup]
+export const starpatchPier: Project = {
+  id: 'starpatch-pier',
+  title: 'Starpatch Pier',
+  genres: ['益智消除', '灯塔防守'],
+  stack: 'Swift · SwiftUI · UIKit · Core Animation',
+  stores: [],
+  description: '点亮相连的同色星星，让灯塔开炮击退海怪。主线有 30 关，每隔 5 关，蟹王就会出现在码头。',
+  headline: '消掉星星，为灯塔争取时间',
+  scenes: [
+    ['七星齐射', 'volley', '第一关消除七颗黄星，灯塔向河豚齐射', '轻点相邻的黄星可以预览收益，再点一次开炮。首关这组七颗星能得 245 分，七发星弹让河豚晚 3.5 秒撞到灯塔。'],
+    ['炮塔改装', 'upgrade', '将三连块放入炮塔改装盘，选择横排或竖列', '一次消掉至少六颗星，且还有下一组能消，就能改装炮塔。横放强化火力，竖放立即冻结敌人，每局只能选一次。'],
+    ['冻结蟹王', 'freeze', '第 5 关，蟹王被冰封在海面上', '蟹王只需 24 秒就能到达灯塔。选择冻结能争取 8 秒，趁机清掉大片星星，避免第二次撞击。'],
+    ['海报', 'poster-1', '海鹦与七星齐射的宣传海报', '进入官网可以观看首关实录，浏览五张海报。想换个节奏，还可以在拼块挑战中填满棋盘的整行或整列。'],
+  ],
+  engine: 'iOS 原生',
+  dimension: '2D',
+  platforms: ['iOS'],
+  format: '完整游戏',
+  icon: base + 'images/starpatch-pier/icon.webp',
+  href: base + 'games/starpatch-pier/' + entry,
+  demoUrl: 'https://xuanlong-wang.github.io/starpatch-pier/',
+  color: '#ffcc59',
+}
+
+export const projects: Project[] = [blockIsle, mobileMatch3, blockSkipper, twigspanAnts, zombieCleanup, starpatchPier]

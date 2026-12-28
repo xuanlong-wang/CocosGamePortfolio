@@ -85,3 +85,37 @@ export function towerPlacement(touchX: number, touchY: number) {
   const blocked = Math.abs(y - roadY) < pad
   return { x, y, blocked }
 }
+
+// Starpatch Pier, Levels.json, level 1. The gallery zooms in on the middle
+// 5 × 5 cells, but the search, score and upgrade check use the whole board.
+export const pierBoard = [
+  'PPRBBRYGGR', 'GGRPGBBRPY', 'RBPPGRPBYG', 'BRRGYYPRBG', 'GGPYYYGGBR',
+  'RBGGYYBRRP', 'PPBRGBGPYG', 'YGRPBBYGGP', 'RYGPRGGPRY', 'GBBYBBBRPP',
+].join('')
+
+export function pierVolley(start: number, seconds = 36) {
+  if (!Number.isInteger(start) || !pierBoard[start]) throw new RangeError('Invalid star cell')
+  const group = new Set([start])
+  for (const cell of group) {
+    const col = cell % 10
+    const adjacent = [cell - 10, cell + 10]
+    if (col > 0) adjacent.push(cell - 1)
+    if (col < 9) adjacent.push(cell + 1)
+    for (const next of adjacent) {
+      if (pierBoard[next] === pierBoard[start]) group.add(next)
+    }
+  }
+  if (group.size < 2) throw new RangeError('A match needs at least two stars')
+  const shots = group.size
+  // Pack the surviving stars down, then shift nonempty columns left.
+  const columns: string[] = []
+  for (let x = 0; x < 10; x++) {
+    let column = ''
+    for (let i = x; i < 100; i += 10) if (!group.has(i)) column += pierBoard[i]
+    if (column) columns.push(column.padStart(10, '.'))
+  }
+  const hasMatch = columns.some((column, x) => Array.from(column).some((color, y) =>
+    color !== '.' && (color === column[y+1] || color === columns[x+1]?.[y])))
+  const bonus = Math.min(shots * .5, Math.max(0, 41 - seconds))
+  return { group, shots, points: 5 * shots ** 2, bonus, time: seconds + bonus, upgrade: shots >= 6 && hasMatch }
+}
