@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#090a0e" />
+    <title>个人简历 · 王璇珑</title>
+  </head>
+  <body>
+    <main class="resume">
+      <div class="resume-profile">
+        <section class="resume-intro" aria-labelledby="resume-heading">
+          <p class="resume-label">个人简历 <span lang="fr">RÉSUMÉ</span></p>
+          <h1 id="resume-heading">王璇珑</h1>
+          <p class="resume-role">游戏客户端开发工程师</p>
+          <p class="resume-scope">专注于 Cocos Creator 与 Unity 的 2D 和 3D 游戏开发</p>
+          <div class="resume-links">
+            <a class="resume-download" href="./wang-xuanlong.pdf" download="王璇珑-Cocos游戏开发-近两年.pdf">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4" />
+              </svg>
+              下载 PDF
+            </a>
+            <a class="resume-open" href="https://xuanlong-wang.github.io/curriculumvitae/" target="_blank" rel="noopener noreferrer">
+              在线简历
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg>
+            </a>
+          </div>
+        </section>
+        <section class="resume-selected" aria-labelledby="resume-projects" aria-roledescription="轮播">
+          <div class="resume-row">
+            <h2 id="resume-projects">代表作品</h2>
+            <div class="game-controls" role="group" aria-label="作品轮播控制" hidden>
+              <button type="button" id="games-prev" aria-controls="resume-games" aria-label="上一款作品" title="上一款作品">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>
+              </button>
+              <button type="button" id="games-toggle" aria-controls="resume-games" aria-label="暂停轮播">
+                <svg class="pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></svg>
+                <svg class="play" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg>
+              </button>
+              <button type="button" id="games-next" aria-controls="resume-games" aria-label="下一款作品" title="下一款作品">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+              </button>
+            </div>
+            <a class="resume-all" href="../#works">全部作品
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>
+            </a>
+          </div>
+          <div class="resume-games" id="resume-games"><div class="game-track"></div></div>
+        </section>
+      </div>
+
+      <section class="resume-viewer" aria-label="简历预览">
+        <div class="resume-tools">
+          <div class="resume-controls resume-pager" role="group" aria-label="切换页码">
+            <button type="button" id="page-prev" disabled aria-label="上一页" title="上一页">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" /></svg>
+            </button>
+            <span id="page-number" aria-live="polite" aria-atomic="true"></span>
+            <button type="button" id="page-next" disabled aria-label="下一页" title="下一页">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></svg>
+            </button>
+          </div>
+          <div class="resume-controls resume-zoom" role="group" aria-label="预览缩放">
+            <button type="button" id="zoom-out" disabled aria-label="缩小" title="缩小">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16" /></svg>
+            </button>
+            <button type="button" id="zoom-reset" disabled title="恢复适合宽度" aria-label="重置为适合宽度">100%</button>
+            <button type="button" id="zoom-in" disabled aria-label="放大" title="放大">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16" /></svg>
+            </button>
+          </div>
+          <div class="resume-controls resume-modes">
+            <button type="button" id="fit-page" disabled aria-pressed="false" title="整页显示" aria-label="整页显示">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M8 3H4v4m12-4h4v4M4 17v4h4m12-4v4h-4"/><rect x="8" y="7" width="8" height="10" rx=".6"/>
+              </svg>
+              <span>整页</span>
+            </button>
+            <a class="resume-original" href="./wang-xuanlong.pdf" target="_blank" rel="noopener" aria-label="打开原件" title="打开原件">
+              <span>打开原件</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6m-8 2 8-8M9 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-4"/></svg>
+            </a>
+          </div>
+        </div>
+        <div id="pdf-page" tabindex="0" role="region" aria-label="PDF 页面，可滚动阅读，用左右方向键翻页" aria-busy="true"></div>
+        <div class="resume-notice" role="status">
+          <span id="pdf-status">正在加载简历…</span>
+          <button type="button" id="pdf-retry" hidden>重新加载</button>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/resume.ts"></script>
+  </body>
+</html>

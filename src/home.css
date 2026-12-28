@@ -1,0 +1,154 @@
+html {scroll-behavior:smooth;scrollbar-width:none}
+html::-webkit-scrollbar {display:none}
+/* Individual translate keeps the device perspectives and carousel transforms intact. */
+@keyframes portfolio-enter {
+  from {opacity:0; translate:0 clamp(18px, 3.2svh, 28px)}
+  to {opacity:1; translate:0 0}
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  #home .reveal-wait:not(:focus-within) {opacity:0}
+  #home .reveal-in {
+    animation:portfolio-enter 560ms cubic-bezier(.22,.68,.24,1) var(--enter-delay,0ms) backwards
+  }
+  .introduction h1 {--enter-delay:115ms}
+  .introduction .role {--enter-delay:230ms}
+  .introduction .cta {--enter-delay:345ms}
+  .home-hints {--enter-delay:440ms}
+}
+body {background:#090a0e}
+#home > section {position:relative}
+#home > section:not(#intro) {
+  display:flow-root;
+  isolation:isolate;
+  min-height:calc(100svh - var(--header-h));
+  align-content:center;
+}
+.scene-plane {position:relative}
+#intro > .scene-plane {height:100vh;height:100svh;overflow:clip;min-height:320px}
+#intro > .scene-plane {isolation:isolate;display:flex;align-items:center;
+  background:radial-gradient(ellipse at 66% 55%,#141825 0%,#0c0e15 40%,transparent 68%),#090a0e}
+.introduction {margin:0 0 0 5.45vw;position:relative;z-index:1;width:fit-content;pointer-events:none}
+.introduction>* {pointer-events:auto;width:fit-content}
+.eyebrow {display:flex;align-items:center;gap:1.5em;font-size:clamp(14px,min(1.27vw,2.4svh),26px);letter-spacing:.22em;font-weight:650;line-height:1.2;margin:0}
+.eyebrow::before {content:'';height:2px;width:2.25em;background:currentColor}
+.introduction h1 {font-size:min(8.3vw,15.5svh);margin:.23em 0 .16em -.045em;line-height:1.13;letter-spacing:.04em;font-weight:700}
+.role {margin:0; font-size:clamp(18px,min(1.86vw,3.4svh),42px);letter-spacing:.04em;line-height:1.55;font-weight:400;color:#e2dfdf}
+.cta {margin-top:1.52em; font-size:clamp(18px,min(1.65vw,3.1svh),32px); line-height:1.25;background:var(--paper);color:#090a0e;
+ display:inline-flex;gap:.55em;align-items:center;padding:.61em 1.27em;border-radius:3em; font-weight:650;transition:transform .35s,background .35s}
+.cta svg {width:.87em;stroke-width:3;fill:none;stroke:currentColor;transition:transform .3s}
+.cta:hover {background:#cff5ff;transform:translateY(-3px)}
+.cta:hover svg {transform:translate(2px,-2px)}
+.cta:active {transform:scale(.96)}
+.sculpture {width:min(76vw,125svh);aspect-ratio:1.22;position:absolute;left:64%;top:50%;transform:translate(-50%,-50%);touch-action:pan-y;user-select:none;
+ mask-image:linear-gradient(180deg,transparent,#000 3%,#000 95%,transparent)}
+.sculpture canvas,.sculpture img {pointer-events:none;position:absolute;inset:0;width:100%;height:100%;display:block}
+.sculpture img {object-fit:contain}
+.sculpture.active img {visibility:hidden}
+.sculpture.active {cursor:grab}
+.sculpture.active.grabbing {cursor:grabbing}
+.halo {width:48px;height:48px;border-radius:50%;border:1px solid #fff;position:absolute;left:0;top:0;pointer-events:none; opacity:0;
+  margin:-24px;display:grid;place-items:center;transition:opacity .18s,scale .18s}
+.halo:before {content:'';display:block;background:#fff;border-radius:50%;width:6px;height:6px}
+@media (hover:hover) and (pointer:fine) {
+ .sculpture.active.pointing {cursor:none}
+ .sculpture.pointing .halo {opacity:1}
+ .grabbing .halo {scale:.68}
+}
+.home-hints {position:absolute;left:var(--gutter);right:var(--gutter);bottom:5.2svh;display:flex;align-items:center;justify-content:space-between;
+ color:#d3d3d4; font-size:clamp(14px,1.12vw,21px);pointer-events:none}
+.home-hints a,.home-hints span {display:flex;align-items:center;gap:.72em;line-height:1}
+.home-hints a {pointer-events:auto;min-height:42px}
+.home-hints svg {fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;height:1.65em}
+.home-hints span svg {height:1.9em}
+.home-hints a:hover {color:#a9edff}
+.home-hints a svg {transition:transform .25s}
+.home-hints a:hover svg {transform:translateY(5px)}
+.sculpture:not(.active) ~ .home-hints .drag-note {display:none}
+/* On wide windows the canvas edge is visible inside the screen. */
+@media(min-aspect-ratio: 17/10) {
+  .sculpture {
+    mask-image:linear-gradient(180deg,transparent,#000 3%,#000 95%,transparent),
+               linear-gradient(90deg,#000 91%,transparent);
+    mask-composite:intersect;
+  }
+}
+@media(max-aspect-ratio: 11/10) {
+  #intro > .scene-plane {align-items:flex-start}
+  .introduction {margin-top:calc(var(--header-h) + 4svh);margin-left:7vw}
+  .introduction h1 {font-size:min(15vw,9vh);margin:.18em 0}
+  .eyebrow {font-size:clamp(11px,2.45vw,16px)}
+  .role {font-size:clamp(16px,4.05vw,23px)}
+  .cta {margin-top:1.1em;padding:.6em 1.2em;font-size:clamp(16px,3.65vw,21px)}
+  .sculpture {left:52%;top:66%;width:min(122vw,68svh)}
+  .home-hints {bottom:1.8svh;font-size:13px}
+}
+@media(max-aspect-ratio:11/10) and (max-height:690px) {
+  .introduction {margin-top:calc(var(--header-h) + 1svh)}
+  .introduction h1{font-size:8svh}
+  .sculpture {width: min(108vw,60svh);top:70%}
+}
+@media(max-aspect-ratio:11/10) and (max-height:615px) {
+  #intro > .scene-plane {min-height:560px}
+  .introduction {margin-top:calc(var(--header-h) + 10px)}
+  .introduction h1 {font-size:clamp(37px,7.2svh,43px)}
+  .role {font-size:15px;line-height:1.42}
+  .cta {margin-top:.85em;padding:.55em 1.15em}
+  .sculpture {top:71%;width:min(104vw,54svh)}
+  .home-hints {bottom:.8svh}
+}
+@media(min-aspect-ratio: 11/10) and (max-height:520px) {
+ .introduction h1{font-size:12svh}
+ .role,.cta{font-size:16px}
+ .eyebrow,.home-hints{font-size:12px}
+ .home-hints{bottom:1svh}
+ .cta{margin-top:1em}
+}
+@media (prefers-reduced-motion: reduce) {
+  html {scroll-behavior:auto}
+  .sculpture.active img {visibility:visible}
+  .sculpture canvas, .home-hints .drag-note, .sculpture .halo {display:none}
+  .sculpture.active {cursor:default}
+}
+
+/* The navigation stays in view as the page leaves the 3D introduction. */
+html {scroll-padding-top:var(--header-h)}
+.home-nav {isolation:isolate;transition:background .24s,border-color .24s;border-bottom:1px solid transparent}
+.home-nav:before {content:'';position:absolute;inset:0 0 -36% 14%;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,transparent,#090a0edb 32%,#090a0ef5 70%);mask-image:linear-gradient(#000 0%,#000 47%,transparent 100%)}
+.home-nav.scrolled {background:#090a0eea;backdrop-filter:blur(15px);border-color:#ffffff14}
+.home-nav.scrolled:before {display:none}
+.home-nav nav {gap:clamp(16px,2.85vw,42px);font-size:clamp(13px,1.45vw,18px);white-space:nowrap}
+.home-nav nav a {line-height:1.14}
+.home-nav nav a:last-child {border-color:#fff9f2dc}
+@media(max-width:700px) {
+  :root {--header-h:98px}
+  .home-nav {background:#090a0e;align-items:stretch}
+  .home-nav:before {display:none}
+  .home-nav .site-mark {position:absolute;top:3px}
+  .home-nav nav {display:grid;width:100%;grid-template-columns:repeat(4,1fr);grid-template-rows:51px 46px;
+   gap:0;font-size:clamp(12px,3.48vw,16px);justify-items:center;align-items:center}
+  .home-nav nav:before {content:'';position:absolute;top:51px;left:var(--gutter);right:var(--gutter);height:1px;background:#ffffff21}
+  .home-nav nav a {grid-row:2;min-height:44px}
+  .home-nav nav a[aria-current]:before {right:calc(100% + .34em);width:.41em;height:.41em}
+  .home-nav nav a[data-page="home"] {grid-area:1/2;justify-self:start}
+  .home-nav nav a[data-page="works"] {grid-area:1/2/2/4;justify-self:center;margin-left:-6vw}
+  .home-nav nav a:last-child {grid-area:1/3/2/5;justify-self:end;min-height:34px;gap:.4em}
+  .home-nav nav a:nth-child(3) {justify-self:start}
+  .home-nav nav a:nth-child(6) {justify-self:end}
+  .home-nav nav a:nth-child(4) {margin-left:-4vw}
+  .home-nav nav a:nth-child(5) {margin-left:3vw}
+}
+@media (min-width:701px) and (max-width:850px) {
+  .home-nav nav {gap:2.35vw;font-size:13px}
+}
+@media (orientation:landscape) and (max-height:520px) {
+  :root {--header-h:52px;--gutter:3vw}
+  .home-nav {align-items:center}
+  .home-nav .site-mark {position:static}
+  .home-nav .site-mark img {width:4.5vw}
+  .home-nav nav {display:flex;width:auto;gap:2.35vw;font-size:clamp(10px,1.95vw,14px)}
+  .home-nav nav:before {display:none}
+  .home-nav nav a[data-page] {margin:0}
+  .home-nav nav a:last-child {min-height:28px}
+  .introduction {margin-top:1.4em}
+}

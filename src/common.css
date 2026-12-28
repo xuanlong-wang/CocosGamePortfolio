@@ -1,0 +1,71 @@
+:root {
+  color-scheme: dark;
+  --header-h: clamp(74px, 10.8svh, 118px);
+  --gutter: clamp(22px, 3.35vw, 90px);
+  --paper: #fbf8f2;
+  --ice: #20daff;
+  color: var(--paper);
+  background: #090a0e;
+  font-family: 'Helvetica Neue', Helvetica, Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+*, *::before, *::after {box-sizing: border-box}
+body {margin:0}
+a {color: inherit; text-decoration:none}
+button {font:inherit; color:inherit;cursor:pointer}
+button:disabled {cursor:default}
+button, a {touch-action:manipulation}
+:focus-visible {outline:2px solid var(--ice);outline-offset:5px}
+::selection {background:#b6e9ff; color:#060710}
+.site-header {
+  position: fixed;
+  z-index: 30;
+  inset: 0 0 auto;
+  height: var(--header-h);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 var(--gutter);
+  pointer-events:none;
+}
+.site-header a,.site-header nav {pointer-events:auto}
+.site-mark {display:flex; align-items:center; min-height:44px}
+.site-mark img {width:clamp(42px,3.9vw,70px); transition: transform .5s cubic-bezier(.2,.75,.3,1)}
+.site-mark:hover img {transform:rotate(-12deg) scale(1.08)}
+.site-header nav, .site-header nav a {display:flex; align-items:center}
+.site-header nav {gap:clamp(36px,4.2vw,86px); font-size:clamp(16px,1.15vw,23px); font-weight:500;line-height:1.1}
+.site-header nav a {position:relative; transition:color .2s,background .2s; padding:12px 0}
+.site-header nav a[aria-current]::before {
+  content:'';position:absolute;right:calc(100% + .69em);top:50%;translate:0 -50%;
+  width:.48em;height:.48em;background:var(--ice);border-radius:50%
+}
+.site-header nav a:last-child {
+  padding:.5em 1.15em;
+  border:1.5px solid currentColor;
+  gap:.48em;
+  border-radius:50px;
+}
+.site-header nav a:last-child[aria-current] {padding-left:1.9em}
+.site-header nav a:last-child[aria-current]::before {left:.87em}
+.site-header svg {width:.78em; transition: transform .34s}
+@media (hover: hover) {
+ .site-header nav a:hover {color:#8eeaff}
+ .site-header nav a:last-child:hover {background:var(--paper); border-color:var(--paper); color:#090a0e}
+ .site-header nav a:hover svg {transform:translate(2px,-2px)}
+}
+@media (max-width:700px) {
+  :root {--header-h:72px; --gutter:5vw}
+  .site-header nav {gap:7vw;font-size:14px}
+  .site-mark img {width:36px}
+  .site-header nav a:last-child {padding:.5em .84em}
+}
+@media (max-height:520px) and (orientation:landscape) {
+ :root {--header-h:54px}
+ .site-header nav {font-size:14px}
+ .site-mark img {width:34px}
+}
+@media (prefers-reduced-motion: reduce) {
+ *, *::before, *::after {animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}

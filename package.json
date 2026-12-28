@@ -1,0 +1,24 @@
+{
+  "name": "xuanlong-game-portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run build:site && npm run build:local",
+    "build:site": "tsc --noEmit && vite build",
+    "build:local": "node scripts/build-local.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.188.0",
+    "gsap": "^3.13.0",
+    "pdfjs-dist": "^5.4.624"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/three": "^0.188.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.0"
+  }
+}

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fff9df">
+  <meta name="description" content="MobileMatch3 是一款以花园为舞台的竖屏箭头解谜游戏。点选箭头，理清出口顺序，解开 60 关的路径谜题。">
+  <title>MobileMatch3 · 花园里的箭头谜题</title>
+  <link rel="icon" href="/images/mobile-match3/icon.png">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4.5Q5 2 7.2 3.2L21 11q1.75 1 0 2L7.2 20.8Q5 22 5 19.5Z"/></symbol>
+    <symbol id="picture" viewBox="0 0 24 24"><rect x="3" y="2" width="18" height="20" rx="3"/><circle cx="14" cy="8" r="1.8"/><path d="m3 16 5-5 5 5 3-3 5 5"/></symbol>
+    <symbol id="restart" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1.3 7"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><path d="M12 1v2m-8 1 2 2M1 11h2m18 0h2M18 6l2-2M7 11a5 5 0 1 1 8 4l-1 3h-4l-1-3q-2-1-2-4ZM10 21h4"/></symbol>
+    <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  </svg>
+
+  <header id="nav">
+    <a class="wordmark" href="#intro">MobileMatch<i>3</i></a>
+    <a class="back" href="../../#works" hidden><svg aria-hidden="true"><use href="#arrow"/></svg>返回作品集</a>
+    <nav aria-label="页内导航">
+      <a href="#intro" aria-current="location">游戏介绍</a>
+      <a href="#puzzle">玩法体验</a>
+      <a href="#gallery">实机画面</a>
+      <a href="#development">开发解析</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="intro" class="hero">
+      <div class="garden" aria-hidden="true"><img fetchpriority="high" src="/images/mobile-match3/garden.png" width="941" height="1672" alt=""></div>
+      <div class="breeze" aria-hidden="true"></div>
+      <div class="hero-content">
+        <div class="crest" aria-hidden="true"><img width="1280" height="1280" src="/images/mobile-match3/icon.png" alt=""></div>
+        <h1>MobileMatch<i>3</i></h1>
+        <p class="catch">让每一支箭头，找到它的出口。</p>
+        <div class="hero-actions">
+          <a class="play" target="_blank" rel="noopener noreferrer" href="https://xuanlong-wang.github.io/MobileMatch3/"><svg aria-hidden="true"><use href="#play"/></svg>在线试玩</a>
+          <a class="poster-link" data-art="poster" href="../../images/mobile-match3/poster.png"><svg aria-hidden="true"><use href="#picture"/></svg>游戏海报</a>
+        </div>
+      </div>
+      <a class="down" href="#puzzle"><svg aria-hidden="true"><use href="#arrow"/></svg>向下探索</a>
+    </section>
+
+    <section class="lesson" id="puzzle" aria-labelledby="lesson-title">
+      <div class="container two-col">
+        <div class="lesson-copy">
+          <p class="overline">第 1 关 · 互动演示</p>
+          <h2 id="lesson-title">先点哪支箭头？</h2>
+          <p class="lead">看准箭尖的方向，点一下，把它送出棋盘。路上有其他箭头挡着，它就会退回来，你也会失去一颗心。</p>
+          <p class="lead">先清出通道，再试一次。看看能不能保住三颗心，送走全部六支箭头。</p>
+          <a class="text-link" target="_blank" rel="noopener noreferrer" href="https://xuanlong-wang.github.io/MobileMatch3/">试玩完整的 60 关 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <div class="playground">
+          <div class="game-bar">
+            <span id="hearts" role="img" aria-label="剩余三颗心"><i></i><i></i><i></i></span>
+            <span id="count">0 / 6</span>
+          </div>
+          <div class="demo">
+            <svg id="board" viewBox="0 0 280 320" role="group" aria-label="首关六支箭头，点选或按回车让箭头离场">
+              <defs><pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle fill="#b5be8c" cx="20" cy="20" r="2.3"/></pattern></defs>
+              <rect fill="url(#dots)" width="280" height="320" stroke="none"/>
+              <g id="arrows"></g>
+            </svg>
+            <div id="result" hidden><strong></strong><button type="button" class="play" data-restart>再试一次</button></div>
+          </div>
+          <p id="status" role="status">点选箭头，试试第一步。</p>
+          <div class="demo-tools">
+            <button type="button" id="hint"><svg aria-hidden="true"><use href="#sun"/></svg>提示</button>
+            <button type="button" data-restart><svg aria-hidden="true"><use href="#restart"/></svg>重玩</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" aria-labelledby="art-title">
+      <div class="container">
+        <p class="overline">实机画面与海报</p>
+        <h2 id="art-title">从第一步，到最后一关</h2>
+        <div class="prints">
+          <a data-art="grid" href="../../images/mobile-match3/grid.png"><figure>
+            <img width="720" height="1280" src="/images/mobile-match3/grid.png" loading="lazy" alt="第一关中六支箭头的位置和网格辅助线">
+            <figcaption>第一关 · 打开网格 <svg aria-hidden="true"><use href="#zoom"/></svg></figcaption>
+          </figure></a>
+          <a data-art="level-59" href="../../images/mobile-match3/level-59.png"><figure>
+            <img width="720" height="1280" src="/images/mobile-match3/level-59.png" loading="lazy" alt="第 59 关中路径相互交错的箭头">
+            <figcaption>第 59 关 · 交错路径 <svg aria-hidden="true"><use href="#zoom"/></svg></figcaption>
+          </figure></a>
+          <a data-art="levels" href="../../images/mobile-match3/levels.png"><figure>
+            <img width="720" height="1280" src="/images/mobile-match3/levels.png" loading="lazy" alt="选关界面的最后一页，第 60 关已解锁">
+            <figcaption>选关 · 解锁第 60 关 <svg aria-hidden="true"><use href="#zoom"/></svg></figcaption>
+          </figure></a>
+          <a data-art="poster" href="../../images/mobile-match3/poster.png"><figure>
+            <img src="/images/mobile-match3/poster.png" loading="lazy" alt="MobileMatch3 竖版游戏海报">
+            <figcaption>游戏海报 <svg aria-hidden="true"><use href="#zoom"/></svg></figcaption>
+          </figure></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="development" aria-labelledby="dev-title">
+      <div class="container two-col">
+        <div class="dev-intro">
+          <p class="overline">开发解析</p>
+          <h2 id="dev-title">箭头背后的逻辑</h2>
+          <p class="specs">Cocos Creator 2.4.15 · TypeScript<br>2D 竖屏 · Web Mobile</p>
+        </div>
+        <div class="notes">
+          <details open>
+            <summary>通道里，还有谁？</summary>
+            <p>箭尖沿最后一段的方向前进，箭尾沿原来的折线跟进。判断出口时，要看这条通道的宽度，还要逐一检查其他箭头的三角形头部、线段和圆形尾端。</p>
+            <p>如果前方的箭头正在飞出，后一次点击会进入等待队列。每帧更新位置后，游戏按点击顺序复查，通道一空就可以出发。</p>
+          </details>
+          <details>
+            <summary>怎样验证 60 关都有出口？</summary>
+            <p>整套关卡共 584 支箭头。求解器与游戏共用阻挡规则，把每一轮能离场的箭头挑出来，再检查余下的路径。若棋盘还有箭头却找不到下一步，就能定位相互锁住的那一组。</p>
+          </details>
+          <details>
+            <summary>放大棋盘后，点到的是哪一支？</summary>
+            <p>棋盘由 7 列、8 行点阵组成。缩放范围是 0.75 倍到 1.5 倍。点击时先把触点换算到棋盘坐标，再测试箭头形状；网格与箭身共用坐标，移动后仍能对齐。</p>
+          </details>
+          <details>
+            <summary>箭头飞到一半退出，怎么续玩？</summary>
+            <p>进度只记录已经完全离场的箭头。恢复时重新摆放尚未离场的箭头，同时读回剩余时间、爱心、缩放比例、棋盘位置和网格开关，避免把一次未完成的移动提前算作消除。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <a class="wordmark" href="#intro">MobileMatch<i>3</i></a>
+    <a class="text-link" target="_blank" rel="noopener noreferrer" href="https://xuanlong-wang.github.io/MobileMatch3/">在线试玩 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
+
+  <dialog id="lightbox" aria-label="图片大图">
+    <button type="button" class="close" aria-label="关闭大图" autofocus><svg aria-hidden="true"><use href="#cross"/></svg></button>
+    <img alt="">
+    <div class="lightbox-bar">
+      <button type="button" aria-label="上一张"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <span aria-live="polite"></span>
+      <button type="button" aria-label="下一张"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+  </dialog>
+</body>
+</html>

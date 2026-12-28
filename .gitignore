@@ -1,0 +1,11 @@
+node_modules/
+dist/
+preview/
+.DS_Store
+.vite/
+.env*.local
+*.tsbuildinfo
+*.log
+/*.pdf
+
+tmp/

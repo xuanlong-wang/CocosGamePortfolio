@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#047cea">
+  <title>Block Skipper · 游戏介绍与开发解析</title>
+  <meta name="description" content="在 Block Skipper 的两座海岛间航行，体验方块消除与港湾建设。在线试玩，浏览游戏海报，了解原生 iOS 版的棋盘结算、拖动交互与存档机制。">
+  <link rel="icon" href="/images/block-skipper/icon.png">
+  <link rel="stylesheet" href="/src/block-skipper.css">
+</head>
+<body id="top">
+  <header>
+    <a class="back" href="../../#works">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg>
+      返回作品集
+    </a>
+    <nav aria-label="作品导航">
+      <a href="#voyage">游戏介绍</a>
+      <a href="#posters">游戏海报</a>
+      <a href="#development">开发解析</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <picture>
+        <source media="(max-aspect-ratio: 9/10)" srcset="/images/block-skipper/harbor-tall.webp">
+        <img src="/images/block-skipper/harbor-wide.webp" width="1774" height="887" alt="" fetchpriority="high">
+      </picture>
+      <h1 id="title"><img src="/images/block-skipper/block-skipper.webp" width="1090" height="662" alt="Block Skipper" fetchpriority="high"></h1>
+      <p>消除方块，点亮海湾</p>
+      <a class="play" href="https://xuanlong-wang.github.io/BlockSkipper/" target="_blank" rel="noopener noreferrer">
+        <svg aria-hidden="true" width="18" height="20" viewBox="0 0 18 20"><path d="M4 2Q1 0 1 4v12q0 4 3 2l12-6q3-2 0-4Z" fill="white" stroke="#33710a" stroke-width="1.8"/></svg>
+        在线试玩
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 17 17"><path d="M2 15 15 2M2 2h13v13" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+      </a>
+      <div class="suns" aria-hidden="true"><i></i><i></i><i></i></div>
+      <svg class="wave" aria-hidden="true" viewBox="0 0 1440 84" preserveAspectRatio="none"><path fill="#ffffff9e" d="M0 48Q238-16 535 30T1093 44T1440 30V84H0Z"/><path fill="#f4fcff" d="M0 33Q150 69 399 50T917 47T1440 27V84H0Z"/></svg>
+    </section>
+    <section id="voyage">
+      <div class="voyage-intro">
+        <img class="sail" src="/images/block-skipper/sail.webp" alt="">
+        <div>
+          <h2>两座海岛，<em>60 关航程</em></h2>
+          <p>把方块放进 10 × 10 的棋盘，填满一行或一列就能消除，颜色不限。<br>一路破冰、清除藤蔓、解开锁链，收集六件航海纪念品。</p>
+        </div>
+        <img class="compass" src="/images/block-skipper/compass.webp" alt="">
+      </div>
+      <div class="posters" id="posters" role="group" aria-label="游戏海报，点击可查看大图">
+        <button type="button"><img src="/images/block-skipper/preview.png" data-full="01-Clear-Lines.png" alt="拖放方块，消除整行" loading="lazy"></button>
+        <button type="button"><img src="/images/block-skipper/preview.png" data-full="02-Obstacles.png" alt="冰块、藤蔓与锁链" loading="lazy"></button>
+        <button type="button"><img src="/images/block-skipper/preview.png" data-full="03-Island-Voyage.png" alt="两座海岛间的航线" loading="lazy"></button>
+        <button type="button"><img src="/images/block-skipper/preview.png" data-full="04-Restore-the-Bay.png" alt="修复灯塔，扩建船屋" loading="lazy"></button>
+        <button type="button"><img src="/images/block-skipper/preview.png" data-full="05-Keepsakes.png" alt="六件航海纪念品" loading="lazy"></button>
+      </div>
+      <div class="gallery-note"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="m16 16 6 6M7 10h6M10 7v6"/></svg>点击海报查看大图</div>
+      <div class="harbor">
+        <div class="story">
+          <img src="/images/block-skipper/shell.webp" loading="lazy" alt="">
+          <h2>从灯塔出发，<br>驶向<em>珊瑚码头</em></h2>
+          <p>通过第 30 关，用积攒的金币和木板修好灯塔，就能开启前往珊瑚码头的航线。完成第 60 关，还可以扩建港湾里的船屋。</p>
+          <p>想换个节奏？在经典模式中自由落子，挑战自己的最高分。</p>
+        </div>
+        <figure>
+          <div class="compare">
+            <img src="/images/block-skipper/before.webp" alt="修复前，灯塔四周围着脚手架" loading="lazy">
+            <img src="/images/block-skipper/after.webp" alt="修复后，红白相间的灯塔重新亮起" loading="lazy">
+            <span class="divider" aria-hidden="true"><span>‹ ›</span></span>
+            <input type="range" min="0" max="100" value="48" aria-label="修复前后对比，向左拖动查看修复后的灯塔">
+          </div>
+          <figcaption><span>修复前</span>拖动对比<span>修复后</span></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="development">
+      <div class="dev-inner">
+        <div class="stack"><span>iOS 15+</span>Swift &amp; UIKit</div>
+        <h2>开发解析</h2>
+        <div class="dev-demo">
+          <div class="rule">
+            <h3>一块方块，同时消掉两条线</h3>
+            <p>试试教学关的最后一步。第 6 行和第 4 列共用一个空格，放入一格方块，横竖两条线就同时填满了。</p>
+            <p>在 <code>Board.swift</code> 中，先检查落子涉及的行列，再把命中的格子收进同一个集合。这样交点只会处理一次，锁链也不会被同一回合连续击中两次。</p>
+            <button type="button" id="place">放入方块</button>
+            <p id="outcome" role="status">横竖交点还差一格</p>
+          </div>
+          <div class="board" role="img" aria-label="教学关示例，填补黄色虚线空位可同时消除一行和一列"></div>
+        </div>
+        <div class="notes">
+          <article>
+            <h3>拖放预览</h3>
+            <p>UIKit 追踪手指位置，把方块抬到指尖上方，再吸附到格点。预览和落子共用一套判定，玩家松手前就能看到哪些线会被消除。</p>
+          </article>
+          <article>
+            <h3>本地存档</h3>
+            <p>iOS 版校验玩家状态后，用原子写入更新主存档，再写入备份。主存档损坏时可尝试读取备份，备份写入失败也不会重复发奖。</p>
+          </article>
+          <article>
+            <h3>Web 试玩</h3>
+            <p>网页版用 HTML、CSS 和原生 JavaScript 实现。鼠标与触屏共用指针事件，进度保存在当前浏览器的本地存储中。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a class="back" href="../../#works">← 返回作品集</a>
+    <a href="#top">回到顶部 ↑</a>
+  </footer>
+  <dialog aria-label="海报浏览">
+    <button type="button" class="close" aria-label="关闭海报">×</button>
+    <img alt="">
+    <div class="poster-controls">
+      <button type="button" aria-label="上一张">‹</button>
+      <span role="status"></span>
+      <button type="button" aria-label="下一张">›</button>
+    </div>
+  </dialog>
+  <script type="module" src="/src/block-skipper.ts"></script>
+</body>
+</html>

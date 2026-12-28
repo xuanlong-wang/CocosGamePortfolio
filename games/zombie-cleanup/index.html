@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d1014">
+  <meta name="description" content="驾驶武装直升机掩护车队冲出旧城，在工业园或雪镇建造防线，迎战血月。在线试玩像素风生存塔防游戏《僵尸清除计划》，观看实机演示，了解 Cocos 开发和 Android 部署。">
+  <title>僵尸清除计划 · 末日生存塔防</title>
+  <link rel="icon" type="image/svg+xml" href="/images/zombie-cleanup/mark.svg">
+  <link rel="preload" href="/images/zombie-cleanup/cover.webp" as="image">
+  <link rel="stylesheet" href="/src/zombie-cleanup.css">
+  <script type="module" src="/src/zombie-cleanup.ts"></script>
+</head>
+<body>
+<svg width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <defs>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="pad" viewBox="0 0 32 24"><path stroke-width="2.4" d="M10 4h12q5 0 6 6l2 8c1 5-4 5-6 3l-4-4h-8l-4 4c-2 2-7 2-6-3l2-8q1-6 6-6Z"/><path d="M10 8v6m-3-3h6"/><circle cx="21" cy="12" r="1.4" stroke="none" fill="currentColor"/><circle cx="24" cy="9" r="1.4" stroke="none" fill="currentColor"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+  <symbol id="more" viewBox="0 0 24 24"><path d="m4 6 8 7 8-7m-16 7 8 7 8-7"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></symbol>
+ </defs>
+</svg>
+<header>
+ <div class="wrap navbar">
+  <a class="brand back" href="../../#works"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3M11 4l-8 8 8 8"/></svg><strong>返回作品集</strong></a>
+  <nav id="links" aria-label="主导航">
+   <a href="#home" aria-current="location">首页</a><a href="#features">玩法特色</a><a href="#screens">实机画面</a><a href="#guide">作战指南</a><a href="#development">开发解析</a>
+  </nav>
+  <button class="download" data-dialog="posters"><svg><use href="#download"/></svg>下载海报</button>
+  <button type="button" id="menuKey" aria-label="打开导航" aria-controls="links" aria-expanded="false"><svg><use href="#menu"/></svg></button>
+ </div>
+</header>
+<main>
+ <section id="home" class="hero">
+  <div class="sky"><img src="/images/zombie-cleanup/cover.webp" fetchpriority="high" alt="" width="1839" height="855"></div>
+  <div class="wrap hero-body">
+   <div class="lead">
+    <div class="kicker" lang="en"><i></i> ZOMBIE CLEANUP PLAN</div>
+    <h1><img src="/images/zombie-cleanup/title.webp" alt="僵尸清除计划" width="2172" height="724"></h1>
+    <p>驾驶武装直升机，掩护车队冲出旧城。<br>建造防线，集结小队，迎战下一轮血月。</p>
+    <div class="actions">
+     <a class="primary" target="_blank" rel="noopener noreferrer"><svg><use href="#pad"/></svg>在线试玩</a>
+     <button class="secondary" data-dialog="replay"><span><svg><use href="#play"/></svg></span>实机演示</button>
+    </div>
+   </div>
+  </div>
+  <a href="#features" class="down" aria-label="浏览玩法特色"><svg><use href="#more"/></svg></a>
+ </section>
+ <section id="features" class="wrap block">
+  <div class="section-title"><h2>玩法特色</h2><span>GAMEPLAY</span><i></i></div>
+  <div class="features">
+   <button class="feature" data-shot="fire"><img src="/images/zombie-cleanup/hangar.webp" alt=""><b>空中支援</b><span>机炮压制，呼叫火力覆盖</span><svg><use href="#right"/></svg></button>
+   <button class="feature outpost" data-shot="camp"><img src="/images/zombie-cleanup/outpost.webp" alt=""><b>建造选址</b><span>布置炮塔，封锁进城路口</span><svg><use href="#right"/></svg></button>
+   <button class="feature" data-shot="squads"><img src="/images/zombie-cleanup/squad.webp" alt=""><b>自由编队</b><span>搭配兵种，派出救援小队</span><svg><use href="#right"/></svg></button>
+   <button class="feature" data-shot="blood"><img src="/images/zombie-cleanup/moon.webp" alt=""><b>血月守城</b><span>每十天迎战一轮大尸潮</span><svg><use href="#right"/></svg></button>
+  </div>
+ </section>
+ <section id="screens" class="wrap block">
+  <div class="section-title"><h2>实机画面</h2><span>GALLERY</span><i></i>
+   <div class="controls">
+    <button class="prev" aria-label="上一组画面"><svg><use href="#right"/></svg></button>
+    <button class="next" aria-label="下一组画面"><svg><use href="#right"/></svg></button>
+   </div>
+  </div>
+  <div id="rail" role="region" aria-label="横向滑动查看游戏实机画面"></div>
+ </section>
+ <section id="guide" class="block">
+  <div class="wrap">
+   <div class="section-title"><h2>作战指南</h2><span>FIELD MANUAL</span><i></i></div>
+   <div class="guide">
+    <div class="terrain"><img loading="lazy" src="/images/zombie-cleanup/siege.webp" alt="旧城的四条道路与中央防线示意图"></div>
+    <div class="steps">
+     <details open name="orders"><summary>如何驾驶直升机？</summary><p>从幸存者基地点「出击」，拖动左下摇杆移动，松开就能悬停。旧城战斗会自动瞄准开火。敌群密集时，点右侧「空中炮艇」或「火力覆盖」支援。</p></details>
+     <details name="orders"><summary>第 11 波，该往哪边撤？</summary><p>想优先发展科技，就向东去工业园。想尽快扩充驻军，就向北去雪镇。选定路线后，直升机会随车队飞行，拖动摇杆瞄准扑向车队的伏兵。</p></details>
+     <details name="orders"><summary>怎样在路口布置炮塔？</summary><p>建营后，打开左侧「主城建设」，在「建设与扩容」中选择炮塔。拖到路边的空地，查看射程和噪音。出现绿色可建提示后，点「确认建造」。</p></details>
+     <details name="orders"><summary>怎样组队去救人？</summary><p>打开小地图，点选驻地，进入「小队、运输与区域委任」中的「军队与空勤」。在「自由编队」里选 1 至 7 名军人，点「下令 / 联派」，再选救援目标。</p></details>
+     <details name="orders"><summary>退出试玩后，进度还在吗？</summary><p>在 Web 试玩版中，撤离并建营后，守点进度会自动保存在当前浏览器。下次用同一浏览器打开相同网址，点「继续守点」。清除网站数据会删除本机存档。</p></details>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section id="development" class="wrap block">
+  <div class="section-title"><h2>开发解析</h2><span>DEVELOPMENT</span><i></i></div>
+  <p>我在 Cocos Creator 3.8.8 中用 TypeScript 实现战斗、建造和编队系统，构建 Android 发布包并完成签名与部署。这里提供的是 Web 试玩版。</p>
+  <div class="cases">
+   <a href="../../index.html?case=zombie-cleanup#lab">
+    <h3>炮塔为什么放不下？</h3>
+    <p>炮塔吸附到间距为 30 的网格后，还要检查 60 × 60 的占地。即使中心在路边，塔基仍可能挡住运输车。</p>
+    <b>动手试试炮塔选址 <svg><use href="#right"/></svg></b>
+   </a>
+   <a href="../../index.html#ai">
+    <h3>第 11 波的护送难度怎么调？</h3>
+    <p>我把每条路线的伏击点从 3 处增加到 5 处，定好预警和车损规则，交给 AI 分模块实现，再对比不同支援时机的护送结果。</p>
+    <b>查看 AI 协作与验证 <svg><use href="#right"/></svg></b>
+   </a>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap"><a href="#home" class="brand"><img src="/images/zombie-cleanup/wings.svg" width="47" alt=""><strong>僵尸清除计划</strong></a><span>Cocos Creator · Android</span><a href="#home" class="top">返回顶部 ↑</a></div></footer>
+<dialog id="posters" aria-labelledby="poster-title">
+ <button class="close" aria-label="关闭"><svg><use href="#close"/></svg></button>
+ <h2 id="poster-title">下载海报</h2>
+ <div class="prints">
+  <a href="../../images/zombie-cleanup/posters/placement.png" download="僵尸清除计划-建造选址.png"><img loading="lazy" src="/images/zombie-cleanup/posters/placement.webp" alt=""><b>建造选址 <svg><use href="#download"/></svg></b><small>1440 × 2560 · PNG</small></a>
+  <a href="../../images/zombie-cleanup/posters/squad.png" download="僵尸清除计划-自由编队.png"><img loading="lazy" src="/images/zombie-cleanup/posters/squad.webp" alt=""><b>自由编队 <svg><use href="#download"/></svg></b><small>1440 × 2560 · PNG</small></a>
+  <a href="../../images/zombie-cleanup/posters/duo.png" download="僵尸清除计划-双主题.png"><img loading="lazy" src="/images/zombie-cleanup/posters/duo.webp" alt=""><b>双主题合版 <svg><use href="#download"/></svg></b><small>2000 × 2500 · PNG</small></a>
+ </div>
+</dialog>
+<dialog id="replay" class="viewer" aria-label="战斗实机演示">
+ <button class="close" aria-label="关闭"><svg><use href="#close"/></svg></button>
+ <video preload="none" controls playsinline src="/images/zombie-cleanup/gameplay.mp4" poster="/images/zombie-cleanup/shots/siege-sm.webp"></video>
+ <div class="subtitle">实机演示 · 19 秒 <small>无声，含短暂白闪</small></div>
+</dialog>
+<dialog id="photo" class="viewer" aria-label="实机大图">
+ <button class="close" aria-label="关闭"><svg><use href="#close"/></svg></button>
+ <button class="prev" aria-label="上一张"><svg><use href="#right"/></svg></button>
+ <img id="detail" alt="">
+ <button class="next" aria-label="下一张"><svg><use href="#right"/></svg></button>
+ <div class="subtitle" aria-live="polite"><b></b><small></small></div>
+</dialog>
+</body>
+</html>

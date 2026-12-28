@@ -1,0 +1,152 @@
+type WorkScene = [label: string, image: string, alt: string, caption: string]
+
+/** A work is listed once, even if it has more than one release platform. */
+export interface Project {
+  id: string
+  title: string
+  genres: string[]
+  stack: string
+  stores: string[]
+  featured?: boolean
+  description: string
+  headline: string
+  scenes: [WorkScene, ...WorkScene[]]
+  engine: string
+  engineVersion?: string
+  dimension: '2D' | '3D' | ''
+  platforms: string[]
+  format: '完整游戏' | '试玩广告'
+  icon: string
+  href: string
+  demoUrl: string
+  color: string
+}
+
+const base = import.meta.env.BASE_URL
+const entry = import.meta.env.MODE === 'portable' ? 'index.html' : ''
+
+export const blockIsle: Project = {
+  id: 'block-isle',
+  title: 'Block Isle Solitaire',
+  genres: ['卡牌'],
+  stack: 'TypeScript',
+  stores: ['App Store', 'Google Play', 'TikTok'],
+  description: '整理牌列，找到两封信，再根据花色和燃油选择直飞或绕飞。',
+  headline: '从接龙找信到海岛投递',
+  scenes: [
+    ['接龙找信', 'flight-2', '第 30 关的五列起始牌局', '最右边的 10、9、8、7 红黑交替，点数依次减一。照这个规律接牌，翻开暗牌找信。'],
+    ['绕飞海岛', 'flight-3', '风车岛航线亮起，下一段需要梅花牌', '同一列接满五张明牌就能绕飞风车岛。下一段要用梅花牌，抽牌和飞行都要消耗燃油。'],
+    ['投递结算', 'flight-4', '信件送达后，结算页列出投递和邮票奖励', '这趟绕飞刚好用完最后一滴燃油。送达信件获得 30 枚金币，首次拿到这枚邮票再得 20 枚。'],
+    ['海报', 'album-poster', '展示 30 枚纪念邮票收集目标的宣传海报', '每条绕飞航线都有一枚纪念邮票。翻开集邮册，能看到最后三站的风车、邮局和灯塔。'],
+  ],
+  engine: 'Cocos Creator',
+  engineVersion: '2.4.15',
+  dimension: '2D',
+  platforms: ['iOS'],
+  format: '完整游戏',
+  icon: base + 'images/block-isle/icon.webp',
+  href: base + 'games/block-isle/' + entry,
+  demoUrl: 'https://xuanlong-wang.github.io/CocosBlockIsleSolitaire/',
+  color: '#46ebcf',
+}
+
+export const mobileMatch3: Project = {
+  id: 'mobile-match3',
+  title: 'MobileMatch3',
+  genres: ['解谜'],
+  stack: 'TypeScript',
+  stores: ['Google Play', 'TikTok'],
+  description: '判断箭头是否被挡住，找出一条让所有箭头都能离开棋盘的路线。',
+  headline: '给每一支箭头找到出口',
+  scenes: [
+    ['首关网格', 'grid', '第 1 关网格上的六支箭头', '沿箭尖方向看向棋盘边缘。左上方的箭头前面没有障碍，可以先把它送出去。'],
+    ['交错路径', 'level-59', '第 59 关相互阻挡的折线箭头', '第 59 关的路线交错得更密。先找出口畅通的箭头，点到被挡住的箭头会失去一颗心。'],
+    ['关卡选择', 'levels', '选关末页显示已通过 59 关，第 60 关可以挑战', '最后一页列出了第 49 至 60 关。前 59 关已经通过，可以直接挑战最后一关。'],
+    ['海报', 'poster', '花园小径中的箭头棋盘宣传海报', '海报把箭头棋盘放在花园小径中央，展示这套包含 60 关的方向解谜游戏。'],
+  ],
+  engine: 'Cocos Creator',
+  engineVersion: '2.4.15',
+  dimension: '2D',
+  platforms: ['Web'],
+  format: '完整游戏',
+  icon: base + 'images/mobile-match3/icon.webp',
+  href: base + 'games/mobile-match3/' + entry,
+  demoUrl: 'https://xuanlong-wang.github.io/MobileMatch3/',
+  color: '#83ddff',
+}
+
+export const blockSkipper: Project = {
+  id: 'block-skipper',
+  title: 'Block Skipper',
+  genres: ['益智'],
+  stack: 'Swift · UIKit',
+  stores: ['App Store', 'Google Play', 'TikTok'],
+  description: '摆放方块填满整行或整列，用一次落子同时消除横竖两条线。',
+  headline: '消除方块，点亮海湾',
+  scenes: [
+    ['双行消除', 'double-row', '第 6 关拖动方块时，棋盘底部两行同时亮起', '把方块拖到棋盘下方，两行同时亮起。松手之前，就能预览这一步会消掉哪些方块。'],
+    ['障碍关卡', 'level-60', '第 60 关有冰块、藤蔓和锁链的棋盘', '第 60 关要处理冰块、藤蔓和锁链。优先填满有障碍的行列，给后面的大块留出空间。'],
+    ['海湾修复', 'harbor-complete', '完成建设的海湾，灯塔和船屋都已修好', '通过第 30 关后，用金币和木板修好灯塔，航线就能延伸到珊瑚码头。完成第 60 关还可以扩建船屋。'],
+    ['海报', 'voyage-poster', '两座海岛、60 关航程的宣传海报', '地图上的航线把两座海岛串在一起，从灯塔所在的海湾一路驶向珊瑚码头。'],
+  ],
+  engine: 'iOS 原生',
+  dimension: '2D',
+  platforms: ['iOS'],
+  format: '完整游戏',
+  icon: base + 'images/block-skipper/icon.png',
+  href: base + 'games/block-skipper/' + entry,
+  demoUrl: 'https://xuanlong-wang.github.io/BlockSkipper/',
+  color: '#ffb556',
+}
+
+export const twigspanAnts: Project = {
+  id: 'twigspan-ants',
+  title: 'Twigspan Ants',
+  genres: ['解谜'],
+  stack: 'Swift · UIKit · Core Graphics',
+  stores: ['App Store', 'Google Play', 'TikTok'],
+  description: '派工蚁搬运同色方块，放下木板搭桥，带伙伴渡过河流。',
+  headline: '从同色搬运到分岔救援',
+  scenes: [
+    ['同色搬运', 'carry-8', '第 8 关，红色工蚁围着蘑菇搬运方块', '蘑菇帽的白色斑点被红色方块围住了。先派红蚂蚁清掉外层，白蚂蚁才能接手。'],
+    ['旋转搭桥', 'rotate-20', '第 20 关，在岩石之间调整木板朝向', '转动弯角木板绕开岩石。新木板至少要有一条边接上桥面，才能继续向对岸延伸。'],
+    ['分岔营救', 'rescue-30', '第 30 关，分岔的木桥通向两座小岛和对岸', '直走能到对岸，却会落下两侧小岛上的伙伴。留出几块木板铺设支路，让大家一起过河。'],
+    ['海报', 'bridge-poster', '工蚁与旋转木板搭桥的宣传海报', '河道里的岩石挡住了直路。海报展示了如何挑选不同形状的木板，拼出一座桥。'],
+  ],
+  engine: 'iOS 原生',
+  dimension: '2D',
+  platforms: ['iOS'],
+  format: '完整游戏',
+  icon: base + 'images/twigspan-ants/icon.webp',
+  href: base + 'games/twigspan-ants/' + entry,
+  demoUrl: 'https://xuanlong-wang.github.io/twigspan-ants/',
+  color: '#bbec7e',
+}
+
+export const zombieCleanup: Project = {
+  id: 'zombie-cleanup',
+  title: '僵尸清除计划',
+  genres: ['动作射击', '生存塔防', '策略经营'],
+  description: '驾驶武装直升机抵御尸潮，营救幸存者。撤离旧城后，建造防线、研发科技，逐步接管多个据点的防守。',
+  headline: '从空中支援到据点指挥',
+  scenes: [
+    ['旧城防守', 'shots/siege', '旧城防守实机画面', '驾驶直升机守住旧城，自动射击清理近处的敌人。尸潮聚集时，呼叫空中火力支援。'],
+    ['基地建设', 'shots/camp', '幸存者基地实机画面', '撤离后选址建营，在路边布设炮塔。搜集物资、研发科技，为下一次血月做准备。'],
+    ['自由编队', 'shots/squads', '自由编队实机画面', '从驻军中选出队员，派小队外出救援，同时为其他据点留足防守兵力。'],
+    ['海报', 'posters/duo', '建造选址与自由编队海报', '建造选址与自由编队，两处操作界面来自游戏实机。'],
+  ],
+  engine: 'Cocos Creator',
+  engineVersion: '3.8.8',
+  stack: 'TypeScript',
+  dimension: '2D',
+  platforms: ['Android'],
+  stores: [],
+  featured: true,
+  format: '完整游戏',
+  icon: base + 'images/zombie-cleanup/cover.webp',
+  href: base + 'games/zombie-cleanup/' + entry,
+  demoUrl: 'https://xuanlong-wang.github.io/ZombieCleanupPlan/',
+  color: '#ff9c43',
+}
+
+export const projects: Project[] = [blockIsle, mobileMatch3, blockSkipper, twigspanAnts, zombieCleanup]

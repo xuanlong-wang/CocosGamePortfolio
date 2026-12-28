@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fff0d9">
+    <title>Block Isle Solitaire · 卡牌接龙</title>
+    <meta name="description" content="在海湾的 30 趟航班中，接龙找出两封信，选择航线，按花色投递。查看实机画面、在线试玩与 Cocos Creator 开发解析。">
+    <link rel="icon" href="/images/block-isle/icon.webp">
+    <link rel="stylesheet" href="/src/block-isle.css">
+    <script type="module" src="/src/block-isle.ts"></script>
+  </head>
+  <body>
+    <header>
+      <a class="back" href="../../#works">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3M11 4l-8 8 8 8"/></svg>
+        返回作品集
+      </a>
+      <nav aria-label="作品导航">
+        <a href="#intro" aria-current="location">游戏介绍</a>
+        <a class="gallery-link" href="#gallery">画面与海报</a>
+        <a href="#development">开发解析</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="intro" aria-label="游戏介绍">
+        <div class="hero">
+          <div class="title">
+            <h1><img src="/images/block-isle/wordmark.webp" width="1450" height="483" alt="Block Isle Solitaire" fetchpriority="high"></h1>
+            <p>接龙找出两封信，<br>飞越海湾，把信送到灯塔。</p>
+            <a class="play rays" target="_blank" rel="noopener noreferrer">
+              在线试玩
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
+            </a>
+          </div>
+          <div class="bay">
+            <img src="/images/block-isle/bay.webp" alt="海鹦邮递员驾驶黄色飞机，飞过纸牌和灯塔。" width="1774" height="887" fetchpriority="high">
+          </div>
+        </div>
+
+        <div class="chapter">
+          <h2 class="rays">海岛投递指南</h2>
+          <ol class="guide">
+            <li>
+              <div class="drawing deck" aria-hidden="true">
+                <img src="/images/block-isle/back.webp" alt="">
+                <span class="card spade">8</span><span class="card heart">7</span>
+              </div>
+              <div>
+                <h3>翻出信件</h3>
+                <p>红黑交替，点数依次减一。试着把红桃 7 接到黑桃 8 下面，翻开盖住的牌，找出两封信。</p>
+              </div>
+            </li>
+            <li>
+              <div class="drawing plane" aria-hidden="true">
+                <img src="/images/block-isle/plane.webp" alt="">
+                <img class="prop" src="/images/block-isle/prop.webp" alt="">
+              </div>
+              <div>
+                <h3>选择航线</h3>
+                <p>找到信就能直飞。在同一列接满五张明牌，还能绕道风车岛，送达后收获纪念邮票。</p>
+              </div>
+            </li>
+            <li>
+              <div class="drawing letter" aria-hidden="true">
+                <img src="/images/block-isle/stamp.webp" alt="">
+                <span class="card diamond">A</span>
+              </div>
+              <div>
+                <h3>按花色起飞</h3>
+                <p>用列尾的牌匹配下一航段的花色。抽牌和飞行各消耗一滴燃油，出发前记得算好余量。</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="chapter" id="gallery" aria-labelledby="gallery-title">
+        <h2 id="gallery-title" class="rays">海湾影集</h2>
+        <div class="toggles" role="group" aria-label="选择影集">
+          <button aria-pressed="true" aria-controls="photos">游戏截图</button>
+          <button aria-pressed="false" aria-controls="photos">宣传海报</button>
+        </div>
+        <div id="photos"></div>
+        <div class="pager">
+          <button aria-label="上一张" data-step="-1">←</button>
+          <span aria-live="polite"></span>
+          <button aria-label="下一张" data-step="1">→</button>
+        </div>
+      </section>
+
+      <section class="chapter" id="development" aria-labelledby="dev-title">
+        <h2 id="dev-title" class="rays">开发解析</h2>
+        <p class="stack" lang="en">Cocos Creator 2.4.15 · TypeScript · iOS</p>
+        <div class="example">
+          <div class="map">
+            <img src="/images/block-isle/islands.png" width="1536" height="1024" loading="lazy" alt="航线从码头出发，途经邮局，终点是灯塔。绕飞时先经过风车岛。">
+            <svg viewBox="0 0 600 400" fill="none" aria-hidden="true">
+              <path class="direct-path" d="M127 280 Q222 334 315 280"/>
+              <path class="detour-path" d="M95 235 Q90 177 146 154 M231 140 Q324 139 361 237"/>
+              <path d="M407 246 Q488 227 490 180"/>
+            </svg>
+            <img class="aircraft" src="/images/block-isle/plane.webp" alt="">
+          </div>
+          <div class="experiment">
+            <p class="eyebrow">FLIGHT &nbsp; 30 / 30</p>
+            <h3>同一手牌，两条航线</h3>
+            <p>以第 30 关为例。假设已经找到两封信、接满五张牌，还剩三滴燃油。选条航线，看看每一段需要哪种花色。</p>
+            <div class="toggles" role="group" aria-label="航线演示">
+              <button aria-pressed="true">直飞</button>
+              <button aria-pressed="false">绕飞</button>
+            </div>
+            <div class="result" role="status"></div>
+          </div>
+        </div>
+        <div class="notes">
+          <article>
+            <h3>如何判定航线可用？</h3>
+            <p>每关记录直飞和绕飞的花色顺序。读入时先检查 52 张牌是否齐全且没有重复，再核对两封信都藏在暗牌下。牌局根据已找到的信件、明牌列长度和飞行记录，决定地图上哪些航段可以点亮。</p>
+          </article>
+          <article>
+            <h3>怎样复用牌面？</h3>
+            <p>每张牌由纸面、点数和花色组成。刷新牌桌时，按顺序取出已有节点，停止上次动画并重设位置、层级和牌面。只有节点不够时才从预制体创建新牌。</p>
+          </article>
+          <article>
+            <h3>邮票会重复领奖吗？</h3>
+            <p>存档分别记录每关的送达状态和邮票。结算时，只有首次绕飞送达才追加邮票奖励。写入前比对原存档，写入后再次读取核对，防止旧窗口覆盖新进度。</p>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a class="back" href="../../#works">← 返回作品集</a>
+      <a href="#intro">回到顶部 ↑</a>
+    </footer>
+
+    <dialog aria-label="查看大图">
+      <button class="close" aria-label="关闭大图" autofocus>×</button>
+      <img alt="">
+      <div class="pager">
+        <button aria-label="上一张" data-step="-1">←</button>
+        <span aria-live="polite"></span>
+        <button aria-label="下一张" data-step="1">→</button>
+      </div>
+    </dialog>
+  </body>
+</html>

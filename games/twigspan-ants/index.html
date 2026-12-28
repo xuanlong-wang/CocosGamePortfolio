@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fffbed">
+    <title>Twigspan Ants · 森林搭桥解谜</title>
+    <meta name="description" content="调遣工蚁搬运同色方块，拼出回家的桥。探索五片林地的 30 道谜题，查看实机演示与原生 iOS 开发解析。">
+    <link rel="icon" href="/images/twigspan-ants/badge.png">
+    <link rel="stylesheet" href="/src/twigspan-ants.css">
+    <script type="module" src="/src/twigspan-ants.ts"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap toolbar">
+        <a class="back" href="../../#works">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3M11 4l-8 8 8 8"/></svg>
+          返回作品集
+        </a>
+        <nav aria-label="作品导航">
+          <a href="#intro" aria-current="location">游戏介绍</a>
+          <a href="#worlds">关卡地图</a>
+          <a href="#development">开发解析</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section id="intro" aria-label="游戏介绍">
+        <div class="hero">
+          <picture>
+            <source media="(max-width: 700px) and (orientation: portrait), (max-width: 560px)" srcset="/images/twigspan-ants/home.webp">
+            <img class="landscape" src="/images/twigspan-ants/bridge.webp" width="1855" height="848" alt="森林溪涧上，红色和青色的小蚂蚁正跑过一座木桥。" fetchpriority="high">
+          </picture>
+          <div class="copy">
+            <h1><img width="1774" height="887" src="/images/twigspan-ants/brand.webp" alt="Twigspan Ants" fetchpriority="high"></h1>
+            <p>搬走同色方块，拼起木桥。<br>带小蚂蚁们一起回家。</p>
+            <a class="play" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 4Q3 0 7 2L21 10Q24 12 21 14L7 22Q3 24 3 20Z"/></svg>
+              在线试玩
+            </a>
+          </div>
+          <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26C182 -23 362 59 585 32S865 58 1050 28S1330 6 1440 33V70H0Z"/></svg>
+        </div>
+        <div class="wrap guide">
+          <h2>从搬运到搭桥</h2>
+          <ol>
+            <li>
+              <button class="shot" aria-label="放大查看第 8 关搬运画面">
+                <img src="/images/twigspan-ants/carry-8.webp" loading="lazy" width="840" height="1826" alt="第 8 关，红色工蚁搬运蘑菇帽上的红色方块。">
+                <span aria-hidden="true">1</span>
+              </button>
+              <h3>派出同色小队</h3>
+              <p>每支小队只搬自己的颜色。先派红蚂蚁清掉蘑菇帽的外层，白蚂蚁才能摸到里面的白色斑点。</p>
+            </li>
+            <li>
+              <button class="shot" aria-label="放大查看第 20 关拼桥画面">
+                <img src="/images/twigspan-ants/rotate-20.webp" loading="lazy" width="840" height="1826" alt="第 20 关，转动弯角木板绕过岩石。">
+                <span aria-hidden="true">2</span>
+              </button>
+              <h3>旋转木板搭桥</h3>
+              <p>从脚下的河岸起步。转一转手里的木板，避开岩石，让新铺的木板和桥面至少有一条边相连。</p>
+            </li>
+            <li>
+              <button class="shot" aria-label="放大查看第 30 关营救画面">
+                <img src="/images/twigspan-ants/rescue-30.webp" loading="lazy" width="840" height="1826" alt="第 30 关，蚁群沿着分岔的桥面奔向两座小岛和对岸。">
+                <span aria-hidden="true">3</span>
+              </button>
+              <h3>接回每位伙伴</h3>
+              <p>别急着直奔对岸。留出几块木板，把桥分叉接到伙伴所在的小岛，等大家一起过河领取橡果。</p>
+            </li>
+          </ol>
+          <div class="media">
+            <button id="watch"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 2 21 12 5 22Z"/></svg> 实机演示</button>
+            <button id="art">宣传海报 <span>05</span></button>
+          </div>
+        </div>
+      </section>
+      <section id="worlds" aria-labelledby="world-heading">
+        <div class="wrap">
+          <h2 id="world-heading">五片林地，三十关</h2>
+          <p>从浅滩上的雏菊出发，走到萤火虫点亮的山谷。</p>
+          <div class="atlas" role="group" aria-label="选择林地">
+            <button aria-pressed="true"><img src="/images/twigspan-ants/world1.webp" alt="" loading="lazy"><span>晴光草甸<small>01 – 06</small></span></button>
+            <button aria-pressed="false"><img src="/images/twigspan-ants/world2.webp" alt="" loading="lazy"><span>蘑菇森林<small>07 – 12</small></span></button>
+            <button aria-pressed="false"><img src="/images/twigspan-ants/world3.webp" alt="" loading="lazy"><span>蓝莓溪谷<small>13 – 18</small></span></button>
+            <button aria-pressed="false"><img src="/images/twigspan-ants/world4.webp" alt="" loading="lazy"><span>金秋果园<small>19 – 24</small></span></button>
+            <button aria-pressed="false"><img src="/images/twigspan-ants/world5.webp" alt="" loading="lazy"><span>流萤山谷<small>25 – 30</small></span></button>
+          </div>
+          <div class="browse">
+            <button aria-label="上一片林地">‹</button>
+            <p aria-live="polite"></p>
+            <button aria-label="下一片林地">›</button>
+          </div>
+        </div>
+      </section>
+      <section class="wrap" id="development" aria-labelledby="tech-heading">
+        <h2 id="tech-heading">开发解析</h2>
+        <p class="stack">Swift · UIKit · Core Graphics</p>
+        <div class="demo">
+          <div class="explainer">
+            <h3>一趟搬运要多久？</h3>
+            <p>工蚁空手去取方块，负重回来时会慢一点。试着让它跑一趟，途中也可以切换速度。</p>
+            <div class="controls">
+              <button id="start">开始搬运</button>
+              <button id="speed" aria-pressed="false" aria-label="两倍速搬运">1×</button>
+            </div>
+          </div>
+          <div class="simulation">
+            <div class="trail" aria-hidden="true">
+              <span class="worker"><img src="/images/twigspan-ants/teal.webp" alt="" loading="lazy"></span>
+              <i class="cargo"></i>
+            </div>
+            <div class="legend"><span>蚁巢</span><span>目标方块</span></div>
+            <output><span>单程示例距离为 235 个场景点</span><span aria-hidden="true"></span></output>
+          </div>
+        </div>
+        <div class="notes">
+          <img src="/images/twigspan-ants/team.webp" alt="两只小蚂蚁合作扛着一根树枝" width="820" height="547" loading="lazy">
+          <div>
+            <details open>
+              <summary>多只工蚁怎样分配目标？</summary>
+              <p>从蚁巢一侧按固定顺序向四周做广度优先搜索，找到可达的同色方块。出发时先预留目标，其他工蚁会绕开它，直到第一只工蚁抵达并取走方块，通道才打开。</p>
+            </details>
+            <details>
+              <summary>两倍速会跳过取货动作吗？</summary>
+              <p>空手速度为每秒 117.5 个场景点，负重时为 107.5 点，取货停留 0.28 秒。原生版加速时，每帧连续推进两次常规模拟，保留派工、预留和取货的顺序。搭桥和过桥仍按正常速度进行。</p>
+            </details>
+            <details>
+              <summary>怎样判断木板可以放下？</summary>
+              <p>将木板旋转四次，每次都把形状移到同一个原点并去重。松手时先核对形状、占用格子和连接边，再在指尖附近寻找可吸附的位置。所有目标格都连上后，蚁群才会出发。</p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer><div class="wrap toolbar">
+      <a href="../../#works">← 返回作品集</a>
+      <span>Twigspan Ants</span>
+      <a href="#intro">回到顶部 ↑</a>
+    </div></footer>
+    <dialog aria-label="游戏画面">
+      <button class="close" aria-label="关闭" autofocus>×</button>
+      <video controls muted playsinline hidden preload="none" aria-label="第 8 关实机演示，无声"></video>
+      <img alt="" hidden>
+      <div class="controls" hidden>
+        <button aria-label="上一张">‹</button>
+        <span aria-live="polite"></span>
+        <button aria-label="下一张">›</button>
+      </div>
+    </dialog>
+  </body>
+</html>

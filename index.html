@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <script data-local>
+    if (location.protocol === 'file:') {
+      location.replace('./preview/index.html' + location.search + location.hash)
+    }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090a0e">
+  <title>王璇珑 · 游戏开发作品集</title>
+  <meta name="description" content="王璇珑，专注于 Cocos、Unity 2D 与 3D 游戏客户端开发。浏览作品、在线试玩、了解开发细节，或查看个人简历。">
+  <link rel="icon" href="./public/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./src/common.css">
+  <link rel="stylesheet" href="./src/home.css">
+  <link rel="stylesheet" href="./src/sections.css">
+  <link rel="stylesheet" href="./src/gallery.css">
+</head>
+<body>
+  <main id="home">
+    <section id="intro" aria-labelledby="intro-title">
+      <div class="scene-plane">
+        <div class="sculpture" aria-hidden="true">
+          <img src="./public/hero-fallback.png" alt="" draggable="false" fetchpriority="high" />
+          <span class="halo"></span>
+        </div>
+        <div class="introduction">
+          <p class="eyebrow reveal-in" lang="en">GAME DEVELOPER</p>
+          <h1 id="intro-title" class="reveal-in">王璇珑</h1>
+          <p class="role reveal-in">专注于 Cocos、Unity <br>2D 与 3D 游戏客户端开发</p>
+          <a class="cta reveal-in" href="#works">探索作品
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg>
+          </a>
+        </div>
+        <div class="home-hints reveal-in">
+          <a href="#works"><svg aria-hidden="true" viewBox="0 0 26 30"><path d="M13 2v25M3 17l10 10 10-10"/></svg>向下滚动</a>
+          <span class="drag-note"><svg aria-hidden="true" viewBox="0 0 26 36"><rect x="2" y="1" width="22" height="34" rx="11"/><path d="M13 8v4"/></svg>拖动交互</span>
+        </div>
+      </div>
+    </section>
+    <section id="works" aria-label="游戏作品集" tabindex="-1">
+     <div class="wx-collections" role="group" aria-label="切换作品集">
+     </div>
+     <div class="wx-genres" role="group" aria-label="玩法分类">
+      <button class="wx-filter" aria-controls="wx-destinations" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h12m5 0h3M2 17h4m5 0h11"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><span>筛选</span></button>
+     </div>
+     <div id="wx-destinations" hidden>
+      <div class="wx-switch" role="group" aria-label="开发平台筛选"><small>开发平台</small></div>
+      <div class="wx-switch" role="group" aria-label="试玩或上传渠道筛选"><small>试玩与上传</small></div>
+     </div>
+     <div class="wx-activate" hidden>作品待收录</div>
+     <div class="wx-orbit" id="wx-gallery" role="group" aria-label="切换作品">
+      <div class="wx-none" role="status" hidden>当前作品集下没有符合筛选条件的作品</div>
+      <div class="wx-shine" hidden aria-hidden="true"><i></i><i></i></div>
+     </div>
+     <div class="wx-switchtitle">
+      <button aria-label="上一款" data-turn="-1">←</button><strong aria-live="polite"></strong><button aria-label="下一款" data-turn="1">→</button>
+     </div>
+     <div class="wx-highlight" hidden></div>
+     <div class="wx-ring-bottom">
+      <a href="#series">↓　作品专题</a>
+      <div class="wx-actions"><button class="wx-cta" id="wx-project" aria-expanded="false" aria-controls="wx-work-brief">查看作品 ↗</button><a class="wx-preview"  target="_blank" rel="noopener noreferrer" hidden>Web 试玩 ↗</a></div>
+      <button id="wx-reset" hidden>清除筛选</button>
+      <button id="wx-show-all" hidden>查看全部作品</button>
+      <div class="wx-switch"><button data-layout="0">环形</button><button data-layout="1">网格</button></div>
+     </div>
+     <article id="wx-work-brief" class="wx-fold" aria-labelledby="wx-work-title" hidden>
+      <div class="wx-brief-head">
+       <div id="wx-work-title"></div>
+       <h3 class="wx-sub"></h3>
+       <p class="wx-para"></p>
+      </div>
+      <div id="wx-campaign" class="wx-switch" role="group" aria-label="切换玩法画面和海报"></div>
+      <img id="wx-scene-picture" alt="" aria-describedby="wx-scene-desc">
+      <p class="wx-para" id="wx-scene-desc" aria-live="polite"></p>
+      <div class="wx-brief-links">
+       <div class="wx-xs" id="wx-stack"></div>
+       <div class="wx-related"><a class="wx-cta" id="wx-official">进入官网 ↗</a><button class="wx-more" id="wx-to-example">查看技术拆解 ↓</button><button class="wx-more" id="wx-to-android" hidden>Cocos 开发 ↓</button></div>
+      </div>
+     </article>
+    </section>
+    <section class="wx-section" id="series">
+     <div class="wx-heading"><div><div class="wx-caption">02 &nbsp; / &nbsp; Collections</div><h2 class="wx-title">作品专题</h2></div><span class="wx-xs">从引擎、项目形式与发行平台探索</span></div>
+     <div class="wx-topic-grid" aria-label="专题入口">
+      <button class="wx-topic" data-topic="0" style="--tint:#8de9ff;--aura:#153657">
+       <span class="wx-type">引擎作品集</span><span><strong>Unity</strong><i class="wx-open">↗</i></span><span class="wx-status">作品待收录</span>
+       <svg class="wx-obj" viewBox="0 0 240 180" aria-hidden="true">
+       <defs>
+       <linearGradient id="wus" x2=".9" y2=".6"><stop stop-color="#fff"/><stop offset=".13" stop-color="#a0f3ff"/><stop offset=".4" stop-color="#4679d4"/><stop offset=".93" stop-color="#95c0fe"/><stop offset="1" stop-color="#f6ffff"/></linearGradient>
+       <linearGradient id="wua" x2="1" y2=".2"><stop stop-color="#98deff"/><stop offset=".08" stop-color="#5894ee"/><stop offset=".23" stop-color="#3465b6"/><stop offset=".75" stop-color="#172f6a"/><stop offset=".99" stop-color="#89f5ff"/></linearGradient>
+       <linearGradient id="wub" x2=".6" y2="1"><stop stop-color="#fbffff"/><stop offset=".06" stop-color="#57adfa"/><stop offset=".75" stop-color="#0d377f"/><stop offset=".91" stop-color="#387be4"/><stop offset="1" stop-color="#78feff"/></linearGradient>
+       <g id="wuc" stroke-linejoin="round" stroke-width="1" stroke="#caf6ff">
+       <path fill="url(#wus)" d="M-26 0 0-14 26 0 0 14Z"/><path fill="url(#wua)" d="M-26 0 0 14 0 43 -26 29Z"/><path fill="url(#wub)" d="M26 0 0 14 0 43 26 29Z"/>
+       <path fill="none" d="M-23 28 0 16 23 28M0 15V-12" opacity=".48"/></g>
+       </defs>
+       <g transform="translate(128 26) rotate(-13)" style="filter:drop-shadow(2px 10px 13px #007cff7a)">
+       <use href="#wuc" y="47"/><use href="#wuc" y="62" x="-30"/><use href="#wuc" y="62" x="30"/><use href="#wuc" y="79"/>
+       <use href="#wuc" y="13"/><use href="#wuc" y="29" x="-30"/><use href="#wuc" y="29" x="30"/><use href="#wuc" y="41"/></g>
+       <path d="m71 69 14 2 2-15 1 15 13 1-13 1-2 15-1-15Z" fill="#fff"/>
+       <path d="m178 120 8 1 1-9 1 9 10 1-10 1-1 9-1-9Z" fill="#aafcff"/>
+       </svg>
+      </button>
+      <button class="wx-topic" data-topic="1" style="--tint:#ffb87c;--aura:#532216">
+       <img class="wx-feature-art" src="./public/images/zombie-cleanup/cover.webp" loading="lazy" alt="">
+       <span class="wx-type">跨引擎作品集</span><span><strong>大型特色游戏</strong><i class="wx-open">↗</i></span><span class="wx-status">僵尸清除计划　·　1 款</span>
+      </button>
+      <button class="wx-topic" data-topic="2" style="--tint:#e3a8ff;--aura:#38235b">
+       <span class="wx-type">广告作品集</span><span><strong>试玩广告</strong><i class="wx-open">↗</i></span><span class="wx-status">作品待收录</span>
+       <svg class="wx-obj" viewBox="0 0 240 180" aria-hidden="true">
+        <defs>
+         <linearGradient id="wplay" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#ffeeff"/><stop offset=".13" stop-color="#9971f2"/><stop offset=".48" stop-color="#7050d9"/><stop offset=".72" stop-color="#cf7cff"/><stop offset=".96" stop-color="#471cb5"/><stop offset="1" stop-color="#e5daff"/></linearGradient>
+         <linearGradient id="wglass" x2=".7" y2="1"><stop stop-color="#e7d3ff" stop-opacity=".83"/><stop offset=".42" stop-color="#ad75ff" stop-opacity=".14"/><stop offset=".75" stop-color="#b76dff" stop-opacity=".35"/><stop offset="1" stop-color="#6f53ff" stop-opacity=".7"/></linearGradient>
+         <path id="wtri" d="M-21 -29Q-21 -39 -12 -34L33 -7Q44 0 33 7L-12 34Q-21 39 -21 29Z"/>
+        </defs>
+        <g transform="translate(138 88) rotate(14) skewY(-9)" stroke="#e1caff">
+         <rect x="-35" y="-74" width="91" height="119" rx="20" fill="url(#wglass)" opacity=".43"/>
+         <rect x="-46" y="-61" width="95" height="119" rx="20" fill="url(#wglass)" opacity=".7"/>
+         <rect x="-59" y="-50" width="99" height="120" rx="20" stroke-width="2" fill="url(#wglass)"/>
+         <rect x="-55" y="-46" width="90" height="111" rx="16" stroke-width=".5" fill="none"/>
+         <g transform="translate(-15 10)"><use href="#wtri" x="5" y="6" fill="url(#wplay)" stroke="#d9a7ff" stroke-width="4"/><use href="#wtri" fill="url(#wplay)" stroke="#fdeaff" stroke-width="2.2"/><use href="#wtri" transform="scale(.84)" fill="url(#wglass)" stroke="#ecdfff"/></g>
+        </g>
+        <path d="M156 100 190 120 174 123 186 141 177 147 165 126 155 137Z" fill="#faf5ff" stroke="#b497fb" stroke-width="2"/>
+       </svg>
+      </button>
+      <button class="wx-topic" data-topic="3" aria-controls="wx-drawer" aria-expanded="true" style="--tint:#73ffe4;--aura:#053c3e">
+       <span class="wx-type">发行记录</span><span><strong>已上线平台</strong><i class="wx-open">↗</i></span><span class="wx-status">海外 3 个 · 国内 2 个</span>
+       <svg class="wx-obj" viewBox="0 0 240 180" aria-hidden="true">
+        <defs>
+         <radialGradient id="wglobe" cx=".26" cy=".24" r=".76"><stop stop-color="#7fffee"/><stop offset=".22" stop-color="#1abeb8"/><stop offset=".57" stop-color="#075568"/><stop offset=".88" stop-color="#062733"/><stop offset=".97" stop-color="#26737d"/><stop offset="1" stop-color="#76fff2"/></radialGradient>
+         <linearGradient id="wline"><stop stop-color="#73fff7" stop-opacity=".12"/><stop offset=".52" stop-color="#d1ffef"/><stop offset="1" stop-color="#48ffe8" stop-opacity=".48"/></linearGradient>
+        </defs>
+        <g transform="translate(146 90) rotate(16)">
+         <circle r="62" fill="url(#wglobe)" stroke="#cbfff5" style="filter:drop-shadow(0 0 16px #00f5ca52)"/>
+         <g id="wx-meridians" fill="none" stroke="#b4fff3" stroke-opacity=".53" stroke-width=".8"></g>
+        </g>
+        <g transform="translate(146 90) rotate(-31)" fill="#faffff" style="filter:drop-shadow(0 0 4px #83fff1)">
+         <path d="M-64 -16C-153 3 -75 39 27 22S135 -10 59 -19" stroke="url(#wline)" stroke-width="1.5" fill="none"/>
+         <circle cx="-41" cy="24" r="4"/><circle cx="69" cy="13" r="4"/><circle cx="5" cy="-37" r="3.4"/>
+        </g>
+       </svg>
+      </button>
+     </div>
+     <div id="wx-drawer" class="wx-fold" aria-live="polite">
+      <div class="wx-fold-top"><h3 class="wx-sub" id="wx-drawer-title">平台发行记录</h3>
+      <div class="wx-switch" id="wx-market"><button data-market="0">海外</button><button data-market="1">国内</button></div></div>
+      <p class="wx-para" id="wx-note" hidden>抖音小游戏 · TapTap　｜　已完成平台接入和上线，作品链接待补充。</p>
+      <div id="wx-overseas">
+       <table class="wx-map" aria-label="海外各平台上传记录">
+        <thead></thead>
+        <tbody>
+        </tbody>
+       </table>
+       <p class="wx-xs">✓ 已上传　　— 未上传　　各平台的作品链接待补充</p>
+      </div>
+     </div>
+    </section>
+    <section class="wx-section" id="lab" aria-label="技术拆解"></section>
+    <section class="wx-section" id="platform" aria-label="多端开发"></section>
+    <section id="ai" aria-label="AI 协作"></section>
+    <section class="wx-section" id="contact">
+     <img class="wx-outro" src="./public/hero-fallback.png" loading="lazy" alt="">
+     <div class="wx-pad">
+      <div class="wx-caption">06 &nbsp; / &nbsp; 简历与联系</div>
+      <h2 class="wx-title">王璇珑</h2>
+      <p class="wx-para">游戏客户端开发 · Android 与 iOS 海外发行</p>
+      <div class="wx-row wx-go"><a class="wx-cta" href="./resume/index.html" id="resume-link">站内简历与下载 ↗</a><a class="wx-more" href="https://xuanlong-wang.github.io/curriculumvitae/" target="_blank" rel="noopener noreferrer">在线简历与联系方式 ↗</a></div>
+     </div>
+     <div class="wx-foot"><span>Cocos　/　Unity　·　2D &amp; 3D</span><a href="#home">回到首页 ↑</a></div>
+    </section>
+  </main>
+  <script type="module" data-vite-src="/src/main.ts"></script>
+</body>
+</html>
