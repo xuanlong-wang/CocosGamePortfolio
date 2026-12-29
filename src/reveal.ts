@@ -6,7 +6,7 @@ const groups = [
   '#series :is(.wx-heading, .wx-topic)',
   '#wx-drawer',
   '#lab :is(.wx-pad, .wx-sample)',
-  '#lab .wx-game-tabs button',
+  '#lab .wx-demo-types, #lab .wx-game-tabs button',
   '#platform :is(.wx-heading, .wx-devices, .wx-platform-info)',
   '.vc-lead > :is(.wx-caption, h2, .vc-game, .vc-intro)',
   '.vc-cover',

@@ -29,7 +29,11 @@
 #lab .wx-answer {margin-top:2.3cqw;border-left:2px solid var(--pop);padding-left:18px}
 #lab .wx-answer p {font-size:clamp(13px,1.48cqw,16px);line-height:1.78;color:#cbd1df}
 #lab .wx-answer strong {display:block;font-size:clamp(15px,1.85cqw,20px);margin-bottom:6px}
-#lab .wx-game-tabs {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.45cqw;margin-top:3.6cqw}
+#lab .wx-demo-types {margin-top:clamp(24px,3.6cqw,48px)}
+#lab .wx-game-tabs {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.45cqw;margin-top:20px}
+@container (min-width:700px) {
+  #lab[data-playable=true] .wx-game-tabs {grid-template-columns:repeat(4,minmax(0,1fr));row-gap:2.2cqw}
+}
 #lab .wx-game-tabs button {
   justify-content:flex-start;
   gap:1.1cqw;

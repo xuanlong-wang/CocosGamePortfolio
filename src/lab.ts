@@ -1,12 +1,14 @@
 import './lab.css'
 import { projects } from './projects'
+import { adCases } from './playable-cases'
+import { drawAdRule } from './playable-lab'
 import { playCue, type Cue } from './sound'
 import { drawPier, volley, type PierPhase } from './pier-lab'
 import {
   completedLines, flight, pad, pitch, reserveBlocks, roadY, solveArrows, towerPlacement,
 } from './lab-rules'
 
-interface Demo {
+export interface Demo {
   id: string
   cue: Cue
   topic: string
@@ -75,6 +77,9 @@ const demos: Demo[] = [
     explanation: 'StarRound.swift 从点中的格子向上下左右搜索，跳过已访问的格子。普通计分为 5 × 星数²。每颗星争取 0.5 秒，第一关最多存到 41 秒。消除后先让星星下落，再移除空列，让右侧的列向左补齐。一次消掉至少六颗且仍有可消组合，就能触发本局唯一一次改装。',
     render: (stage, _, phase) => drawPier(stage, phase),
   },
+  ...adCases.map((example):Demo=>({
+    ...example, render: (stage, played) => drawAdRule(stage, example.id, played),
+  })),
 ]
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
@@ -332,6 +337,10 @@ export function mountLab(root: HTMLElement): (id: string) => void {
       </div>
     </div>
     <div class="wx-answer" id="wx-how" hidden><strong></strong><p></p></div>
+    <div class="wx-switch wx-demo-types" role="group" aria-label="案例类型">
+      <button type="button" data-format="完整游戏">完整游戏</button>
+      <button type="button" data-format="试玩广告">试玩广告</button>
+    </div>
     <div class="wx-game-tabs" role="group" aria-label="技术案例"></div>
   `
   const get = <T extends Element = HTMLElement>(selector: string) => root.querySelector<T>(selector)!
@@ -364,6 +373,14 @@ export function mountLab(root: HTMLElement): (id: string) => void {
   })
 
   let active = examples[0]
+  const formats = root.querySelectorAll<HTMLButtonElement>('[data-format]')
+  for (const button of formats) {
+    button.addEventListener('click', () => {
+      if (active.project.format === button.dataset.format) return
+      const first = examples.find(item => item.project.format === button.dataset.format)
+      if (first) select(first.project.id)
+    })
+  }
   let played = false
   let phase: PierPhase = 'ready'
 
@@ -390,7 +407,12 @@ export function mountLab(root: HTMLElement): (id: string) => void {
     played = false
     phase = 'ready'
     const { demo, project } = active
-    for (const item of examples) item.button.setAttribute('aria-pressed', String(item === active))
+    for (const item of examples) {
+      item.button.hidden = item.project.format !== project.format
+      item.button.setAttribute('aria-pressed', String(item === active))
+    }
+    for (const button of formats) button.setAttribute('aria-pressed',String(button.dataset.format === project.format))
+    root.dataset.playable = String(project.format === '试玩广告')
     root.dataset.tower = String(demo.id === 'zombie-cleanup')
     get<HTMLImageElement>('#wx-thumb').src = project.icon
     get('#wx-game-name').textContent = project.title + ' · ' + demo.stack

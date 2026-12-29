@@ -1,8 +1,10 @@
 # CocosGamePortfolio
 
-[访问作品集](https://xuanlong-wang.github.io/CocosGamePortfolio/) · [浏览六款游戏](https://xuanlong-wang.github.io/CocosGamePortfolio/#works) · [预览和下载简历](https://xuanlong-wang.github.io/CocosGamePortfolio/resume/)
+[访问作品集](https://xuanlong-wang.github.io/CocosGamePortfolio/) · [浏览全部作品](https://xuanlong-wang.github.io/CocosGamePortfolio/#works) · [试玩广告作品环](https://xuanlong-wang.github.io/CocosGamePortfolio/?collection=playable#works) · [预览和下载简历](https://xuanlong-wang.github.io/CocosGamePortfolio/resume/)
 
 王璇珑的游戏客户端开发作品集。个人首页展示可拖动的 3D 场景，向下依次是作品集、作品专题、技术拆解、多端开发、AI 协作、简历与联系。每款游戏有独立官网，试玩在对应的 GitHub Pages 页面打开。
+
+共 6 款完整游戏和 8 款试玩广告。广告同时出现在「Cocos」「试玩广告」「全部作品」和简历轮播中，每款只计一次。每个广告详情页提供两关试玩链接、手机扫码、录屏、海报和技术演示。录屏在点击后加载，独立试玩页面由各自仓库托管。
 
 [Starpatch Pier](https://xuanlong-wang.github.io/CocosGamePortfolio/games/starpatch-pier/) 为第六款作品。[七星齐射演示](https://xuanlong-wang.github.io/CocosGamePortfolio/?case=starpatch-pier#lab) 展示首关同色连通、计分、击退和两种炮塔改装。当前只展示 iOS 客户端和 Web 试玩。
 
@@ -36,7 +38,8 @@ npm run dev -- --host 127.0.0.1 --port 5188
 - 姓名、职业介绍和搜索摘要在 `index.html` 中。首页使用 Three.js 和 GSAP，无法显示 3D 时使用 `public/hero-fallback.png`。
 - 「查看作品」的标题和图片组分别由 `headline` 和 `scenes` 提供。每组依次填写按钮文字、图片文件名、替代文字、玩法说明。图片放在 `public/images/<项目目录>/`，填写文件名时省略 `.webp`。
 - 作品数据在 `src/projects.ts` 中。每款游戏只添加一条记录，`genres` 可填多个玩法。用 `engine` 区分引擎，用 `platforms` 记录开发平台。专题标记 `featured` 和项目形式 `format` 独立设置。
-- `src/collections.ts` 负责合集条件和发行表。仅在已确认上传时填写 `stores`。浏览器试玩地址放在 `demoUrl`，与商店记录分开。未确认的商店链接留空。Unity 和试玩广告会在有匹配作品后自动显示。
+- `src/collections.ts` 负责合集条件和发行表。仅在已确认上传时填写 `stores`。浏览器试玩地址放在 `demoUrl`，与商店记录分开。未确认的商店链接留空。
+- 广告数据在 `src/playables.ts`，详情页共用 `src/playable-page.ts` 和 `src/playable-page.css`。案例文案与示意图分别在 `src/playable-cases.ts` 和 `src/playable-lab.ts`。可用 `?collection=playable&work=playable-pin-rescue#works` 选中作品，用 `?case=playable-pin-rescue#lab` 打开技术拆解。
 - 新增作品时，在 `games/<项目目录>/index.html` 创建独立页面，把素材放入 `public/images/<项目目录>/`，再将该作品加入 `projects` 数组。构建时会自动发现新页面。核对详情页中的试玩链接与作品数据一致，返回链接指向 `../../#works`。
 - 在 `src/lab.ts` 用相同的项目 ID 注册演示，规则放在 `src/lab-rules.ts`。核对演示结果、重置与键盘操作后，同步更新 `scripts/checks/` 对应测试。04 与 05 的文案、对照数据和画幅映射在 `src/story.ts`。
 - 简历预览和下载共用 `public/resume/wang-xuanlong.pdf`。更换在线地址时同步更新主站和简历页。发布前请确认 PDF 中的个人信息可以公开。
@@ -52,6 +55,21 @@ npm run dev -- --host 127.0.0.1 --port 5188
 | 僵尸清除计划 | `games/zombie-cleanup/` | Cocos Creator 3.8.8、TypeScript、Android |
 | Starpatch Pier | `games/starpatch-pier/` | iOS、Swift、SwiftUI、UIKit、Core Animation |
 
+### 试玩广告
+
+以下项目均使用 Cocos Creator 3.8.8 和 TypeScript 开发，展示 Web 试玩。
+
+| 作品 | 画面 | 技术演示 |
+| --- | --- | --- |
+| [熔洞救援](https://xuanlong-wang.github.io/CocosGamePortfolio/games/playable-pin-rescue/) | 2D | [熔岩冷却](https://xuanlong-wang.github.io/CocosGamePortfolio/?case=playable-pin-rescue#lab) |
+| [云桥冲锋](https://xuanlong-wang.github.io/CocosGamePortfolio/games/playable-gate-rush/) | 3D | [过门判定](https://xuanlong-wang.github.io/CocosGamePortfolio/?case=playable-gate-rush#lab) |
+| [最后一班直升机](https://xuanlong-wang.github.io/CocosGamePortfolio/games/playable-zombie-survival/) | 3D | [脉冲范围](https://xuanlong-wang.github.io/CocosGamePortfolio/?case=playable-zombie-survival#lab) |
+| [发条工坊](https://xuanlong-wang.github.io/CocosGamePortfolio/games/playable-screw-workshop/) | 2D | [暂存回填](https://xuanlong-wang.github.io/CocosGamePortfolio/?case=playable-screw-workshop#lab) |
+| [萌芽保卫战](https://xuanlong-wang.github.io/CocosGamePortfolio/games/playable-bloom-defense/) | 2D | [守卫合成](https://xuanlong-wang.github.io/CocosGamePortfolio/?case=playable-bloom-defense#lab) |
+| [海港挪车](https://xuanlong-wang.github.io/CocosGamePortfolio/games/playable-parking-jam/) | 3D | [车道检测](https://xuanlong-wang.github.io/CocosGamePortfolio/?case=playable-parking-jam#lab) |
+| [星糖方块](https://xuanlong-wang.github.io/CocosGamePortfolio/games/playable-star-blocks/) | 2D | [落点预览](https://xuanlong-wang.github.io/CocosGamePortfolio/?case=playable-star-blocks#lab) |
+| [灯塔小岛](https://xuanlong-wang.github.io/CocosGamePortfolio/games/playable-island-builder/) | 3D | [跨岛寻路](https://xuanlong-wang.github.io/CocosGamePortfolio/?case=playable-island-builder#lab) |
+
 ## GitHub Pages 发布
 
 仓库的 Pages 来源使用 GitHub Actions。推送到 `main` 后，[发布流程](https://github.com/xuanlong-wang/CocosGamePortfolio/actions/workflows/pages.yml) 会按仓库名设置 `SITE_BASE`，运行 `npm ci` 和 `npm run build:site`，只将 `dist/` 的内容部署到网站。可在同一页面查看发布结果或手动重新运行。
@@ -66,3 +84,5 @@ SITE_BASE=/CocosGamePortfolio/ npm run preview -- --host 127.0.0.1 --port 4188
 ```
 
 本地运行 `npm run build` 会同时生成网站发布目录 `dist/` 和可双击打开的 `preview/`。两个目录都无需提交。发布前检查直接打开每款游戏页面、从详情返回时保留筛选、查看海报、试玩和简历翻页下载。
+
+在已安装 Playwright 和 Chrome 的测试环境运行 `node scripts/checks/playables.cjs`，检查试玩广告筛选、详情、录屏、二维码图片和技术演示。`TEST_ROOT=local` 检查双击版，也可以将 `TEST_ROOT` 设为带末尾斜杠的线上作品集地址。

@@ -13,6 +13,24 @@ function positions(count: number, narrow: boolean): Slot[] {
   if (count === 2) return narrow ? [[25,58,39,0],[74,44,32,-18]] : [[36,54,19,0],[65,46,14.5,-18]]
   if (count === 3) return [front,right,left]
   if (count === 4) return [front,right,narrow ? [50,13,20,0] : [50,19,9.3,0],left]
+  // Spread larger collections around the sides of the ellipse. A single
+  // straight back row would shrink the far icons to only a few pixels.
+  if (count >= 7) {
+    const sides: Slot[] = narrow
+      ? [[82.5,66,22,-18],[89,42,16.5,-23]]
+      : [[72,64,14.5,-18],[86,48,10.8,-23]]
+    const wideArc = narrow && count >= 11
+    if (wideArc) sides.push([88,22,12,-16])
+    const remaining = count - 1 - sides.length * 2
+    const half = Math.min(wideArc ? 27.5 : 33, (remaining - 1) * (narrow ? 13 : 12))
+    const size = Math.min(wideArc ? 11.5 : narrow ? 16 : 10, half * 1.78 / (remaining - 1))
+    const arc: Slot[] = Array.from({length:remaining}, (_,i) => {
+      const offset = half * (1 - 2*i/(remaining - 1))
+      const t = offset / 33
+      return [50 + offset, (wideArc ? 9 : 16) + t*t*(wideArc ? 2 : 5), size, -t*14]
+    })
+    return [front, ...sides, ...arc, ...sides.reverse().map(([x,y,w,a]):Slot=>[100-x,y,w,-a])]
+  }
   const back: Slot[] = []
   const span = narrow ? 64 : 40
   for (let i = 0; i < count - 3; i++) {

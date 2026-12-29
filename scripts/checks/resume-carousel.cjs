@@ -9,6 +9,7 @@ const base = local ? pathToFileURL('preview').href + '/' : root
 const entry = local ? 'index.html' : ''
 const resume = base + 'resume/' + entry
 const games = ['zombie-cleanup', 'block-skipper', 'twigspan-ants', 'block-isle', 'mobile-match3', 'starpatch-pier']
+games.push(...require('./playable-list.cjs').map(([slug]) => slug))
 const urls = games.map(game => base + 'games/' + game + '/' + entry)
 
 // A moving viewport can contain fragments of two additional cards. Hit-test

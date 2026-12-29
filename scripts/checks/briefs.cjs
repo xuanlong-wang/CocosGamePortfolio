@@ -10,7 +10,8 @@ const games = [
   ['block-skipper', 'BlockSkipper'],
   ['twigspan-ants', 'twigspan-ants'],
   ['zombie-cleanup', 'ZombieCleanupPlan'],
-  ['starpatch-pier', 'starpatch-pier']
+  ['starpatch-pier', 'starpatch-pier'],
+  ...require('./playable-list.cjs').map(([slug]) => [slug,slug]),
 ]
 
 async function check(browser, width, height) {

@@ -1,3 +1,5 @@
+import { playables } from './playables'
+
 type WorkScene = [label: string, image: string, alt: string, caption: string]
 
 /** A work is listed once, even if it has more than one release platform. */
@@ -173,4 +175,4 @@ export const starpatchPier: Project = {
   color: '#ffcc59',
 }
 
-export const projects: Project[] = [blockIsle, mobileMatch3, blockSkipper, twigspanAnts, zombieCleanup, starpatchPier]
+export const projects: Project[] = [blockIsle, mobileMatch3, blockSkipper, twigspanAnts, zombieCleanup, starpatchPier, ...playables]

@@ -22,9 +22,10 @@ export function mountResumeCarousel() {
 
   const ordered = [...projects].sort((a, b) => Number(!!b.featured) - Number(!!a.featured))
   for (const game of ordered) {
-    const art = artwork[game.id]
+    const art = game.format === '试玩广告' ? 'wide.webp' : artwork[game.id]
     const link = document.createElement('a')
     link.dataset.game = game.id
+    if (game.format === '试玩广告') link.setAttribute('aria-label', game.title + ' · 试玩广告')
     link.href = portable ? '../' + game.href : game.href
     link.draggable = false
     link.innerHTML = `

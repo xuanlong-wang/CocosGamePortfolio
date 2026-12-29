@@ -18,7 +18,7 @@ module.exports = async page => {
   const tabs = lab.locator('[data-demo]')
   const results = []
   await action.waitFor({state: 'visible', timeout: 8000})
-  assert.equal(await tabs.count(), cases.length + 1)
+  assert.equal(await lab.locator('[data-demo]:visible').count(), cases.length + 1)
   await lab.evaluate(async section => {
     await Promise.all(Array.from(section.querySelectorAll('img'), img => img.decode()))
   })

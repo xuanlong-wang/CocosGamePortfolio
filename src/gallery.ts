@@ -4,18 +4,19 @@ import { playCue } from './sound'
 import { collections, mountCollections, stores } from './collections'
 
 const genres = ['全部玩法', ...new Set(projects.flatMap(p=>p.genres))]
-const platforms = ['全部','Android','iOS']
+const platforms = ['全部','Android','iOS','Web']
+const dimensions = ['全部','2D','3D']
 const channels = ['全部',...stores,'Web 试玩']
 const art = import.meta.env.BASE_URL + 'images/'
-const defaults = {collection:0, genre:0, os:0, store:0, layout:0, panel:false, brief:false, scene:0, id:zombieCleanup.id}
-const key = 'portfolio.gallery.v3'
+const defaults = {collection:0, genre:0, os:0, dimension:0, store:0, layout:0, panel:false, brief:false, scene:0, id:zombieCleanup.id}
+const key = 'portfolio.gallery.v4'
 
 function restore() {
   try {
     const saved=JSON.parse(sessionStorage.getItem(key) || 'null')
     const project = projects.find(p=>p.id===saved?.id)
-    if (project && [collections, genres, platforms, channels, [0,1], project.scenes].every((list,i)=>{
-      const value=saved[['collection','genre','os','store','layout','scene'][i]]
+    if (project && [collections, genres, platforms, dimensions, channels, [0,1], project.scenes].every((list,i)=>{
+      const value=saved[['collection','genre','os','dimension','store','layout','scene'][i]]
       return Number.isInteger(value) && value>=0 && value<list.length
     })) return {...defaults, ...saved} as typeof defaults
   } catch { /* Browsing and filtering do not depend on storage. */ }
@@ -24,6 +25,18 @@ function restore() {
 
 export function mountGallery(root:HTMLElement, series:HTMLElement, go:(id:'works'|'lab'|'platform', project?:string)=>void) {
   const view = restore()
+  const params = new URLSearchParams(location.search)
+  const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
+  const adGroup = collections.findIndex(group=>group.name==='试玩广告')
+  const ads = collections[adGroup].items
+  const requested = ads.find(p=>p.id===params.get(location.hash==='#lab' ? 'case' : 'work'))
+  if (navigation?.type !== 'back_forward') {
+    if (location.hash === '#works' && params.get('collection') === 'playable') {
+      Object.assign(view, defaults, {collection:adGroup, id:requested?.id ?? ads[0]?.id ?? defaults.id})
+    } else if (requested && requested.id!==view.id && ['#works','#lab'].includes(location.hash)) {
+      Object.assign(view, defaults, {collection:adGroup, id:requested.id})
+    }
+  }
   const get = <T extends HTMLElement = HTMLElement>(selector:string)=>root.querySelector<T>(selector)!
   const all = (selector:string)=>Array.from(root.querySelectorAll<HTMLButtonElement>(selector))
   const stage=get('.wx-orbit')
@@ -87,8 +100,11 @@ export function mountGallery(root:HTMLElement, series:HTMLElement, go:(id:'works
       get('.wx-brief-head p').textContent=selected.description
       const platform=selected.engine==='iOS 原生' ? '' : selected.platforms.join(' / ')
       const engine=[selected.engine,selected.engineVersion].filter(Boolean).join(' ')
-      get('#wx-stack').textContent=[platform,engine,selected.stack].filter(Boolean).join(' · ')
-      get<HTMLAnchorElement>('#wx-official').href=selected.href
+      const ad=selected.format==='试玩广告'
+      get('#wx-stack').textContent=[ad ? selected.dimension+' 试玩广告' : '',platform,engine,selected.stack].filter(Boolean).join(' · ')
+      const detail=get<HTMLAnchorElement>('#wx-official')
+      detail.href=selected.href
+      detail.textContent=ad ? '查看实录与详情 ↗' : '进入官网 ↗'
       get('#wx-to-android').hidden=selected!==zombieCleanup
       campaign.replaceChildren()
       options('#wx-campaign','scene',selected.scenes.map(([label])=>label),showScene)
@@ -117,6 +133,7 @@ export function mountGallery(root:HTMLElement, series:HTMLElement, go:(id:'works
     get('.wx-switchtitle strong').textContent=project?.title || group.name
     get('.wx-actions').hidden=get('.wx-highlight').hidden=trial.hidden=!project
     get('.wx-highlight').textContent=project===zombieCleanup ? 'Android · Cocos Creator · 2D 末日像素风'
+      : project?.format==='试玩广告' ? '试玩广告 · '+project.dimension+' '+project.genres[0]+' · '+project.engine
       : project ? project.genres.join(' / ')+' · '+project.engine : ''
     if (project) {
       trial.href=project.demoUrl
@@ -159,6 +176,7 @@ export function mountGallery(root:HTMLElement, series:HTMLElement, go:(id:'works
     results=group.items.filter(project=>
       (!view.genre || project.genres.includes(genres[view.genre])) &&
       (!view.os || project.platforms.includes(platforms[view.os])) &&
+      (!view.dimension || project.dimension===dimensions[view.dimension]) &&
       (!view.store || (channel==='Web 试玩' ? !!project.demoUrl : project.stores.includes(channel)))
     )
     const count=results.length
@@ -167,12 +185,20 @@ export function mountGallery(root:HTMLElement, series:HTMLElement, go:(id:'works
     root.dataset.category=String(view.collection)
     root.dataset.focus=String(count===1 && current===zombieCleanup && !view.layout)
     root.style.setProperty('--glint',group.color || 'var(--pop)')
-    for(const key of ['collection','genre','os','store','layout'] as const) mark(key,view[key])
+    for(const key of ['collection','genre','os','dimension','store','layout'] as const) mark(key,view[key])
     get('.wx-genres').hidden=!valid
-    all('[data-genre]').forEach((b,i)=>b.hidden=!!i && !group.items.some(p=>p.genres.includes(genres[i])))
+    let visibleGenres=0
+    all('[data-genre]').forEach((b,i)=>{
+      b.hidden=!!i && !group.items.some(p=>p.genres.includes(genres[i]))
+      b.classList.toggle('wx-extra', !b.hidden && ++visibleGenres>9 && i!==view.genre)
+    })
+    get('.wx-genres').classList.toggle('wx-compact', !view.panel && visibleGenres>9)
     get('#wx-destinations').hidden=!valid || !view.panel
     filter.setAttribute('aria-expanded',String(view.panel))
-    const filters=Number(!!view.os)+Number(!!view.store)
+    get('.wx-dimensions').hidden=!group.items.some(p=>p.dimension==='3D')
+    get('#wx-destinations .wx-switch:first-child').hidden=view.collection===adGroup
+    get('#wx-destinations .wx-switch:last-child').hidden=view.collection===adGroup
+    const filters=Number(!!view.os)+Number(!!view.store)+Number(!!view.dimension)
     filter.classList.toggle('wx-applied',filters>0)
     get('.wx-filter span').textContent=filters?'筛选 · '+filters:'筛选'
     get('.wx-activate').hidden=valid
@@ -203,7 +229,7 @@ export function mountGallery(root:HTMLElement, series:HTMLElement, go:(id:'works
     Object.assign(view,defaults,{collection:index,id:view.id})
     render()
   }
-  function setFilter(key:'genre'|'os'|'store',value:number) {
+  function setFilter(key:'genre'|'os'|'dimension'|'store',value:number) {
     view[key]=value
     view.brief=false
     view.scene=0
@@ -212,10 +238,11 @@ export function mountGallery(root:HTMLElement, series:HTMLElement, go:(id:'works
   options('.wx-collections','collection',collections.map(g=>g.name),switchGroup)
   options('.wx-genres','genre',genres,i=>setFilter('genre',i))
   options('#wx-destinations .wx-switch:first-child','os',platforms,i=>setFilter('os',i))
+  options('.wx-dimensions','dimension',dimensions,i=>setFilter('dimension',i))
   options('#wx-destinations .wx-switch:last-child','store',channels,i=>setFilter('store',i))
   filter.addEventListener('click',()=>{ view.panel=!view.panel; render() })
   get('#wx-reset').addEventListener('click',()=>{
-    Object.assign(view,{genre:0,os:0,store:0,panel:false})
+    Object.assign(view,{genre:0,os:0,dimension:0,store:0,panel:false})
     render()
     filter.focus({preventScroll:true})
   })
