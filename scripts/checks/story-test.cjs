@@ -57,7 +57,11 @@ module.exports = async page => {
     if (id === 'web') assert.match(await at('#wx-platform-copy').textContent(), /MobileMatch3/)
   }
   assert.match(await at('#wx-platform-copy').textContent(), /Android.*签名.*部署/)
-  const color = await at('#platform [data-device="cocos"]').evaluate(node => getComputedStyle(node).backgroundColor)
+  const color = await at('#platform [data-device="cocos"]').evaluate(async node => {
+    // Even a reduced-motion CSS transition can run until the next paint.
+    await Promise.all(node.getAnimations().map(animation => animation.finished))
+    return getComputedStyle(node).backgroundColor
+  })
   assert.equal(color, 'rgb(255, 202, 139)')
   assert.equal(await at('#wx-android-game').getAttribute('href'), '#ai')
   await click('#wx-android-game')

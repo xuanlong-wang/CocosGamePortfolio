@@ -9,11 +9,22 @@
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#090a0e">
+  <script>
+    // Lock only a fresh front-door visit. Hash links and history traversal
+    // must reach their original section without another introduction.
+    if (!location.hash && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+      document.documentElement.dataset.entry = 'waiting'
+      document.addEventListener('DOMContentLoaded', () => {
+        if (!document.getElementById('open-portfolio')?.onclick) delete document.documentElement.dataset.entry
+      })
+    }
+  </script>
   <title>王璇珑 · 游戏开发作品集</title>
   <meta name="description" content="王璇珑，专注于 Cocos、Unity 2D 与 3D 游戏客户端开发。浏览作品、在线试玩、了解开发细节，或查看个人简历。">
   <link rel="icon" href="./public/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./src/common.css">
   <link rel="stylesheet" href="./src/home.css">
+  <link rel="stylesheet" href="./src/entry/entry.css">
   <link rel="stylesheet" href="./src/sections.css">
   <link rel="stylesheet" href="./src/gallery.css">
 </head>
@@ -22,19 +33,33 @@
     <section id="intro" aria-labelledby="intro-title">
       <div class="scene-plane">
         <div class="sculpture" aria-hidden="true">
-          <img src="./public/hero-fallback.png" alt="" draggable="false" fetchpriority="high" />
+          <noscript><img src="./public/hero-fallback.png" alt=""></noscript>
           <span class="halo"></span>
+        </div>
+        <div id="entrance">
+          <div class="entry-gate">
+            <p lang="en">GAME PORTFOLIO</p>
+            <button type="button" id="open-portfolio" aria-label="打开作品集">
+              <span>打开作品集</span><span lang="en" aria-hidden="true">ENTER</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12h16m-7-7 7 7-7 7"/></svg>
+            </button>
+          </div>
+          <div class="entry-track">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2M3 14c0-1.1.9-2 2-2h2v9H5a2 2 0 0 1-2-2ZM21 14a2 2 0 0 0-2-2h-2v9h2a2 2 0 0 0 2-2Z"/></svg>
+            浮光 <span lang="en">AFTERGLOW</span>
+          </div>
+          <div class="entry-key">按回车打开 <kbd><svg viewBox="0 0 24 18" aria-hidden="true"><path d="M20 2v9H4m5-5-5 5 5 5"/></svg></kbd></div>
         </div>
         <div class="introduction">
           <p class="eyebrow reveal-in" lang="en">GAME DEVELOPER</p>
-          <h1 id="intro-title" class="reveal-in">王璇珑</h1>
+          <h1 id="intro-title" class="reveal-in" tabindex="-1" aria-label="王璇珑"><span>王</span><span>璇</span><span>珑</span></h1>
           <p class="role reveal-in">专注于 Cocos、Unity <br>2D 与 3D 游戏客户端开发</p>
           <a class="cta reveal-in" href="#works">探索作品
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg>
           </a>
         </div>
         <div class="home-hints reveal-in">
-          <a href="#works"><svg aria-hidden="true" viewBox="0 0 26 30"><path d="M13 2v25M3 17l10 10 10-10"/></svg>向下滚动</a>
+          <button type="button" id="return-entry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8.4 8.4 0 1 1 1.6 6M4 4v7h7"/></svg>返回入口</button>
           <span class="drag-note"><svg aria-hidden="true" viewBox="0 0 26 36"><rect x="2" y="1" width="22" height="34" rx="11"/><path d="M13 8v4"/></svg>拖动交互</span>
         </div>
       </div>

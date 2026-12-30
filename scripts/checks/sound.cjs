@@ -7,51 +7,13 @@ const root = process.env.TEST_ROOT || 'http://127.0.0.1:4188/CocosGamePortfolio/
 const local = root === 'local'
 const base = local ? pathToFileURL('preview').href + '/' : root
 const entry = local ? 'index.html' : ''
-const home = local ? pathToFileURL('index.html').href : base
+// Test the direct route here. The cover's activation paths use entry.cjs.
+const home = (local ? pathToFileURL('index.html').href : base) + '#home'
 const parts = process.argv.slice(2)
 const run = part => !parts.length || parts.includes(part)
 const errors = []
 
-function instrument() {
-  window.clips = []
-  // A later DevTools evaluation may itself mark the document as activated.
-  // Record actual user inputs before the first source is scheduled.
-  window.inputBeforePlay = false
-  for (const type of ['pointerdown','pointerup','touchend','click','keydown']) {
-    addEventListener(type, event=>{
-      if (event.isTrusted && !window.clips.length) window.inputBeforePlay = true
-    },true)
-  }
-  const start = AudioBufferSourceNode.prototype.start
-  AudioBufferSourceNode.prototype.start = function (...args) {
-    start.apply(this, args)
-    window.clips.push(this.loop ? 'music' : Math.round(args[1]))
-    if (this.loop) {
-      window.music = this
-      window.position = args[1] - this.loopStart
-    }
-  }
-  const connect = AudioNode.prototype.connect
-  AudioNode.prototype.connect = function (...args) {
-    if (args[0] instanceof AudioDestinationNode) {
-      const analyser = this.context.createAnalyser()
-      connect.call(this, analyser)
-      if (!window.meter) window.meter = analyser
-      else {
-        analyser.fftSize = 16384
-        const signal = new Float32Array(analyser.fftSize)
-        const scan = setInterval(() => {
-          analyser.getFloatTimeDomainData(signal)
-          if (signal.some(v => Math.abs(v) > .0001)) {
-            window.heardEffect = true
-            clearInterval(scan)
-          }
-        }, 50)
-      }
-    }
-    return connect.apply(this, args)
-  }
-}
+const instrument = require('./audio-meter.cjs')
 
 async function check(browser, width, part) {
   const mobile = width < 600
@@ -72,6 +34,7 @@ async function check(browser, width, part) {
     await at('.aud-power').waitFor()
   }
   const click = async selector => {
+    if (selector.startsWith('[data-page=')) await require('./home.cjs').openMenu(page)
     const el = at(selector)
     await el.evaluate(e => e.scrollIntoView({ behavior: 'instant', block: 'center' }))
     if (mobile) await el.tap()

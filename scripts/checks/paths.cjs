@@ -42,6 +42,7 @@ const root='http://127.0.0.1:4188/CocosGamePortfolio/'
  const restricted=await browser.newPage({viewport:{width:320,height:568},reducedMotion:'reduce'})
  await restricted.addInitScript(()=>{Object.defineProperty(window,'sessionStorage',{get(){throw new Error('unavailable')}})})
  await restricted.goto(root)
+ await require('./home.cjs').openPortfolio(restricted)
  await restricted.screenshot({path:'tmp/check320.png'})
  await restricted.locator('.cta').click()
  await restricted.locator('[data-collection="1"]').click()

@@ -1,4 +1,5 @@
 import { mountHeader, sections, type Section } from './header'
+import { mountEntrance } from './entry/entry'
 import { mountGallery } from './gallery'
 import { mountLab } from './lab'
 import { mountStory } from './story'
@@ -6,10 +7,10 @@ import { mountReveals } from './reveal'
 
 const element=(id:string)=>document.getElementById(id)!
 const intro=element('intro')
-const stage=intro.querySelector<HTMLDivElement>('.sculpture')!
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const active=mountHeader('home')
 const header=document.querySelector<HTMLElement>('.home-nav')!
+const hero=mountEntrance(intro,header,reduced)
 const areas=(Object.keys(sections) as (keyof typeof sections)[]).map(id=>({ id, node:element(id) }))
 
 const selectLab=mountLab(element('lab'))
@@ -33,7 +34,6 @@ if(import.meta.env.MODE!=='portable') {
 const scenes = areas.map(area=>area.id==='home' ? intro : area.node)
 let section:Section='home'
 let progress=-1
-let hero:ReturnType<typeof import('./sculpture').createSculpture> | undefined
 
 function update() {
   const headerHeight=header.offsetHeight
@@ -41,7 +41,7 @@ function update() {
   const edge=headerHeight+(innerHeight-headerHeight)*(reduced.matches ? .24 : .5)
   const bottom=scrollY+innerHeight >= document.documentElement.scrollHeight-3
   const current=bottom?'contact':areas[Math.max(0,tops.filter(y=>y<=edge).length-1)].id
-  const amount=reduced.matches ? 1 : Math.max(0,Math.min(1,scrollY/Math.max(1,intro.offsetHeight-headerHeight)))
+  const amount=Math.max(0,Math.min(1,scrollY/Math.max(1,intro.offsetHeight-headerHeight)))
   if(section!==current) {
     section=current
     active(current)
@@ -77,17 +77,6 @@ if (anchor) {
     }),{once:true})
   }
 }
-let requested=false
-function motionChanged() {
-  update()
-  if (!reduced.matches && !requested) {
-    requested=true
-    import('./sculpture').then(({createSculpture})=>{
-      hero=createSculpture(stage)
-      hero?.setProgress(progress)
-    }).catch(()=>stage.classList.remove('active'))
-  }
-}
-reduced.addEventListener('change',motionChanged)
-motionChanged()
+reduced.addEventListener('change',schedule)
+update()
 mountReveals(reduced)

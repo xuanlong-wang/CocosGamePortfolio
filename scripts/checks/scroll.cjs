@@ -1,5 +1,6 @@
 // Run after building. TEST_ROOT=local tests the offline double-click entry.
 const { chromium } = require('playwright')
+const { openPortfolio, navigateHome } = require('./home.cjs')
 const assert = require('node:assert/strict')
 const { pathToFileURL } = require('node:url')
 const root = process.env.TEST_ROOT || 'http://127.0.0.1:4188/CocosGamePortfolio/'
@@ -29,6 +30,7 @@ async function check(browser, width, height) {
     })
     if (root === 'local') await page.context().setOffline(true)
     await page.goto(root === 'local' ? pathToFileURL('index.html').href : root)
+    await openPortfolio(page)
     await page.locator('#works [data-work][aria-pressed=true]').waitFor()
     await page.evaluate(async () => {
       await document.fonts.ready
@@ -95,7 +97,12 @@ async function check(browser, width, height) {
         node.scrollIntoView({ behavior: 'instant', block: 'center' })
         await frame()
         await frame()
-        await delay(1100)
+        // Wait for the observed entrance, including its stagger. Keep a
+        // deadline so a missing or stuck animation still fails the check.
+        const deadline = performance.now() + 2400
+        const group = selector === '#series .wx-heading'
+          ? [node,nth('[data-topic="0"]'),nth('[data-topic="1"]')] : [node]
+        while (group.some(el => el.matches('.reveal-wait, .reveal-in')) && performance.now() < deadline) await frame()
         inspect(selector)
         if (Math.abs(node.getBoundingClientRect().top + scrollY - before) > 2)
           throw Error('Layout moved after entrance on ' + selector)
@@ -114,7 +121,7 @@ async function check(browser, width, height) {
     })
 
     async function navigate(id) {
-      await page.locator('.home-nav [data-page="' + id + '"]').click()
+      await navigateHome(page, id)
       await page.waitForFunction(id => {
         const header = document.querySelector('.home-nav')
         const top = document.getElementById(id).getBoundingClientRect().top

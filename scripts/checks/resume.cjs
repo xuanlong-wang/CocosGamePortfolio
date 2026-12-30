@@ -59,6 +59,7 @@ async function check(browser, width, height) {
     if (local) await page.context().setOffline(true)
     if (!touch) {
       await page.goto(local ? pathToFileURL('index.html').href : root)
+      await require('./home.cjs').openPortfolio(page)
       await press('#resume-link')
       await page.waitForURL(resume)
     } else await page.goto(resume)

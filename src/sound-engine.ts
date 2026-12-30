@@ -14,6 +14,28 @@ async function loadBytes(url: string) {
   return response.arrayBuffer()
 }
 
+// Decode the entrance assets without opening an output device. The same
+// promises are used by the live context, even on a very fast first click.
+const buffers = new Map<string, Promise<AudioBuffer>>()
+function decode(url:string, decoder:BaseAudioContext) {
+  const cached=buffers.get(url)
+  if (cached) return cached
+  const task=loadBytes(url).then(data=>decoder.decodeAudioData(data))
+  buffers.set(url, task)
+  task.catch(()=>buffers.delete(url))
+  return task
+}
+
+export function prepareEntrance(levels: Levels) {
+  if (levels.muted || !window.OfflineAudioContext) return
+  if ((!levels.effects || buffers.has(effectsUrl)) && (!levels.music || buffers.has(musicUrl))) return
+  try {
+    const decoder=new OfflineAudioContext(2, 128, 48000)
+    if (levels.effects) void decode(effectsUrl,decoder)
+    if (levels.music) void decode(musicUrl,decoder)
+  } catch { /* A live context can still load both files on entry. */ }
+}
+
 export class SoundEngine {
   private ctx = new AudioContext()
   private music = this.ctx.createGain()
@@ -92,7 +114,7 @@ export class SoundEngine {
   load(levels: Levels) {
     if (levels.effects && !this.bank && !this.loadingEffects) {
       this.loadingEffects = true
-      loadBytes(effectsUrl).then(data => this.ctx.decodeAudioData(data)).then(buffer => {
+      decode(effectsUrl,this.ctx).then(buffer => {
         this.bank = buffer
         this.startReadyAudio()
       }).catch(() => { this.opening = false })
@@ -100,7 +122,7 @@ export class SoundEngine {
     }
     if (levels.music && !this.track && !this.loadingMusic) {
       this.loadingMusic = true
-      loadBytes(musicUrl).then(data => this.ctx.decodeAudioData(data)).then(buffer => {
+      decode(musicUrl,this.ctx).then(buffer => {
         if (buffer.duration < loopLength) throw new Error('Incomplete loop')
         this.track = buffer
         this.startReadyAudio()
@@ -138,6 +160,15 @@ export class SoundEngine {
       if (!this.active) void this.ctx.suspend().catch(() => {})
     }, 75)
   }
+
+  resetEntrance() {
+    this.pause()
+    this.loop?.stop()
+    this.loop = undefined
+    this.cursor = 0
+  }
+
+  armChime() { this.opening = true }
 
   cue(name: Cue) {
     const time = performance.now()

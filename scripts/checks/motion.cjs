@@ -12,10 +12,16 @@ const {pathToFileURL}=require('node:url')
  page.on('requestfailed',r=>errors.push(r.url().slice(0,100)))
  await page.addInitScript(()=>{
    window.drawCalls=0
+   const image=CanvasRenderingContext2D.prototype.drawImage
+   CanvasRenderingContext2D.prototype.drawImage=function(...args){
+     if(this.canvas.closest('.sculpture'))window.drawCalls++
+     return image.apply(this,args)
+   }
    const draw=WebGL2RenderingContext.prototype.drawElements
    WebGL2RenderingContext.prototype.drawElements=function(...args){window.drawCalls++;return draw.apply(this,args)}
  })
  await page.goto(pathToFileURL('index.html').href)
+ await require('./home.cjs').openPortfolio(page)
  const hero=page.locator('.sculpture.active')
  await hero.waitFor()
  const shot=async name=>page.screenshot({path:'tmp/'+name+'.png',timeout:45000})

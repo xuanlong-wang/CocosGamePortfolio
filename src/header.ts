@@ -27,6 +27,36 @@ export function mountHeader(current: Section) {
     nav.querySelector('nav')!.innerHTML = Object.entries(sections).map(([key, label]) =>
       `<a data-page="${key}" href="#${key}">${label}${key === 'contact' ? nav.querySelector('svg')!.outerHTML : ''}</a>`
     ).join('')
+    const links=nav.querySelector('nav')!
+    links.id='home-links'
+    const name=document.createElement('span')
+    name.className='entry-name'
+    name.textContent='王璇珑'
+    nav.querySelector('.site-mark')!.after(name)
+    const menu=document.createElement('button')
+    menu.type='button'
+    menu.className='home-menu'
+    menu.setAttribute('aria-label','菜单')
+    menu.setAttribute('aria-controls',links.id)
+    menu.setAttribute('aria-expanded','false')
+    links.before(menu)
+    function close(){menu.setAttribute('aria-expanded','false')}
+    menu.onclick=()=>menu.setAttribute('aria-expanded',String(menu.getAttribute('aria-expanded')!=='true'))
+    links.addEventListener('click',close)
+    nav.addEventListener('keydown',event=>{
+      if(event.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){
+        event.preventDefault()
+        close()
+        menu.focus({preventScroll:true})
+      }
+    })
+    document.addEventListener('pointerdown',event=>{
+      if(!menu.contains(event.target as Node)&&!links.contains(event.target as Node))close()
+    })
+    nav.addEventListener('focusout',event=>{
+      if(event.relatedTarget&&!nav.contains(event.relatedTarget as Node))close()
+    })
+    matchMedia('(max-width:730px)').addEventListener('change',close)
   }
   document.body.prepend(nav)
   mountSound()

@@ -1,5 +1,5 @@
 import './sound.css'
-import { SoundEngine, type Cue, type Levels } from './sound-engine'
+import { SoundEngine, prepareEntrance, type Cue, type Levels } from './sound-engine'
 export type { Cue } from './sound-engine'
 
 const settingsKey = 'portfolio.sound.v1'
@@ -17,13 +17,14 @@ function readLevels(): Levels {
 }
 
 let levels = readLevels()
+let waiting = document.documentElement.dataset.entry === 'waiting'
 let opening = !levels.muted && levels.effects > 0
 let engine: SoundEngine | undefined
 let pendingPosition: number | undefined
 let refresh = () => {}
 
 function activate(forAction = false) {
-  if (document.hidden || levels.muted || !(levels.music || levels.effects)) return
+  if (waiting || document.hidden || levels.muted || !(levels.music || levels.effects)) return
   if (!engine) {
     try { engine = new SoundEngine(() => refresh(), opening && pendingPosition === undefined) }
     catch { return } // Audio support is optional. Navigation always works.
@@ -35,8 +36,24 @@ function activate(forAction = false) {
   engine.enable(levels, forAction)
 }
 
+// Called synchronously by the entrance button, touch or Enter key. An
+// ordinary internal navigation keeps the existing cursor handoff instead.
+export function setEntrySound(hold:boolean) {
+  if (waiting===hold) return
+  waiting=hold
+  pendingPosition=undefined
+  opening=!levels.muted && levels.effects>0
+  if (hold) {
+    engine?.resetEntrance()
+  } else {
+    if(opening) engine?.armChime()
+    activate()
+  }
+  refresh()
+}
+
 export function playCue(name: Cue) {
-  if (levels.muted || !levels.effects || document.hidden) return
+  if (waiting || levels.muted || !levels.effects || document.hidden) return
   if (!engine?.playing) activate(true)
   engine?.cue(name)
 }
@@ -108,7 +125,8 @@ export function mountSound() {
     const silent = levels.muted || !(levels.music || levels.effects)
     const live = !silent && !!engine?.playing
     dock.dataset.state = silent ? 'muted' : live ? 'playing' : 'ready'
-    power.title = live ? '静音' : silent ? '取消静音' : '开启声音'
+    power.title = silent ? '取消静音' : live || waiting ? '静音' : '开启声音'
+    power.dataset.label = silent ? '已静音' : '声音开启'
     power.setAttribute('aria-label', power.title)
     for (const update of channels) update()
   }
@@ -116,7 +134,8 @@ export function mountSound() {
     if (levels.muted || !(levels.music || levels.effects)) {
       opening = false
       engine?.pause()
-    } else activate()
+    } else if(waiting) prepareEntrance(levels)
+    else activate()
     refresh()
   }
   function save() {
@@ -125,7 +144,7 @@ export function mountSound() {
   }
   power.onclick = () => {
     if (!levels.music && !levels.effects) levels = { ...previous, muted: false }
-    else levels.muted = !levels.muted && !!engine?.playing
+    else levels.muted = !levels.muted && (waiting || !!engine?.playing)
     save()
   }
 
@@ -148,7 +167,7 @@ export function mountSound() {
   // The dock handles its own gestures so the first press cannot enable and
   // immediately mute a previously suspended context.
   function retry(event: Event) {
-    if (!event.isTrusted || engine?.playing || dock.contains(event.target as Node)) return
+    if (waiting || !event.isTrusted || engine?.playing || dock.contains(event.target as Node)) return
     // A control's own feedback replaces the chime when it unlocks audio.
     activate(event.target instanceof Element && !!event.target.closest('button, a, summary, [role="button"]'))
   }
@@ -187,13 +206,13 @@ export function mountSound() {
 
   document.addEventListener('click', event => {
     const target = event.target
-    if (!event.isTrusted || !(target instanceof Element) || dock.contains(target)) return
+    if (waiting || !event.isTrusted || !(target instanceof Element) || dock.contains(target)) return
     // Snapshot toggle state before handlers replace the selected buttons.
     const action = target.closest('button, a, summary')
     if (!engine?.playing) activate(!!action)
     else engine.load(levels)
     if (!action || action.matches('[data-work], [data-turn], [disabled]')) return
-    if (action.matches('header a, a[href^="#"], a[target="_blank"], #wx-to-example, #wx-to-android, #games-toggle, #vc-next')) {
+    if (action.matches('header a, .home-menu, a[href^="#"], a[target="_blank"], #wx-to-example, #wx-to-android, #games-toggle, #vc-next')) {
       playCue('nav')
     } else if (action.matches('.wx-filter, #wx-reset, #wx-show-all, #home button[aria-pressed="false"], #speed, #hint, [data-restart]')) {
       playCue('filter')
@@ -211,6 +230,7 @@ export function mountSound() {
   // Pass the playhead between pages, without replaying the opening chime.
   window.addEventListener('pagehide', () => {
     expand(false)
+    if (waiting) return
     const at = pendingPosition ?? engine?.position
     if (at === undefined) return
     try {

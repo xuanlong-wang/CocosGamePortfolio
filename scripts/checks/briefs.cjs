@@ -1,5 +1,6 @@
 // Run after building. TEST_ROOT=local checks the offline double-click entry.
 const { chromium } = require('playwright')
+const { navigateHome } = require('./home.cjs')
 const assert = require('node:assert/strict')
 const { pathToFileURL } = require('node:url')
 
@@ -95,7 +96,7 @@ async function check(browser, width, height) {
       await click('#wx-to-example')
       await page.waitForFunction(name => location.hash === '#lab' &&
         document.querySelector('#wx-game-name').textContent.startsWith(name), title)
-      await at('.home-nav [data-page="works"]').click()
+      await navigateHome(page, 'works')
       await click('#wx-project')
       console.log('PASS', width, slug, layout ? 'grid' : 'ring', 'scenes, links, back, lab')
     }
