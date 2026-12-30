@@ -1,155 +1,257 @@
-import { gsap } from 'gsap'
 import { playCue } from './sound'
 
-type Slot = [number, number, number, number] // centre x/y (%), width (cqw), yaw (deg)
-const mod = (n: number, length: number) => (n % length + length) % length
+const mod = (n:number, length:number) => (n % length + length) % length
+const clamp = (n:number, min:number, max:number) => Math.min(max,Math.max(min,n))
+const radians = Math.PI / 180
+const degreesPerSecond = 46.15 / 5.4
+// The centred 240° arc stays in view. Feather both ends before the index wraps.
+const edge = 120, feather = 37
 
-// Match the front, side and rear positions on both aspect ratios. Interpolate
-// between them during a drag instead of redrawing or cloning the cards.
-function positions(count: number, narrow: boolean): Slot[] {
-  const front: Slot = narrow ? [50,73,39,0] : [50,70,19,0]
-  const right: Slot = narrow ? [84,43,26,-18] : [74,53,14.5,-18]
-  const left: Slot = [100 - right[0], right[1], right[2], 18]
-  if (count === 2) return narrow ? [[25,58,39,0],[74,44,32,-18]] : [[36,54,19,0],[65,46,14.5,-18]]
-  if (count === 3) return [front,right,left]
-  if (count === 4) return [front,right,narrow ? [50,13,20,0] : [50,19,9.3,0],left]
-  // Spread larger collections around the sides of the ellipse. A single
-  // straight back row would shrink the far icons to only a few pixels.
-  if (count >= 7) {
-    const sides: Slot[] = narrow
-      ? [[82.5,66,22,-18],[89,42,16.5,-23]]
-      : [[72,64,14.5,-18],[86,48,10.8,-23]]
-    const wideArc = narrow && count >= 11
-    if (wideArc) sides.push([88,22,12,-16])
-    const remaining = count - 1 - sides.length * 2
-    const half = Math.min(wideArc ? 27.5 : 33, (remaining - 1) * (narrow ? 13 : 12))
-    const size = Math.min(wideArc ? 11.5 : narrow ? 16 : 10, half * 1.78 / (remaining - 1))
-    const arc: Slot[] = Array.from({length:remaining}, (_,i) => {
-      const offset = half * (1 - 2*i/(remaining - 1))
-      const t = offset / 33
-      return [50 + offset, (wideArc ? 9 : 16) + t*t*(wideArc ? 2 : 5), size, -t*14]
-    })
-    return [front, ...sides, ...arc, ...sides.reverse().map(([x,y,w,a]):Slot=>[100-x,y,w,-a])]
-  }
-  const back: Slot[] = []
-  const span = narrow ? 64 : 40
-  for (let i = 0; i < count - 3; i++) {
-    const step = span / (count - 3)
-    back.push([50 + span/2 - (i+.5)*step, narrow ? 15 : 21, Math.min(narrow ? 21 : 10.5, step*.8), 0])
-  }
-  return [front,right,...back,left]
+type Drag = {
+  id:number, x:number, y:number, start:number, last:number, lastTime:number,
+  speed:number, unit:number, moved:boolean
 }
+type Glide = { from:number, to:number, elapsed:number, duration:number }
 
-export function createOrbit(stage: HTMLElement, onSelect: (index:number) => void) {
-  let cards: HTMLElement[] = []
-  let layout: Slot[] = []
-  let grid = false
-  let chosen = 0
-  const turn = { position: 0 }
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-  let drag: { id:number, x:number, y:number, start:number, last:number, lastTime:number, speed:number, unit:number, moved:boolean } | undefined
+export function createOrbit(stage:HTMLElement, onSelect:(index:number)=>void) {
+  const root=stage.closest<HTMLElement>('#works')!
+  const control=root.querySelector<HTMLButtonElement>('#wx-playback')!
+  const title=root.querySelector<HTMLElement>('.wx-switchtitle strong')!
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+  let cards:HTMLButtonElement[]=[]
+  let phase=0, chosen=0, grid=false
+  let width=0, height=0, rx=0, ry=0, cy=0, step=0, base=0
+  let drag:Drag | undefined
+  let glide:Glide | undefined
+  let frame=0, lastTick=0, resumeAt=0, suppressClickUntil=0
+  let visible=false, held=false, paused=reduced.matches, keyboard=false, pressing=false
+  const ring=()=>!grid && cards.length>1
+  const autoplay=()=>ring() && !paused && !held && !drag && !pressing && !keyboard
+
+  function updateControl() {
+    control.hidden=!ring()
+    const stopped=paused || held
+    control.dataset.paused=String(stopped)
+    control.setAttribute('aria-label',stopped?'继续作品轮播':'暂停作品轮播')
+    title.setAttribute('aria-live',autoplay()?'off':'polite')
+  }
+
+  function choose(index:number) {
+    if (index===chosen) return
+    chosen=index
+    onSelect(index)
+  }
 
   function draw() {
-    const count = cards.length
-    if (count < 2 || grid) return
-    cards.forEach((card, i) => {
-      const rank = mod(i - turn.position, count)
-      const k = Math.floor(rank)
-      const start = layout[k], end = layout[(k+1)%count]
-      const [x,y,size,angle] = start.map((p,j) => p + (end[j]-p)*(rank-k))
-      const arc = count === 2 ? Math.sin(rank*Math.PI) : 0
-      Object.assign(card.style, {
-        left: x+'%', top: (y + arc*25)+'%', width: size+'cqw',
-        transform: `translate(-50%,-50%) perspective(55cqw) rotateY(${angle}deg)`,
-        zIndex: String(Math.round(y + arc*25)),
-        filter: `brightness(${Math.min(1,.61+y*.008)})`,
-      })
+    if (!ring() || !width) return
+    const count=cards.length
+    const compact=base>.25
+    const overflow=count>6
+    const near=compact ? .305 : .193
+    const far=count>4 ? (compact ? .115 : .065) : (compact ? .168 : .099)
+    const origin=width*base/2
+    cards.forEach((card,i)=>{
+      // A signed distance gives each project a single continuous path, even
+      // when there are more projects than fit on one visible revolution.
+      const offset=mod(i-phase+count/2,count)-count/2
+      const degrees=offset*step
+      const distance=Math.abs(degrees)
+      if (overflow && distance>=edge+feather) {
+        if (!card.hidden) card.hidden=true
+        return
+      }
+      if (card.hidden) card.hidden=false
+      const sin=Math.sin(degrees*radians), cos=Math.cos(degrees*radians)
+      const depth=(cos+1)/2
+      const t=overflow ? clamp((distance-edge+feather)/(2*feather),0,1) : 0
+      const mist=t*t*(3-2*t)
+      const x=width/2+rx*sin-origin, y=cy+ry*cos-origin
+      const scale=(far+(near-far)*depth**(count>4?2.85:1.44))/base
+      const yaw=-sin*(compact?22:27)
+      const alpha=(1-mist)*(.81+.19*depth)
+      const blur=mist*(compact?3.54:4.6)
+      card.style.transform=`translate3d(${x.toFixed(3)}px,${y.toFixed(3)}px,0) scale(${scale.toFixed(5)}) perspective(${width*.77}px) rotateY(${yaw.toFixed(2)}deg)`
+      card.style.zIndex=String(5+Math.round(depth*100))
+      card.style.opacity=alpha.toFixed(3)
+      card.style.filter=`brightness(${(.73+.27*depth).toFixed(3)})`+
+        (blur>.025 ? ` blur(${(blur/scale).toFixed(2)}px)` : '')
+      if (card.disabled!==(alpha<.36)) card.disabled=alpha<.36
     })
+    choose(mod(Math.round(phase),count))
   }
+
   function resize() {
-    layout = positions(cards.length, stage.clientWidth <= 620)
+    if (!ring()) return
+    const rect=stage.getBoundingClientRect()
+    width=rect.width
+    height=rect.height
+    // Read the same ellipse and base card width used by the CSS track.
+    const css=getComputedStyle(stage)
+    const ratio=(key:string)=>parseFloat(css.getPropertyValue('--orbit-'+key))/100
+    rx=width*ratio('rx')
+    ry=height*ratio('ry')
+    cy=height*ratio('cy')
+    base=ratio('size')
+    step=360/Math.min(cards.length,base>.25?6.55:7.6)
     draw()
   }
-  new ResizeObserver(resize).observe(stage)
 
-  function settle(index: number) {
-    if (cards.length < 2) return
-    const next = mod(index,cards.length)
-    if (!grid && next !== chosen) playCue('orbit')
-    chosen = next
-    onSelect(chosen)
-    gsap.killTweensOf(turn)
-    if (grid || reduced.matches) {
-      turn.position = chosen
-      draw()
-    } else {
-      gsap.to(turn, { position:index, duration:.56, ease:'power3.out', onUpdate:draw,
-        onComplete:()=>{ turn.position=chosen; draw() } })
+  function schedule() {
+    if (!frame && visible && !document.hidden && ring() && (glide || autoplay())) {
+      frame=requestAnimationFrame(tick)
     }
   }
-  function move(amount:number) {
+  function tick(now:number) {
+    frame=0
+    const dt=lastTick ? clamp(now-lastTick,0,72) : 0
+    lastTick=now
+    if (glide) {
+      glide.elapsed+=dt
+      const t=Math.min(1,glide.elapsed/glide.duration)
+      phase=glide.from+(glide.to-glide.from)*(1-(1-t)**3*(1+2*t))
+      if (t===1) {
+        phase=mod(glide.to,cards.length)
+        glide=undefined
+        resumeAt=now+1400
+      }
+      draw()
+    } else if (autoplay() && now>=resumeAt) {
+      phase=mod(phase+dt*degreesPerSecond/(1000*step),cards.length)
+      draw()
+    }
+    schedule()
+    if (!frame) lastTick=0
+  }
+  function visibility() {
+    if (!visible || document.hidden) {
+      cancelAnimationFrame(frame)
+      frame=lastTick=0
+    } else schedule()
+  }
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting; visibility()}).observe(stage)
+  new ResizeObserver(resize).observe(stage)
+  document.addEventListener('visibilitychange',visibility)
+  reduced.addEventListener('change',()=>{
+    paused=reduced.matches
+    if (paused && glide) settle(glide.to)
+    updateControl()
+    schedule()
+  })
+
+  function settle(to:number) {
+    const distance=Math.abs(to-phase)
+    if (!ring() || !visible || reduced.matches || distance<.001) {
+      glide=undefined
+      phase=mod(to,cards.length)
+      choose(phase)
+      draw()
+    } else {
+      glide={from:phase,to,duration:Math.min(770,280+145*distance),elapsed:0}
+    }
+    lastTick=0
+    resumeAt=performance.now()+1400
+    schedule()
+  }
+  function move(delta:number) {
     if (drag || cards.length<2) return
-    const current = chosen + Math.round((turn.position - chosen)/cards.length)*cards.length
-    settle(current + amount)
+    if (!grid) playCue('orbit')
+    settle(Math.round(glide?.to ?? phase)+delta)
   }
   function select(index:number) {
-    const delta = mod(index-chosen,cards.length)
-    move(delta>cards.length/2 ? delta-cards.length : delta)
+    if (drag || cards.length<2) return
+    if (!grid) playCue('orbit')
+    const n=cards.length
+    settle(index+Math.round((phase-index)/n)*n)
   }
+  function hold(value:boolean) {
+    if (held===value) return
+    held=value
+    if (held && ring() && !drag) settle(Math.round(phase))
+    if (!held) resumeAt=performance.now()+350
+    updateControl()
+    schedule()
+  }
+  function togglePlayback() {
+    paused=!held && !paused
+    resumeAt=0
+    updateControl()
+    schedule()
+  }
+
+  // Freeze the current work between pointer-down and activation of its links.
+  root.addEventListener('pointerdown',e=>{
+    pressing=!!(e.target as Element).closest('.wx-actions')
+  })
+  root.addEventListener('focusin',e=>{
+    const target=e.target as HTMLElement
+    keyboard=target.matches(':focus-visible') && !!target.closest('[data-work],[data-turn],.wx-actions')
+    updateControl()
+  })
+  root.addEventListener('focusout',()=>{
+    keyboard=false
+    updateControl()
+    schedule()
+  })
   stage.addEventListener('pointerdown',e=>{
-    if (grid || cards.length<2 || e.button!==0 || !e.isPrimary) return
-    drag = { id:e.pointerId, x:e.clientX, y:e.clientY, start:turn.position, last:e.clientX,
-      lastTime:e.timeStamp, speed:0, unit:Math.max(88,stage.clientWidth*.225), moved:false }
+    if (!ring() || e.button!==0 || !e.isPrimary || drag) return
+    glide=undefined
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,start:phase,last:e.clientX,
+      lastTime:e.timeStamp,speed:0,unit:width*(base>.25 ? .33 : .235),moved:false}
   })
   stage.addEventListener('pointermove',e=>{
     if (!drag || drag.id!==e.pointerId) return
-    const dx = e.clientX - drag.x
+    const dx=e.clientX-drag.x
     if (!drag.moved) {
-      const dy = Math.abs(e.clientY-drag.y)
+      const dy=Math.abs(e.clientY-drag.y)
       if (Math.max(Math.abs(dx),dy)<6) return
-      if (Math.abs(dx)<=dy) { drag=undefined; return }
-      gsap.killTweensOf(turn)
+      if (Math.abs(dx)<=dy) {drag=undefined; schedule(); return}
       drag.moved=true
-      drag.start=turn.position
       stage.classList.add('is-dragging')
       stage.setPointerCapture(e.pointerId)
     }
-    const elapsed = Math.max(8, e.timeStamp - drag.lastTime)
-    drag.speed = (drag.last-e.clientX)/elapsed/drag.unit
+    drag.speed=(drag.last-e.clientX)/Math.max(8,e.timeStamp-drag.lastTime)/drag.unit
     drag.last=e.clientX
     drag.lastTime=e.timeStamp
-    turn.position=drag.start-dx/drag.unit
+    phase=drag.start-dx/drag.unit
     draw()
   })
-  function finish(e: PointerEvent) {
+  function finish(e:PointerEvent) {
+    if (pressing) {pressing=false; schedule()}
     if (!drag || drag.id!==e.pointerId) return
-    const last = drag
+    const last=drag
     drag=undefined
-    if (!last.moved) return
+    if (!last.moved) {schedule(); return}
     stage.classList.remove('is-dragging')
-    const drift = e.type==='pointerup' && e.timeStamp-last.lastTime<90 && !reduced.matches
-      ? gsap.utils.clamp(-1.2,1.2,last.speed*90) : 0
-    settle(Math.round(turn.position+drift))
+    suppressClickUntil=performance.now()+260
+    const drift=e.type==='pointerup' && e.timeStamp-last.lastTime<95 && !reduced.matches
+      ? clamp(last.speed*110,-1.25,1.25) : 0
+    const target=Math.round(phase+drift)
+    if (target!==Math.round(last.start)) playCue('orbit')
+    settle(target)
   }
-  // Touch starts with implicit capture on the card. Moving capture to the
-  // stage also fires a bubbling loss on that child, while the swipe continues.
-  stage.addEventListener('lostpointercapture',event=>{
-    if (event.target===stage) finish(event)
-  })
+  // Transferring implicit touch capture from a card must not end the swipe.
+  stage.addEventListener('lostpointercapture',e=>{if(e.target===stage)finish(e)})
   window.addEventListener('pointerup',finish)
   window.addEventListener('pointercancel',finish)
   stage.addEventListener('dragstart',e=>e.preventDefault())
+  stage.addEventListener('click',e=>{
+    if (e.detail && performance.now()<suppressClickUntil) e.stopPropagation()
+  },true)
 
-  function reset(index:number, asGrid:boolean) {
-    drag=undefined
-    gsap.killTweensOf(turn)
+  function reset(index:number,asGrid:boolean) {
+    drag=glide=undefined
     stage.classList.remove('is-dragging')
-    cards=Array.from(stage.querySelectorAll('button'))
-    chosen=turn.position=Math.max(0,index)
+    cards=Array.from(stage.querySelectorAll<HTMLButtonElement>('[data-work]'))
+    chosen=phase=Math.max(0,index)
     grid=asGrid
     stage.classList.toggle('wx-grid',grid)
+    stage.classList.toggle('is-ring',ring())
     stage.dataset.total=String(cards.length)
+    stage.dataset.overflow=String(cards.length>6)
+    resumeAt=lastTick=suppressClickUntil=0
     resize()
+    updateControl()
+    schedule()
   }
-  return { move, select, reset }
+  return {move,select,reset,hold,togglePlayback}
 }

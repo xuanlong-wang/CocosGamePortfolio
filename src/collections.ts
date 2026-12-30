@@ -3,7 +3,7 @@ import { projects } from './projects'
 export const stores = ['App Store','Google Play','TikTok']
 export const collections = [
   { name:'全部作品', items:projects },
-  { name:'Cocos', items:projects.filter(p=>p.engine==='Cocos Creator') },
+  { name:'Cocos', items:projects.filter(p=>p.engine==='Cocos Creator' && p.format==='完整游戏') },
   { name:'Unity', items:projects.filter(p=>p.engine==='Unity'), topic:0, color:'#8de9ff' },
   { name:'iOS 原生', items:projects.filter(p=>p.engine==='iOS 原生') },
   { name:'试玩广告', items:projects.filter(p=>p.format==='试玩广告'), topic:2, color:'#e3a8ff' },

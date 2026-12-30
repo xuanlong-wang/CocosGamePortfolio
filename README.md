@@ -4,7 +4,9 @@
 
 王璇珑的游戏客户端开发作品集。个人首页展示可拖动的 3D 场景，向下依次是作品集、作品专题、技术拆解、多端开发、AI 协作、简历与联系。每款游戏有独立官网，试玩在对应的 GitHub Pages 页面打开。
 
-共 6 款完整游戏和 8 款试玩广告。广告同时出现在「Cocos」「试玩广告」「全部作品」和简历轮播中，每款只计一次。每个广告详情页提供两关试玩链接、手机扫码、录屏、海报和技术演示。录屏在点击后加载，独立试玩页面由各自仓库托管。
+共 6 款完整游戏和 8 款试玩广告。「Cocos」只收录 3 款用该引擎开发的完整游戏。「试玩广告」单列 8 款，详情中保留 Cocos Creator 技术栈。「全部作品」和简历轮播均展示 14 款作品。每个广告详情页提供两关试玩链接、手机扫码、录屏、海报和技术演示。录屏在点击后加载，独立试玩页面由各自仓库托管。
+
+作品环沿圆弧连续轮播。超过 6 款时，远端图标逐渐虚化、隐去，前方保留约三分之二圈。可拖动、点击图标、使用左右箭头或暂停轮播。查看详情、展开筛选或离开作品环时自动暂停。网格、单件作品和开启「减少动态效果」时默认静止。
 
 [Starpatch Pier](https://xuanlong-wang.github.io/CocosGamePortfolio/games/starpatch-pier/) 为第六款作品。[七星齐射演示](https://xuanlong-wang.github.io/CocosGamePortfolio/?case=starpatch-pier#lab) 展示首关同色连通、计分、击退和两种炮塔改装。当前只展示 iOS 客户端和 Web 试玩。
 
@@ -85,4 +87,4 @@ SITE_BASE=/CocosGamePortfolio/ npm run preview -- --host 127.0.0.1 --port 4188
 
 本地运行 `npm run build` 会同时生成网站发布目录 `dist/` 和可双击打开的 `preview/`。两个目录都无需提交。发布前检查直接打开每款游戏页面、从详情返回时保留筛选、查看海报、试玩和简历翻页下载。
 
-在已安装 Playwright 和 Chrome 的测试环境运行 `node scripts/checks/playables.cjs`，检查试玩广告筛选、详情、录屏、二维码图片和技术演示。`TEST_ROOT=local` 检查双击版，也可以将 `TEST_ROOT` 设为带末尾斜杠的线上作品集地址。
+在已安装 Playwright 和 Chrome 的测试环境运行 `node scripts/checks/orbit.cjs`，检查圆弧轨迹、虚化、循环、手动暂停和分类切换。运行 `node scripts/checks/playables.cjs` 检查试玩广告筛选、详情、录屏、二维码图片和技术演示。`TEST_ROOT=local` 检查双击版，也可以将 `TEST_ROOT` 设为带末尾斜杠的线上作品集地址。

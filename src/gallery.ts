@@ -29,6 +29,10 @@ export function mountGallery(root:HTMLElement, series:HTMLElement, go:(id:'works
   const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
   const adGroup = collections.findIndex(group=>group.name==='试玩广告')
   const ads = collections[adGroup].items
+  // A session from the previous catalogue can have an ad selected under Cocos.
+  if (collections[view.collection].name==='Cocos' && ads.some(p=>p.id===view.id)) {
+    Object.assign(view,{collection:adGroup,os:0,store:0})
+  }
   const requested = ads.find(p=>p.id===params.get(location.hash==='#lab' ? 'case' : 'work'))
   if (navigation?.type !== 'back_forward') {
     if (location.hash === '#works' && params.get('collection') === 'playable') {
@@ -40,12 +44,14 @@ export function mountGallery(root:HTMLElement, series:HTMLElement, go:(id:'works
   const get = <T extends HTMLElement = HTMLElement>(selector:string)=>root.querySelector<T>(selector)!
   const all = (selector:string)=>Array.from(root.querySelectorAll<HTMLButtonElement>(selector))
   const stage=get('.wx-orbit')
+  const genreRow=get('.wx-genres')
   const filter=get('.wx-filter')
   const brief=get('#wx-work-brief')
   const toggle=get('#wx-project')
   const scene=get<HTMLImageElement>('#wx-scene-picture')
   const campaign=get('#wx-campaign')
   const trial=get<HTMLAnchorElement>('.wx-preview')
+  const counter=get('.wx-index')
   let results:Project[]=[]
   let selected: Project | undefined
   const orbit=createOrbit(stage, index=>{
@@ -90,6 +96,7 @@ export function mountGallery(root:HTMLElement, series:HTMLElement, go:(id:'works
   }
   function showBrief(open:boolean, reveal=false) {
     view.brief=!!selected && open
+    orbit.hold(view.brief || view.panel)
     if (reveal) playCue(view.brief ? 'open' : 'close')
     brief.hidden=!view.brief
     toggle.setAttribute('aria-expanded',String(view.brief))
@@ -128,8 +135,9 @@ export function mountGallery(root:HTMLElement, series:HTMLElement, go:(id:'works
       view.id=project.id
     }
     const group=collections[view.collection]
-    root.style.setProperty('--tint',project?.color || group.color || 'var(--pop)')
+    root.style.setProperty('--wx-work-color',project?.color || group.color || 'var(--pop)')
     all('[data-work]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.work===project?.id)))
+    if (project) get('.wx-index span').textContent=String(results.indexOf(project)+1).padStart(2,'0')
     get('.wx-switchtitle strong').textContent=project?.title || group.name
     get('.wx-actions').hidden=get('.wx-highlight').hidden=trial.hidden=!project
     get('.wx-highlight').textContent=project===zombieCleanup ? 'Android · Cocos Creator · 2D 末日像素风'
@@ -169,6 +177,21 @@ export function mountGallery(root:HTMLElement, series:HTMLElement, go:(id:'works
     return b
   }
 
+  // Keep the main filters on one row for large collections. The active
+  // genre always remains reachable when the expanded filter list collapses.
+  function fitGenres() {
+    const width=genreRow.clientWidth
+    const available=all('[data-genre]:not([hidden])')
+    const limit=width<390?3:width<510?4:width<670?5:width<880?7:9
+    const compact=!view.panel && available.length>Math.max(6,limit)
+    const active=available.findIndex(b=>b.getAttribute('aria-pressed')==='true')
+    genreRow.classList.toggle('wx-compact',compact)
+    available.forEach((b,i)=>{
+      b.classList.toggle('wx-extra',i!==active && i>=limit-Number(active>=limit))
+    })
+  }
+  new ResizeObserver(fitGenres).observe(genreRow)
+
   function render() {
     const group=collections[view.collection]
     const valid=group.items.length>0
@@ -186,13 +209,11 @@ export function mountGallery(root:HTMLElement, series:HTMLElement, go:(id:'works
     root.dataset.focus=String(count===1 && current===zombieCleanup && !view.layout)
     root.style.setProperty('--glint',group.color || 'var(--pop)')
     for(const key of ['collection','genre','os','dimension','store','layout'] as const) mark(key,view[key])
-    get('.wx-genres').hidden=!valid
-    let visibleGenres=0
+    genreRow.hidden=!valid
     all('[data-genre]').forEach((b,i)=>{
       b.hidden=!!i && !group.items.some(p=>p.genres.includes(genres[i]))
-      b.classList.toggle('wx-extra', !b.hidden && ++visibleGenres>9 && i!==view.genre)
     })
-    get('.wx-genres').classList.toggle('wx-compact', !view.panel && visibleGenres>9)
+    fitGenres()
     get('#wx-destinations').hidden=!valid || !view.panel
     filter.setAttribute('aria-expanded',String(view.panel))
     get('.wx-dimensions').hidden=!group.items.some(p=>p.dimension==='3D')
@@ -200,7 +221,7 @@ export function mountGallery(root:HTMLElement, series:HTMLElement, go:(id:'works
     get('#wx-destinations .wx-switch:last-child').hidden=view.collection===adGroup
     const filters=Number(!!view.os)+Number(!!view.store)+Number(!!view.dimension)
     filter.classList.toggle('wx-applied',filters>0)
-    get('.wx-filter span').textContent=filters?'筛选 · '+filters:'筛选'
+    get('.wx-filter span').textContent=view.panel?'收起':filters?'筛选 · '+filters:'筛选'
     get('.wx-activate').hidden=valid
     const shine=get('.wx-shine')
     shine.hidden=valid
@@ -219,6 +240,8 @@ export function mountGallery(root:HTMLElement, series:HTMLElement, go:(id:'works
     get('#wx-show-all').hidden=valid
     get('.wx-ring-bottom .wx-switch').hidden=!count || group.items.length<2
     all('[data-turn]').forEach(b=>b.hidden=count<2)
+    counter.hidden=count<2
+    get('.wx-index span:last-child').textContent=String(count).padStart(2,'0')
     all('[data-work]').forEach(b=>b.remove())
     stage.append(...results.map(card))
     orbit.reset(results.indexOf(current),view.layout===1)
@@ -249,6 +272,13 @@ export function mountGallery(root:HTMLElement, series:HTMLElement, go:(id:'works
   get('#wx-show-all').addEventListener('click',()=>switchGroup(0))
   all('[data-layout]').forEach((b,i)=>b.addEventListener('click',()=>{ view.layout=i; render() }))
   all('[data-turn]').forEach(b=>b.addEventListener('click',()=>orbit.move(Number(b.dataset.turn))))
+  get('#wx-playback').addEventListener('click',()=>{
+    orbit.togglePlayback()
+    if (view.panel) {
+      view.panel=view.brief=false
+      render()
+    } else if (view.brief) showBrief(false)
+  })
   toggle.addEventListener('click',()=>showBrief(!view.brief,true))
   get('#wx-to-example').addEventListener('click',()=>go('lab',selected?.id))
   get('#wx-to-android').addEventListener('click',()=>go('platform'))

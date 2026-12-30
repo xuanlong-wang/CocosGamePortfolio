@@ -29,7 +29,7 @@ async function check(browser, width, height) {
     })
     if (root === 'local') await page.context().setOffline(true)
     await page.goto(root === 'local' ? pathToFileURL('index.html').href : root)
-    await page.locator('#works [data-work]').first().waitFor()
+    await page.locator('#works [data-work][aria-pressed=true]').waitFor()
     await page.evaluate(async () => {
       await document.fonts.ready
       for (const type of ['wheel', 'touchmove', 'keydown']) {
@@ -141,7 +141,7 @@ async function check(browser, width, height) {
     await navigate('contact')
     assert(await page.locator('#resume-link').isVisible())
     await page.reload()
-    await page.locator('#works [data-work]').first().waitFor()
+    await page.locator('#works [data-work][aria-pressed=true]').waitFor()
     assert(await page.evaluate(() => window.entrances.length === 0 &&
       !document.querySelector('.reveal-wait') && getComputedStyle(document.querySelector('#intro-title')).opacity === '1'))
     assert.deepEqual(errors, [])

@@ -56,11 +56,17 @@
       <div class="wx-shine" hidden aria-hidden="true"><i></i><i></i></div>
      </div>
      <div class="wx-switchtitle">
-      <button aria-label="上一款" data-turn="-1">←</button><strong aria-live="polite"></strong><button aria-label="下一款" data-turn="1">→</button>
+      <button aria-label="上一款" data-turn="-1">←</button><strong aria-live="off" aria-atomic="true"></strong><button aria-label="下一款" data-turn="1">→</button>
      </div>
      <div class="wx-highlight" hidden></div>
      <div class="wx-ring-bottom">
-      <a href="#series">↓　作品专题</a>
+      <div class="wx-orbit-tools">
+       <button id="wx-playback" aria-controls="wx-gallery" aria-label="暂停作品轮播" hidden>
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/><path d="M6 3l15 9L6 21z"/></svg>
+       </button>
+       <span class="wx-index" aria-hidden="true" hidden><span></span><i></i><span></span></span>
+       <a href="#series">↓ 作品专题</a>
+      </div>
       <div class="wx-actions"><button class="wx-cta" id="wx-project" aria-expanded="false" aria-controls="wx-work-brief">查看作品 ↗</button><a class="wx-preview"  target="_blank" rel="noopener noreferrer" hidden>Web 试玩 ↗</a></div>
       <button id="wx-reset" hidden>清除筛选</button>
       <button id="wx-show-all" hidden>查看全部作品</button>

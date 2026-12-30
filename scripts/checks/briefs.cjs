@@ -31,7 +31,7 @@ async function check(browser, width, height) {
   try {
     if (root === 'local') await page.context().setOffline(true)
     await page.goto((root === 'local' ? pathToFileURL('index.html').href : root) + '#works')
-    await at('[data-work]').first().waitFor()
+    await at('[data-work][aria-pressed=true]').waitFor()
     await page.evaluate(() => document.fonts.ready.then(() => true))
     const tabs = at('#wx-work-brief [data-scene]')
     const image = at('#wx-scene-picture')
@@ -41,6 +41,11 @@ async function check(browser, width, height) {
       const tile = '[data-work="' + slug + '"]'
       const title = await at(tile).getAttribute('aria-label')
       await click('[data-layout="' + layout + '"]')
+      // Distant icons are intentionally hidden until they reach the front arc.
+      if (!layout) {
+        for (let n=0; n<games.length && !(await at(tile).isVisible() && await at(tile).isEnabled()); n++)
+          await click('[data-turn="-1"]')
+      }
       await click(tile)
       assert.equal(await at(tile).getAttribute('aria-pressed'), 'true', slug)
       // Grid selection can open the panel before the image has an intrinsic width.
