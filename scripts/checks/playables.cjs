@@ -38,7 +38,7 @@ async function check(browser, width, height) {
     await ready()
     assert.deepEqual(await ids(),catalog.map(([slug])=>slug))
     assert.equal(await at('[data-topic="2"] .wx-status').innerText(),'9 款')
-    assert.equal(await at('.wx-map tbody tr').count(),4)
+    assert.equal(await at('.wx-map tbody tr').count(),7)
     await fit()
     assert(await at('.home-nav').evaluate(bar=>{
       const bounds = bar.getBoundingClientRect()

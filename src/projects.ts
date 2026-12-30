@@ -8,6 +8,7 @@ export interface Project {
   title: string
   genres: string[]
   stack: string
+  /** Confirmed releases for this work, independent of engine, build targets and Web trial. */
   stores: string[]
   featured?: boolean
   hasLab?: boolean
@@ -33,7 +34,7 @@ export const blockIsle: Project = {
   title: 'Block Isle Solitaire',
   genres: ['卡牌'],
   stack: 'TypeScript',
-  stores: ['App Store', 'Google Play', 'TikTok'],
+  stores: ['Google Play', 'TikTok'],
   description: '整理牌列，找到两封信，再根据花色和燃油选择直飞或绕飞。',
   headline: '从接龙找信到海岛投递',
   scenes: [
@@ -143,7 +144,7 @@ export const zombieCleanup: Project = {
   stack: 'TypeScript',
   dimension: '2D',
   platforms: ['Android'],
-  stores: [],
+  stores: ['Google Play', 'TikTok'],
   featured: true,
   format: '完整游戏',
   icon: base + 'images/zombie-cleanup/cover.webp',
@@ -157,7 +158,7 @@ export const starpatchPier: Project = {
   title: 'Starpatch Pier',
   genres: ['益智消除', '灯塔防守'],
   stack: 'Swift · SwiftUI · UIKit · Core Animation',
-  stores: [],
+  stores: ['App Store', 'Google Play', 'TikTok'],
   description: '点亮相连的同色星星，让灯塔开炮击退海怪。主线有 30 关，每隔 5 关，蟹王就会出现在码头。',
   headline: '消掉星星，为灯塔争取时间',
   scenes: [
@@ -189,7 +190,7 @@ export const parcelPerch: Project = {
   dimension: '2D',
   format: '完整游戏',
   platforms: ['Web'],
-  stores: [],
+  stores: ['Google Play', 'TikTok'],
   hasLab: false,
   headline: '从海港出发，送完 30 站',
   description: '在层层叠放的货物里找齐订单，装箱、分拣，再把包裹送到动物朋友手中。每到一站，就为相册添一张照片。',

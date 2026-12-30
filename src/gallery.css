@@ -215,6 +215,8 @@
 #home .wx-collections button:after {left:0}
 #home .wx-genres button:hover:not([aria-pressed=true]) {color:var(--pop)}
 #home #wx-stack {margin:1.2em 0}
+#home #wx-released {display:flex;flex-wrap:wrap;align-items:center;gap:.35em .85em;margin:-.5em 0 1.2em;color:#e1e4ec}
+#home #wx-released strong {color:var(--accent);font-weight:580}
 #home .wx-related {gap:10px 22px}
 #home .wx-related a {font-size:16px}
 #home .wx-activate {letter-spacing:.08em}

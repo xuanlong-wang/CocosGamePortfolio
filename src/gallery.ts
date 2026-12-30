@@ -2,12 +2,13 @@ import { projects, zombieCleanup, type Project } from './projects'
 import { playables as recordedAds } from './playables'
 import { createOrbit } from './orbit'
 import { playCue } from './sound'
-import { collections, mountCollections, stores } from './collections'
+import { collections, mountCollections } from './collections'
+import { releaseChannels } from './releases'
 
 const genres = ['全部玩法', ...new Set(projects.flatMap(p=>p.genres))]
 const platforms = ['全部','Android','iOS','Web']
 const dimensions = ['全部','2D','3D']
-const channels = ['全部',...stores,'Web 试玩']
+const channels = releaseChannels(projects)
 const art = import.meta.env.BASE_URL + 'images/'
 const defaults = {collection:0, genre:0, os:0, dimension:0, store:0, layout:0, panel:false, brief:false, scene:0, id:zombieCleanup.id}
 const key = 'portfolio.gallery.v4'
@@ -111,6 +112,8 @@ export function mountGallery(root:HTMLElement, series:HTMLElement, go:(id:'works
       const engine=[selected.engine,selected.engineVersion].filter(Boolean).join(' ')
       const ad=selected.format==='试玩广告'
       get('#wx-stack').textContent=[ad ? selected.dimension+' 试玩广告' : '',platform,engine,selected.stack].filter(Boolean).join(' · ')
+      get('#wx-released').hidden=!selected.stores.length
+      get('#wx-released span').textContent=selected.stores.join(' · ')
       const detail=get<HTMLAnchorElement>('#wx-official')
       detail.href=selected.href
       detail.textContent=recordedAds.some(item=>item===selected) ? '查看实录与详情 ↗' : '进入官网 ↗'

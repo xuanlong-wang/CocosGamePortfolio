@@ -73,7 +73,7 @@
      <div id="wx-destinations" hidden>
       <div class="wx-switch" role="group" aria-label="开发平台筛选"><small>开发平台</small></div>
       <div class="wx-switch wx-dimensions" role="group" aria-label="画面维度筛选"><small>画面维度</small></div>
-      <div class="wx-switch" role="group" aria-label="试玩或上传渠道筛选"><small>试玩与上传</small></div>
+      <div class="wx-switch" role="group" aria-label="试玩或发行平台筛选"><small>试玩与发行</small></div>
      </div>
      <div class="wx-activate" hidden>作品待收录</div>
      <div class="wx-orbit" id="wx-gallery" role="group" aria-label="切换作品">
@@ -108,6 +108,7 @@
       <p class="wx-para" id="wx-scene-desc" aria-live="polite"></p>
       <div class="wx-brief-links">
        <div class="wx-xs" id="wx-stack"></div>
+       <div class="wx-xs" id="wx-released" hidden><strong>已发行</strong><span></span></div>
        <div class="wx-related"><a class="wx-cta" id="wx-official">进入官网 ↗</a><button class="wx-more" id="wx-to-example">查看技术拆解 ↓</button><button class="wx-more" id="wx-to-android" hidden>Cocos 开发 ↓</button></div>
       </div>
      </article>
@@ -156,7 +157,7 @@
        </svg>
       </button>
       <button class="wx-topic" data-topic="3" aria-controls="wx-drawer" aria-expanded="true" style="--tint:#73ffe4;--aura:#053c3e">
-       <span class="wx-type">发行记录</span><span><strong>已上线平台</strong><i class="wx-open">↗</i></span><span class="wx-status">海外 3 个 · 国内 2 个</span>
+       <span class="wx-type">发行记录</span><span><strong>已发行平台</strong><i class="wx-open">↗</i></span><span class="wx-status">海外 3 个 · 国内 2 个</span>
        <svg class="wx-obj" viewBox="0 0 240 180" aria-hidden="true">
         <defs>
          <radialGradient id="wglobe" cx=".26" cy=".24" r=".76"><stop stop-color="#7fffee"/><stop offset=".22" stop-color="#1abeb8"/><stop offset=".57" stop-color="#075568"/><stop offset=".88" stop-color="#062733"/><stop offset=".97" stop-color="#26737d"/><stop offset="1" stop-color="#76fff2"/></radialGradient>
@@ -173,17 +174,24 @@
        </svg>
       </button>
      </div>
-     <div id="wx-drawer" class="wx-fold" aria-live="polite">
-      <div class="wx-fold-top"><h3 class="wx-sub" id="wx-drawer-title">平台发行记录</h3>
+     <div id="wx-drawer" class="wx-fold">
+      <div class="wx-fold-top"><h3 class="wx-sub" id="wx-drawer-title" aria-live="polite">平台发行记录</h3>
       <div class="wx-switch" id="wx-market"><button data-market="0">海外</button><button data-market="1">国内</button></div></div>
       <p class="wx-para" id="wx-note" hidden>抖音小游戏 · TapTap　｜　已完成平台接入和上线，作品链接待补充。</p>
-      <div id="wx-overseas">
-       <table class="wx-map" aria-label="海外各平台上传记录">
-        <thead></thead>
-        <tbody>
-        </tbody>
-       </table>
-       <p class="wx-xs">✓ 已上传　　— 未上传　　各平台的作品链接待补充</p>
+      <div id="wx-release-list">
+       <div id="wx-release-scroll" role="region" aria-labelledby="wx-drawer-title">
+        <table class="wx-map" aria-labelledby="wx-drawer-title">
+         <thead></thead>
+         <tbody></tbody>
+        </table>
+       </div>
+       <div class="wx-xs wx-release-key">
+        <span>✓ 已发行　　— 未列入发行记录</span>
+        <button type="button" id="wx-release-toggle" aria-controls="wx-release-scroll" hidden>
+         <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3h4v18H6zm8 0h4v18h-4z"/><path d="M5 4v16l15-8Z"/></svg>
+         <span>暂停滚动</span>
+        </button>
+       </div>
       </div>
      </div>
     </section>

@@ -212,7 +212,7 @@ export function mountSound() {
     if (!engine?.playing) activate(!!action)
     else engine.load(levels)
     if (!action || action.matches('[data-work], [data-turn], [disabled]')) return
-    if (action.matches('header a, .home-menu, a[href^="#"], a[target="_blank"], #wx-to-example, #wx-to-android, #games-toggle, #vc-next')) {
+    if (action.matches('header a, .home-menu, a[href^="#"], a[target="_blank"], #wx-to-example, #wx-to-android, #games-toggle, #wx-release-toggle, #vc-next')) {
       playCue('nav')
     } else if (action.matches('.wx-filter, #wx-reset, #wx-show-all, #home button[aria-pressed="false"], #speed, #hint, [data-restart]')) {
       playCue('filter')
