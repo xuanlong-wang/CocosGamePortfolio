@@ -14,20 +14,17 @@ async function loadBytes(url: string) {
   return response.arrayBuffer()
 }
 
-// Warm just the small effects bank. The first gesture still owns the audio
-// context and the music request, even if navigation happens immediately.
-let pending: Promise<ArrayBuffer | undefined> | undefined
-export function prepareEffects() {
-  pending ??= loadBytes(effectsUrl).catch(() => { pending = undefined; return undefined })
-}
-
 export class SoundEngine {
   private ctx = new AudioContext()
   private music = this.ctx.createGain()
   private effects = this.ctx.createGain()
   private loop?: AudioBufferSourceNode
-  private bank?: Promise<AudioBuffer | undefined>
-  private loading = false
+  private track?: AudioBuffer
+  private bank?: AudioBuffer
+  private loadingMusic = false
+  private loadingEffects = false
+  private effectsEnabled = false
+  private requested?: Cue
   private musicLevel = 0
   private started = 0
   private cursor = 0
@@ -36,11 +33,14 @@ export class SoundEngine {
   private suspendTimer?: number
   private active = false
 
-  constructor(private update: () => void) {
+  constructor(private update: () => void, private opening: boolean) {
     this.music.gain.value = this.effects.gain.value = 0
     this.music.connect(this.ctx.destination)
     this.effects.connect(this.ctx.destination)
-    this.ctx.onstatechange = update
+    this.ctx.onstatechange = () => {
+      this.startReadyAudio()
+      update()
+    }
   }
 
   get playing() { return this.active && this.ctx.state === 'running' }
@@ -72,39 +72,63 @@ export class SoundEngine {
     this.loop = node
   }
 
-  // Resume synchronously inside the gesture. Never wait for downloads first.
-  enable(levels: Levels) {
+  // Try on entry, then synchronously retry inside a trusted gesture if the
+  // browser keeps this context suspended. Never wait on downloads to resume.
+  enable(levels: Levels, forAction: boolean) {
     clearTimeout(this.suspendTimer)
     this.active = true
     if (this.ctx.state !== 'running') void this.ctx.resume().catch(this.update)
     const now = this.ctx.currentTime
     this.musicLevel = .86 * levels.music / 100
+    this.effectsEnabled = levels.effects > 0
+    if (forAction || !this.effectsEnabled) this.opening = false
+    if (!this.effectsEnabled) this.requested = undefined
     this.music.gain.setTargetAtTime(this.musicLevel, now, .045)
     this.effects.gain.setTargetAtTime(.86 * levels.effects / 70, now, .012)
     this.load(levels)
+    this.startReadyAudio()
   }
 
   load(levels: Levels) {
-    if (levels.effects && !this.bank) {
-      const bytes = pending ?? loadBytes(effectsUrl)
-      pending = undefined
-      this.bank = bytes.then(data => {
-        if (!data) throw new Error('Effects unavailable')
-        return this.ctx.decodeAudioData(data)
-      }).catch(() => { this.bank = undefined; return undefined })
+    if (levels.effects && !this.bank && !this.loadingEffects) {
+      this.loadingEffects = true
+      loadBytes(effectsUrl).then(data => this.ctx.decodeAudioData(data)).then(buffer => {
+        this.bank = buffer
+        this.startReadyAudio()
+      }).catch(() => { this.opening = false })
+        .finally(() => { this.loadingEffects = false })
     }
-    if (levels.music && !this.loop && !this.loading) {
-      this.loading = true
+    if (levels.music && !this.track && !this.loadingMusic) {
+      this.loadingMusic = true
       loadBytes(musicUrl).then(data => this.ctx.decodeAudioData(data)).then(buffer => {
         if (buffer.duration < loopLength) throw new Error('Incomplete loop')
-        this.startLoop(buffer)
+        this.track = buffer
+        this.startReadyAudio()
       }).catch(() => { /* A later gesture can retry without interrupting the page. */ })
-        .finally(() => { this.loading = false })
+        .finally(() => { this.loadingMusic = false })
+    }
+  }
+
+  // Decoding and permission can finish in either order. Keep one loop and
+  // one entry chime, and prefer a real interaction to any pending chime.
+  private startReadyAudio() {
+    if (!this.playing || document.hidden) return
+    if (this.track && this.musicLevel && !this.loop) this.startLoop(this.track)
+    if (!this.bank || !this.effectsEnabled) return
+    if (this.requested) {
+      const name = this.requested
+      this.requested = undefined
+      if (performance.now() - this.latest <= 300) this.playEffect(this.bank, name)
+    } else if (this.opening) {
+      this.opening = false
+      this.playEffect(this.bank, 'glass', true)
     }
   }
 
   pause() {
     this.active = false
+    this.opening = false
+    this.requested = undefined
     this.latest = -Infinity
     for (const voice of this.voices) voice.stop()
     this.voices.clear()
@@ -115,16 +139,23 @@ export class SoundEngine {
     }, 75)
   }
 
-  async cue(name: Cue) {
+  cue(name: Cue) {
     const time = performance.now()
-    if (time - this.latest < 60 || !this.bank) return
+    if (time - this.latest < 60 || !this.active || !this.effectsEnabled || document.hidden) return
+    this.opening = false
     this.latest = time
-    const buffer = await this.bank
-    // Drop stale gestures on a slow connection. A swipe settles only once.
-    if (!buffer || time !== this.latest || !this.active || document.hidden || performance.now() - time > 300) return
+    this.requested = name
+    this.startReadyAudio()
+  }
+
+  private playEffect(buffer: AudioBuffer, name: Cue, soft = false) {
     const voice = this.ctx.createBufferSource()
     voice.buffer = buffer
-    voice.connect(this.effects)
+    if (soft) {
+      const gain = this.ctx.createGain()
+      gain.gain.value = .45
+      voice.connect(gain).connect(this.effects)
+    } else voice.connect(this.effects)
     if (this.voices.size >= 3) {
       const oldest = this.voices.values().next().value!
       oldest.stop()

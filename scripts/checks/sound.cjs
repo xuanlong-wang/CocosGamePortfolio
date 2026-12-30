@@ -14,6 +14,14 @@ const errors = []
 
 function instrument() {
   window.clips = []
+  // A later DevTools evaluation may itself mark the document as activated.
+  // Record actual user inputs before the first source is scheduled.
+  window.inputBeforePlay = false
+  for (const type of ['pointerdown','pointerup','touchend','click','keydown']) {
+    addEventListener(type, event=>{
+      if (event.isTrusted && !window.clips.length) window.inputBeforePlay = true
+    },true)
+  }
   const start = AudioBufferSourceNode.prototype.start
   AudioBufferSourceNode.prototype.start = function (...args) {
     start.apply(this, args)
@@ -25,9 +33,21 @@ function instrument() {
   }
   const connect = AudioNode.prototype.connect
   AudioNode.prototype.connect = function (...args) {
-    if (args[0] instanceof AudioDestinationNode && !window.meter) {
-      window.meter = this.context.createAnalyser()
-      connect.call(this, window.meter)
+    if (args[0] instanceof AudioDestinationNode) {
+      const analyser = this.context.createAnalyser()
+      connect.call(this, analyser)
+      if (!window.meter) window.meter = analyser
+      else {
+        analyser.fftSize = 16384
+        const signal = new Float32Array(analyser.fftSize)
+        const scan = setInterval(() => {
+          analyser.getFloatTimeDomainData(signal)
+          if (signal.some(v => Math.abs(v) > .0001)) {
+            window.heardEffect = true
+            clearInterval(scan)
+          }
+        }, 50)
+      }
     }
     return connect.apply(this, args)
   }
@@ -75,14 +95,99 @@ async function check(browser, width, part) {
       return signal.some(v => Math.abs(v) > .0001)
     })
   }
-  const start = async () => {
-    assert.deepEqual(await clips(), [])
-    if (mobile) await page.touchscreen.tap(3, 204)
-    else await page.mouse.click(3, 204)
+  const checkEntry = async () => {
     await checkMusic()
     await at('.aud-dock[data-state=playing]').waitFor()
+    await page.waitForFunction(() => window.heardEffect)
+    assert.deepEqual((await clips()).sort(), [1,'music'])
+    assert.equal(await page.evaluate(()=>window.inputBeforePlay), false)
   }
   try {
+    if (part.startsWith('blocked-')) {
+      await visit(home)
+      await wait(500)
+      await at('.aud-dock[data-state=ready]').waitFor({timeout:5000})
+      assert.deepEqual(await clips(), [])
+      if (part === 'blocked-key') await page.keyboard.press('a')
+      if (part === 'blocked-click') await page.mouse.click(3,204)
+      if (part === 'blocked-touch') await page.touchscreen.tap(3,204)
+      if (part === 'blocked-power') await at('.aud-power').click()
+      if (part === 'blocked-link') await at('a.cta').click({delay:75})
+      await checkMusic()
+      await at('.aud-dock[data-state=playing]').waitFor()
+      await page.waitForFunction(()=>window.heardEffect)
+      assert.equal(await page.evaluate(()=>window.inputBeforePlay),true)
+      const expected = [part === 'blocked-link' ? 0 : 1, 'music']
+      assert.deepEqual((await clips()).sort(), expected)
+      await page.mouse.click(3,204)
+      await page.keyboard.press('b')
+      await wait(160)
+      assert.deepEqual((await clips()).sort(), expected)
+      console.log('PASS',width,part,'first gesture, no duplicate loop or cue')
+      return
+    }
+    if (part === 'muted' || part === 'music-only' || part === 'effects-only') {
+      const prefs = { muted:part==='muted', music:part==='effects-only'?0:44, effects:part==='music-only'?0:70 }
+      await page.addInitScript(levels=>localStorage.setItem('portfolio.sound.v1',JSON.stringify(levels)),prefs)
+      await visit(home)
+      if (prefs.muted) {
+        await at('.aud-dock[data-state=muted]').waitFor()
+        await page.mouse.click(3,204)
+        await page.keyboard.press('a')
+        await wait(200)
+        assert.equal(await page.evaluate(()=>!!window.meter),false)
+        assert.deepEqual(await clips(),[])
+        await at('.aud-power').click()
+      }
+      if (prefs.music) await checkMusic()
+      else await page.waitForFunction(()=>window.heardEffect)
+      await wait(200)
+      assert.deepEqual(await clips(),prefs.music?['music']:[1])
+      console.log('PASS',part,'saved sound preferences')
+      return
+    }
+    if (part === 'delayed') {
+      let release
+      const pending = new Promise(resolve => { release = resolve })
+      const request = page.waitForRequest('**/interface-*.mp3')
+      await page.route('**/interface-*.mp3', async route => {
+        await pending
+        await route.continue()
+      }, { times: 1 })
+      await visit(home)
+      await request
+      await checkMusic()
+      await click('.aud-power')
+      await page.waitForFunction(() => music.context.state === 'suspended')
+      const response = page.waitForResponse('**/interface-*.mp3')
+      release()
+      await (await response).finished()
+      await wait(200)
+      assert.deepEqual(await clips(), ['music'])
+      await click('.aud-power')
+      await checkMusic()
+      await wait(200)
+      assert.deepEqual(await clips(), ['music'], 'opening cue replayed after mute')
+      await expectSound(0, 'a.cta')
+      console.log('PASS mute before effects download, no delayed chime')
+      return
+    }
+    if (part === 'ads') {
+      const ads = ['pin-rescue','gate-rush','zombie-survival','screw-workshop',
+        'bloom-defense','parking-jam','star-blocks','island-builder']
+      for (const slug of ads) {
+        await visit(base + 'games/playable-' + slug + '/' + entry)
+        if (slug === ads[0]) await checkEntry()
+        else {
+          await checkMusic()
+          assert.deepEqual(await clips(), ['music'], 'repeated entry sound at ' + slug)
+        }
+        await expectSound(4, '[data-dialog="qr"]')
+        await expectSound(5, 'dialog[open] .close')
+      }
+      console.log('PASS eight playable ads, entry, continuity and QR dialog cues')
+      return
+    }
     if (part === 'games') {
       for (const [slug, slot, selector] of [
         ['block-isle', 6, '#gallery .toggles button:last-child'],
@@ -93,8 +198,11 @@ async function check(browser, width, part) {
         ['zombie-cleanup', 10, '#rail [data-shot]'],
       ]) {
         await visit(base + 'games/' + slug + '/' + entry)
-        if (!await page.evaluate(() => !!window.meter)) await start()
-        else { await page.mouse.click(3, 204); await checkMusic() }
+        if (slug==='block-isle') await checkEntry()
+        else {
+          await checkMusic()
+          assert.deepEqual(await clips(), ['music'], 'repeated entry sound at '+slug)
+        }
         assert(await at('header .back svg').evaluate(el => el.getBoundingClientRect().width >= 12), slug)
         await expectSound(slot, selector, slot === 7 ? 'Enter' : undefined)
         console.log('PASS', slug, slot)
@@ -112,30 +220,29 @@ async function check(browser, width, part) {
     if (part === 'hero') {
       const hero = at('.sculpture.active')
       await hero.waitFor()
-      await start()
+      await checkEntry()
       const r = await hero.boundingBox()
       await page.mouse.move(r.x + r.width * .5, r.y + r.height * .5)
       await page.mouse.down()
       await page.mouse.move(r.x + r.width * .65, r.y + r.height * .55, { steps: 4 })
       await page.mouse.up()
       await wait(300)
-      assert.deepEqual(await clips(), ['music', 1])
+      assert.deepEqual((await clips()).sort(), [1, 1, 'music'])
       console.log('PASS glass 3D drag')
       return
     }
+    await checkEntry()
     await page.mouse.wheel(0, 70)
     await wait(300)
-    assert.equal(await page.evaluate(() => !!window.meter), false)
-    await start()
     await page.mouse.wheel(0, -70)
     await wait(250)
-    assert.deepEqual(await clips(), ['music'])
+    assert.deepEqual((await clips()).sort(), [1,'music'])
     await expectSound(0, 'a.cta')
     await expectSound(2, '[data-turn="1"]')
     await expectSound(3, '[data-collection="1"]')
     await expectSound(4, '#wx-project')
     await expectSound(5, '#wx-project')
-    console.log('PASS', width, 'first click, music signal, navigation and gallery')
+    console.log('PASS', width, 'autoplay, entry signal, navigation and gallery')
     for (const [i, slot] of [8, 7, 9, 6, 10].entries()) {
       await click('[data-demo="' + i + '"]')
       await expectSound(slot, '#wx-action')
@@ -199,18 +306,32 @@ async function check(browser, width, part) {
 
 ;(async () => {
   const launch = (...flags) => chromium.launch({ channel: 'chrome', headless: true,
-    args: ['--disable-background-networking', '--mute-audio', ...flags] })
-  if (run('desktop') || run('mobile') || run('games')) {
+    args: ['--disable-background-networking', '--mute-audio', '--autoplay-policy=no-user-gesture-required', ...flags] })
+  if (run('desktop') || run('mobile') || run('games') || run('ads') || run('preferences') || run('delayed')) {
     const browser = await launch('--disable-gpu')
     try {
       if (run('desktop')) await check(browser, 1440, 'desktop')
       if (run('mobile')) await check(browser, 390, 'mobile')
       if (run('games')) await check(browser, 390, 'games')
+      if (run('ads')) await check(browser, 390, 'ads')
+      if (run('delayed') && base.startsWith('http://127.0.0.1:')) await check(browser, 1440, 'delayed')
+      if (run('preferences')) {
+        for (const part of ['muted','music-only','effects-only']) await check(browser,1440,part)
+      }
     } finally { await browser.close() }
   }
   if (run('hero')) {
     const browser = await launch('--enable-unsafe-swiftshader', '--use-angle=swiftshader')
     try { await check(browser, 1200, 'hero') } finally { await browser.close() }
+  }
+  if (run('blocked')) {
+    const browser = await chromium.launch({channel:'chrome',headless:true,
+      args:['--disable-background-networking','--disable-gpu','--mute-audio','--autoplay-policy=document-user-activation-required']})
+    try {
+      for (const part of ['click','touch','key','power','link']) {
+        await check(browser,part==='touch'?390:1440,'blocked-'+part)
+      }
+    } finally { await browser.close() }
   }
   assert.deepEqual(errors, [])
 })().catch(err => { console.error(err); process.exitCode = 1 })

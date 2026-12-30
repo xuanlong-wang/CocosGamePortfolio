@@ -1,5 +1,5 @@
 import './sound.css'
-import { SoundEngine, prepareEffects, type Cue, type Levels } from './sound-engine'
+import { SoundEngine, type Cue, type Levels } from './sound-engine'
 export type { Cue } from './sound-engine'
 
 const settingsKey = 'portfolio.sound.v1'
@@ -17,27 +17,28 @@ function readLevels(): Levels {
 }
 
 let levels = readLevels()
+let opening = !levels.muted && levels.effects > 0
 let engine: SoundEngine | undefined
 let pendingPosition: number | undefined
 let refresh = () => {}
 
-function activate() {
+function activate(forAction = false) {
   if (document.hidden || levels.muted || !(levels.music || levels.effects)) return
   if (!engine) {
-    try { engine = new SoundEngine(() => refresh()) }
+    try { engine = new SoundEngine(() => refresh(), opening && pendingPosition === undefined) }
     catch { return } // Audio support is optional. Navigation always works.
   }
   if (pendingPosition !== undefined) {
     engine.seek(pendingPosition)
     pendingPosition = undefined
   }
-  engine.enable(levels)
+  engine.enable(levels, forAction)
 }
 
 export function playCue(name: Cue) {
   if (levels.muted || !levels.effects || document.hidden) return
-  if (!engine?.playing) activate()
-  void engine?.cue(name)
+  if (!engine?.playing) activate(true)
+  engine?.cue(name)
 }
 
 // Each channel keeps its own volume. Muting the site never overwrites either.
@@ -52,7 +53,6 @@ function channel(id: string, title: string) {
 
 export function mountSound() {
   if (!window.AudioContext) return
-  if (!levels.muted && levels.effects) prepareEffects()
   const anchor = document.querySelector<HTMLElement>('header .site-mark, header .back')!
   const dock = document.createElement('div')
   dock.className = 'aud-dock'
@@ -113,8 +113,10 @@ export function mountSound() {
     for (const update of channels) update()
   }
   function apply() {
-    if (levels.muted || !(levels.music || levels.effects)) engine?.pause()
-    else activate()
+    if (levels.muted || !(levels.music || levels.effects)) {
+      opening = false
+      engine?.pause()
+    } else activate()
     refresh()
   }
   function save() {
@@ -142,8 +144,23 @@ export function mountSound() {
     expand(panel.hidden)
   }
   window.addEventListener('resize', placePanel)
+  // Some browsers permit sound at load, others require a user activation.
+  // The dock handles its own gestures so the first press cannot enable and
+  // immediately mute a previously suspended context.
+  function retry(event: Event) {
+    if (!event.isTrusted || engine?.playing || dock.contains(event.target as Node)) return
+    // A control's own feedback replaces the chime when it unlocks audio.
+    activate(event.target instanceof Element && !!event.target.closest('button, a, summary, [role="button"]'))
+  }
   document.addEventListener('pointerdown', event => {
     if (!dock.contains(event.target as Node)) expand(false)
+    if (event.pointerType === 'mouse') retry(event)
+  }, true)
+  document.addEventListener('pointerup', event => {
+    if (event.pointerType !== 'mouse') retry(event)
+  }, true)
+  document.addEventListener('keydown', event => {
+    if (!event.repeat && !event.metaKey && !event.altKey && !event.ctrlKey && event.key !== 'Escape') retry(event)
   }, true)
   dock.addEventListener('focusout', event => {
     if (event.relatedTarget && !dock.contains(event.relatedTarget as Node)) expand(false)
@@ -171,10 +188,10 @@ export function mountSound() {
   document.addEventListener('click', event => {
     const target = event.target
     if (!event.isTrusted || !(target instanceof Element) || dock.contains(target)) return
-    if (!engine?.playing) activate()
-    else engine.load(levels)
     // Snapshot toggle state before handlers replace the selected buttons.
     const action = target.closest('button, a, summary')
+    if (!engine?.playing) activate(!!action)
+    else engine.load(levels)
     if (!action || action.matches('[data-work], [data-turn], [disabled]')) return
     if (action.matches('header a, a[href^="#"], a[target="_blank"], #wx-to-example, #wx-to-android, #games-toggle, #vc-next')) {
       playCue('nav')
@@ -191,8 +208,7 @@ export function mountSound() {
     }
   }, true)
 
-  // Only an active visit may carry playback across the site's document boundaries.
-  // Fresh visits stay silent until the first click, even with saved volume settings.
+  // Pass the playhead between pages, without replaying the opening chime.
   window.addEventListener('pagehide', () => {
     expand(false)
     const at = pendingPosition ?? engine?.position
@@ -211,8 +227,7 @@ export function mountSound() {
         pendingPosition = cursor.at
       }
     } catch { /* A new gesture can always start audio. */ }
-    if (engine || pendingPosition !== undefined) apply()
-    else refresh()
+    apply()
   }
   // A new document can be interactive long before its images finish loading.
   // Only restored back/forward-cache documents need a second setup here.
@@ -220,15 +235,13 @@ export function mountSound() {
     if (event.persisted) restore()
   })
   document.addEventListener('visibilitychange', () => {
-    if (!engine && pendingPosition === undefined) return
     if (document.hidden) engine?.pause()
     else apply()
   })
   window.addEventListener('storage', event => {
     if (event.key !== settingsKey) return
     levels = readLevels()
-    if (engine) apply()
-    else refresh()
+    apply()
   })
   restore()
 }
