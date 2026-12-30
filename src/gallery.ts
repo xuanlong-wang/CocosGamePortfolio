@@ -1,4 +1,5 @@
 import { projects, zombieCleanup, type Project } from './projects'
+import { playables as recordedAds } from './playables'
 import { createOrbit } from './orbit'
 import { playCue } from './sound'
 import { collections, mountCollections, stores } from './collections'
@@ -33,12 +34,13 @@ export function mountGallery(root:HTMLElement, series:HTMLElement, go:(id:'works
   if (collections[view.collection].name==='Cocos' && ads.some(p=>p.id===view.id)) {
     Object.assign(view,{collection:adGroup,os:0,store:0})
   }
-  const requested = ads.find(p=>p.id===params.get(location.hash==='#lab' ? 'case' : 'work'))
+  const requested = projects.find(p=>p.id===params.get(location.hash==='#lab' ? 'case' : 'work'))
   if (navigation?.type !== 'back_forward') {
     if (location.hash === '#works' && params.get('collection') === 'playable') {
-      Object.assign(view, defaults, {collection:adGroup, id:requested?.id ?? ads[0]?.id ?? defaults.id})
+      const ad = requested?.format==='试玩广告' ? requested : ads[0]
+      Object.assign(view, defaults, {collection:adGroup, id:ad?.id ?? defaults.id})
     } else if (requested && requested.id!==view.id && ['#works','#lab'].includes(location.hash)) {
-      Object.assign(view, defaults, {collection:adGroup, id:requested.id})
+      Object.assign(view, defaults, {collection:requested.format==='试玩广告' ? adGroup : 0, id:requested.id})
     }
   }
   const get = <T extends HTMLElement = HTMLElement>(selector:string)=>root.querySelector<T>(selector)!
@@ -111,7 +113,8 @@ export function mountGallery(root:HTMLElement, series:HTMLElement, go:(id:'works
       get('#wx-stack').textContent=[ad ? selected.dimension+' 试玩广告' : '',platform,engine,selected.stack].filter(Boolean).join(' · ')
       const detail=get<HTMLAnchorElement>('#wx-official')
       detail.href=selected.href
-      detail.textContent=ad ? '查看实录与详情 ↗' : '进入官网 ↗'
+      detail.textContent=recordedAds.some(item=>item===selected) ? '查看实录与详情 ↗' : '进入官网 ↗'
+      get('#wx-to-example').hidden=selected.hasLab===false
       get('#wx-to-android').hidden=selected!==zombieCleanup
       campaign.replaceChildren()
       options('#wx-campaign','scene',selected.scenes.map(([label])=>label),showScene)

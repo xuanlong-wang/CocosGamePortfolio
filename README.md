@@ -4,7 +4,9 @@
 
 王璇珑的游戏客户端开发作品集。个人首页展示可拖动的 3D 场景，向下依次是作品集、作品专题、技术拆解、多端开发、AI 协作、简历与联系。每款游戏有独立官网，试玩在对应的 GitHub Pages 页面打开。
 
-共 6 款完整游戏和 8 款试玩广告。「Cocos」只收录 3 款用该引擎开发的完整游戏。「试玩广告」单列 8 款，详情中保留 Cocos Creator 技术栈。「全部作品」和简历轮播均展示 14 款作品。每个广告详情页提供两关试玩链接、手机扫码、录屏、海报和技术演示。录屏在点击后加载，独立试玩页面由各自仓库托管。
+共 7 款完整游戏和 9 款试玩广告。「Cocos」只收录 4 款用该引擎开发的完整游戏。「全部作品」和简历轮播均展示 16 项。
+
+[Parcel Perch 官网](https://xuanlong-wang.github.io/CocosGamePortfolio/games/parcel-perch/)和[首关广告介绍](https://xuanlong-wang.github.io/CocosGamePortfolio/games/parcel-perch/#try)共用一个页面。海鹦图标对应 [30 关完整版](https://xuanlong-wang.github.io/parcel-perch/)，橘猫图标对应[首关试玩](https://xuanlong-wang.github.io/parcel-perch/try/)。两个 Web 包由游戏仓库托管，作品集只发布官网和展示素材。
 
 作品环沿圆弧连续轮播。超过 6 款时，远端图标逐渐虚化、隐去，前方保留约三分之二圈。可拖动、点击图标、使用左右箭头或暂停轮播。查看详情、展开筛选或离开作品环时自动暂停。网格、单件作品和开启「减少动态效果」时默认静止。
 
@@ -41,9 +43,9 @@ npm run dev -- --host 127.0.0.1 --port 5188
 
 - 姓名、职业介绍和搜索摘要在 `index.html` 中。入口与首页共用 `src/sculpture.ts` 中的场景，`src/entry/` 负责转场、光轨、模型和渲染。设备无法流畅运行 WebGL 时，使用同一组模型预渲染的 `controls.webp`，保留入场与拖动交互。
 - 「查看作品」的标题和图片组分别由 `headline` 和 `scenes` 提供。每组依次填写按钮文字、图片文件名、替代文字、玩法说明。图片放在 `public/images/<项目目录>/`，填写文件名时省略 `.webp`。
-- 作品数据在 `src/projects.ts` 中。每款游戏只添加一条记录，`genres` 可填多个玩法。用 `engine` 区分引擎，用 `platforms` 记录开发平台。专题标记 `featured` 和项目形式 `format` 独立设置。
+- 作品数据在 `src/projects.ts` 中。完整游戏和独立试玩广告分别建档。每项的 `genres` 可填多个玩法。用 `engine` 区分引擎，用 `platforms` 记录开发平台。专题标记 `featured` 和项目形式 `format` 独立设置。没有技术演示的作品设为 `hasLab: false`。
 - `src/collections.ts` 负责合集条件和发行表。仅在已确认上传时填写 `stores`。浏览器试玩地址放在 `demoUrl`，与商店记录分开。未确认的商店链接留空。
-- 广告数据在 `src/playables.ts`，详情页共用 `src/playable-page.ts` 和 `src/playable-page.css`。案例文案与示意图分别在 `src/playable-cases.ts` 和 `src/playable-lab.ts`。可用 `?collection=playable&work=playable-pin-rescue#works` 选中作品，用 `?case=playable-pin-rescue#lab` 打开技术拆解。
+- 带录屏的 8 款广告数据在 `src/playables.ts`，详情页共用 `src/playable-page.ts` 和 `src/playable-page.css`。案例文案与示意图分别在 `src/playable-cases.ts` 和 `src/playable-lab.ts`。可用 `?collection=playable&work=playable-pin-rescue#works` 选中作品，用 `?case=playable-pin-rescue#lab` 打开技术拆解。
 - 新增作品时，在 `games/<项目目录>/index.html` 创建独立页面，把素材放入 `public/images/<项目目录>/`，再将该作品加入 `projects` 数组。构建时会自动发现新页面。核对详情页中的试玩链接与作品数据一致，返回链接指向 `../../#works`。
 - 在 `src/lab.ts` 用相同的项目 ID 注册演示，规则放在 `src/lab-rules.ts`。核对演示结果、重置与键盘操作后，同步更新 `scripts/checks/` 对应测试。04 与 05 的文案、对照数据和画幅映射在 `src/story.ts`。
 - 简历预览和下载共用 `public/resume/wang-xuanlong.pdf`。更换在线地址时同步更新主站和简历页。发布前请确认 PDF 中的个人信息可以公开。
@@ -58,10 +60,13 @@ npm run dev -- --host 127.0.0.1 --port 5188
 | Twigspan Ants | `games/twigspan-ants/` | Swift、UIKit |
 | 僵尸清除计划 | `games/zombie-cleanup/` | Cocos Creator 3.8.8、TypeScript、Android |
 | Starpatch Pier | `games/starpatch-pier/` | iOS、Swift、SwiftUI、UIKit、Core Animation |
+| Parcel Perch | `games/parcel-perch/` | Cocos Creator 2.4.15、TypeScript、Web |
 
 ### 试玩广告
 
-以下项目均使用 Cocos Creator 3.8.8 和 TypeScript 开发，展示 Web 试玩。
+[Parcel Perch 试玩版](https://xuanlong-wang.github.io/CocosGamePortfolio/?work=playable-parcel-perch#works)用 TypeScript 和 HTML 制作，复用首关装箱逻辑，官网展示首关打包、分拣和签收画面。
+
+下表中的 8 款广告均使用 Cocos Creator 3.8.8 和 TypeScript 开发，提供两关试玩链接、手机扫码、录屏、海报和技术演示。录屏在点击后加载。
 
 | 作品 | 画面 | 技术演示 |
 | --- | --- | --- |
@@ -89,6 +94,6 @@ SITE_BASE=/CocosGamePortfolio/ npm run preview -- --host 127.0.0.1 --port 4188
 
 本地运行 `npm run build` 会同时生成网站发布目录 `dist/` 和可双击打开的 `preview/`。两个目录都无需提交。发布前检查直接打开每款游戏页面、从详情返回时保留筛选、查看海报、试玩和简历翻页下载。
 
-在已安装 Playwright 和 Chrome 的测试环境运行 `node scripts/checks/orbit.cjs`，检查圆弧轨迹、虚化、循环、手动暂停和分类切换。运行 `node scripts/checks/playables.cjs` 检查试玩广告筛选、详情、录屏、二维码图片和技术演示。`TEST_ROOT=local` 检查双击版，也可以将 `TEST_ROOT` 设为带末尾斜杠的线上作品集地址。
+在已安装 Playwright 和 Chrome 的测试环境运行 `node scripts/checks/orbit.cjs`，检查圆弧轨迹、虚化、循环、手动暂停和分类切换。运行 `node scripts/checks/playables.cjs` 检查试玩广告筛选、详情、录屏、二维码图片和技术演示。运行 `node scripts/checks/parcel-perch.cjs` 检查双入口、图标、海报、试玩链接和返回时的作品选择。`TEST_ROOT=local` 检查双击版，也可以将 `TEST_ROOT` 设为带末尾斜杠的线上作品集地址。
 
 运行 `node scripts/checks/entry.cjs` 验证入口、触摸和键盘操作、重播、静音与直达链接。运行 `node scripts/checks/sound.cjs` 可在静音浏览器中测量音乐和音效信号，检查允许和限制自动播放时的启动方式、静音偏好、站内续播及交互反馈。

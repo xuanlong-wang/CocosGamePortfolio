@@ -11,6 +11,8 @@ const resume = base + 'resume/' + entry
 const games = ['zombie-cleanup', 'block-skipper', 'twigspan-ants', 'block-isle', 'mobile-match3', 'starpatch-pier']
 games.push(...require('./playable-list.cjs').map(([slug]) => slug))
 const urls = games.map(game => base + 'games/' + game + '/' + entry)
+const parcel = base + 'games/parcel-perch/' + entry
+urls.push(parcel, parcel + '#try')
 
 // A moving viewport can contain fragments of two additional cards. Hit-test
 // the exposed art, including partial cards, rather than counting inert links.
@@ -150,7 +152,7 @@ async function check(browser, mobile) {
       await held(page, paused)
       const seen = new Set()
       let row = paused
-      for (let i = 0; i < games.length; i++) {
+      for (let i = 0; i < urls.length; i++) {
         seen.add(row.cards[1].href)
         row = await advance(page, row, 1, () => at('#games-next').click())
       }

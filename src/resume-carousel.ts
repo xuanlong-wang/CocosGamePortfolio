@@ -8,6 +8,8 @@ const artwork: Record<string, string> = {
   'block-skipper': 'harbor-wide.webp',
   'twigspan-ants': 'bridge.webp',
   'starpatch-pier': 'puffin.webp',
+  'parcel-perch': 'x-harbor.webp',
+  'playable-parcel-perch': 'kitten.webp',
 }
 
 export function mountResumeCarousel() {
@@ -22,7 +24,7 @@ export function mountResumeCarousel() {
 
   const ordered = [...projects].sort((a, b) => Number(!!b.featured) - Number(!!a.featured))
   for (const game of ordered) {
-    const art = game.format === '试玩广告' ? 'wide.webp' : artwork[game.id]
+    const art = artwork[game.id] ?? (game.format === '试玩广告' ? 'wide.webp' : undefined)
     const link = document.createElement('a')
     link.dataset.game = game.id
     if (game.format === '试玩广告') link.setAttribute('aria-label', game.title + ' · 试玩广告')

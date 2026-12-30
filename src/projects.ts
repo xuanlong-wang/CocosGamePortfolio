@@ -2,7 +2,7 @@ import { playables } from './playables'
 
 type WorkScene = [label: string, image: string, alt: string, caption: string]
 
-/** A work is listed once, even if it has more than one release platform. */
+/** A playable and a full release can share a site while keeping separate launch URLs. */
 export interface Project {
   id: string
   title: string
@@ -10,6 +10,7 @@ export interface Project {
   stack: string
   stores: string[]
   featured?: boolean
+  hasLab?: boolean
   description: string
   headline: string
   scenes: [WorkScene, ...WorkScene[]]
@@ -175,4 +176,61 @@ export const starpatchPier: Project = {
   color: '#ffcc59',
 }
 
-export const projects: Project[] = [blockIsle, mobileMatch3, blockSkipper, twigspanAnts, zombieCleanup, starpatchPier, ...playables]
+const parcelSite = base + 'games/parcel-perch/' + entry
+const parcelGame = 'https://xuanlong-wang.github.io/parcel-perch/'
+
+export const parcelPerch: Project = {
+  id: 'parcel-perch',
+  title: 'Parcel Perch',
+  genres: ['收纳解谜'],
+  engine: 'Cocos Creator',
+  engineVersion: '2.4.15',
+  stack: 'TypeScript',
+  dimension: '2D',
+  format: '完整游戏',
+  platforms: ['Web'],
+  stores: [],
+  hasLab: false,
+  headline: '从海港出发，送完 30 站',
+  description: '在层层叠放的货物里找齐订单，装箱、分拣，再把包裹送到动物朋友手中。每到一站，就为相册添一张照片。',
+  scenes: [
+    ['收纳装箱', 'x-pack3', '面包店的货架与面包、蛋糕两张订单', '第 3 站来到面包店。每次只能拿走最上面的物品，暂时用不上的可以先放进暂存格。'],
+    ['快递分拣', 'x-sort6', '第 6 关传送带和五个投递口', '看圆标选目的地，方标显示箱内物品。即使装了同样的东西，两个包裹也可能要送往不同站点。'],
+    ['到站签收', 'x-arrival1', '海港的小猫收到包裹，获得三星', '分拣时不会立即提示对错。等到客户拆开包裹，才能知道这一趟有没有送错。'],
+    ['海报', 'poster-5-small', '收集 30 张动物照片的游戏海报', '集齐 30 站的签收照片，回看每一站的动物朋友和星级。官网可浏览全部五张海报。'],
+  ],
+  icon: base + 'images/parcel-perch/icon.png',
+  href: parcelSite,
+  demoUrl: parcelGame,
+  color: '#74e8bf',
+}
+
+export const parcelAd: Project = {
+  id: 'playable-parcel-perch',
+  title: 'Parcel Perch 试玩版',
+  genres: ['收纳解谜'],
+  engine: 'HTML5',
+  stack: 'TypeScript · DOM / CSS',
+  dimension: '2D',
+  format: '试玩广告',
+  platforms: ['Web'],
+  stores: [],
+  hasLab: false,
+  headline: '海港第一单',
+  description: '试玩广告直接从首关开始。把 12 件物品装进 4 只纸箱，再为传送带上的 8 件快递找到正确的出口。',
+  scenes: [
+    ['首关打包', 'start', '海港的桌面上叠放着书本、相片、围巾和相机', '先找书本和相片。第一只箱子封好以后，可以自己选接下来要装围巾还是相机。'],
+    ['选择出口', 'gameplay', '带有海鹦圆标的包裹和三个分拣出口', '海鹦圆标代表 Harbor。把包裹拖到左侧的出口，或直接轻点对应的标志。'],
+    ['三星签收', 'finish', '小猫签收全部正确的快递，获得三颗星', '8 件全部送对，小猫开心地签收。选择 Play again 可以重玩，Play full game 则会进入 30 关完整版。'],
+    ['海报', 'poster', '小猫签收快递的游戏海报', '海港的小猫收到了正确的包裹。试玩广告保留了首关从打包到签收的完整流程。'],
+  ],
+  icon: base + 'images/playable-parcel-perch/icon.svg',
+  href: parcelSite + '#try',
+  demoUrl: parcelGame + 'try/',
+  color: '#ffce75',
+}
+
+export const projects: Project[] = [
+  blockIsle, mobileMatch3, blockSkipper, twigspanAnts, zombieCleanup, starpatchPier,
+  ...playables, parcelPerch, parcelAd,
+]

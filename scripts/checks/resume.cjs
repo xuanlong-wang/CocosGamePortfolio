@@ -69,7 +69,10 @@ async function check(browser, width, height) {
     assert.equal(await href('.resume-original'), pdfURL)
     assert.equal(await href('.resume-all'), base + entry + '#works')
     const links = await at('.resume-games a').evaluateAll(items => items.map(a => a.href))
+    assert.equal(links.length, 16)
     for (const game of games) assert(links.includes(base + 'games/' + game + '/' + entry), game)
+    const parcel = base + 'games/parcel-perch/' + entry
+    assert(links.includes(parcel) && links.includes(parcel + '#try'))
     assert.equal(await at('#zoom-reset').innerText(), '100%')
     const first = await layout()
     assert(Math.abs(first.width - first.available) <= 2, 'Expected fit width: ' + JSON.stringify(first))

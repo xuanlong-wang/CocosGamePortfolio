@@ -165,6 +165,9 @@ body {
 .resume-games [data-game="starpatch-pier"] .game-art {background:#09347e url(/images/starpatch-pier/sunset.webp) center/cover}
 .resume-games [data-game="starpatch-pier"] img {object-fit:contain;object-position:center}
 .resume-games [data-game="block-isle"] img {object-position:65% center}
+.resume-games [data-game="parcel-perch"] img {object-position:78% center}
+.resume-games [data-game="playable-parcel-perch"] .game-art {background:#ffcc70 url(/images/playable-parcel-perch/harbor.jpg) center 32%/cover}
+.resume-games [data-game="playable-parcel-perch"] img {object-fit:contain;object-position:center bottom;padding-top:4%}
 .resume-games [data-game="mobile-match3"] .game-art {background:linear-gradient(130deg,#d3efcf,#fffae3 65%,#bce9ff)}
 .resume-games [data-game="mobile-match3"] img {object-fit:contain;object-position:center;padding:3%}
 .game-title {display:flex;justify-content:space-between;align-items:center;line-height:1.4}

@@ -3,6 +3,7 @@ const { chromium } = require('playwright')
 const { pathToFileURL } = require('node:url')
 const assert = require('node:assert/strict')
 const ads = require('./playable-list.cjs')
+const catalog = [...ads, ['playable-parcel-perch','Parcel Perch 试玩版','2D','parcel-perch/try']]
 const root = process.env.TEST_ROOT || 'http://127.0.0.1:4188/CocosGamePortfolio/'
 const local = root === 'local'
 const base = local ? pathToFileURL('preview').href + '/' : root
@@ -35,8 +36,8 @@ async function check(browser, width, height) {
     if (local) await page.context().setOffline(true)
     await page.goto(home+'?collection=playable#works')
     await ready()
-    assert.deepEqual(await ids(),ads.map(([slug])=>slug))
-    assert.equal(await at('[data-topic="2"] .wx-status').innerText(),'8 款')
+    assert.deepEqual(await ids(),catalog.map(([slug])=>slug))
+    assert.equal(await at('[data-topic="2"] .wx-status').innerText(),'9 款')
     assert.equal(await at('.wx-map tbody tr').count(),4)
     await fit()
     assert(await at('.home-nav').evaluate(bar=>{
@@ -45,17 +46,17 @@ async function check(browser, width, height) {
       return boxes.every((a,i)=>a.bottom<=bounds.bottom+1 && a.left>=0 && a.right<=innerWidth+1 &&
         boxes.slice(i+1).every(b=>a.right<=b.left+1||a.left>=b.right-1||a.bottom<=b.top+1||a.top>=b.bottom-1))
     }),'header overlap at '+width)
-    for (const [index,[slug,title,dim]] of ads.entries()) {
+    for (const [index,[slug,title,dim,demo=slug]] of catalog.entries()) {
       assert.equal(await at('.wx-switchtitle strong').innerText(),title)
       assert((await at('.wx-highlight').innerText()).includes(dim))
-      assert.equal(await href('.wx-preview'),'https://xuanlong-wang.github.io/'+slug+'/')
+      assert.equal(await href('.wx-preview'),'https://xuanlong-wang.github.io/'+demo+'/')
       await click('[data-turn="1"]')
-      assert.equal(await at('[data-work][aria-pressed=true]').getAttribute('data-work'),ads[(index+1)%ads.length][0])
+      assert.equal(await at('[data-work][aria-pressed=true]').getAttribute('data-work'),catalog[(index+1)%catalog.length][0])
     }
     await click('.wx-filter')
     for(const [n,v] of [[1,'2D'],[2,'3D']]) {
       await click('[data-dimension="'+n+'"]')
-      assert.deepEqual(await ids(),ads.filter(a=>a[2]===v).map(a=>a[0]))
+      assert.deepEqual(await ids(),catalog.filter(a=>a[2]===v).map(a=>a[0]))
     }
     await click('[data-dimension="0"]')
     await click('.wx-filter')
@@ -119,10 +120,10 @@ async function check(browser, width, height) {
     await ready()
     assert.equal(await at('[data-work][aria-pressed=true]').getAttribute('data-work'),ads[7][0])
     await click('[data-collection="1"]')
-    assert.deepEqual(await ids(),['block-isle','mobile-match3','zombie-cleanup'])
+    assert.deepEqual(await ids(),['block-isle','mobile-match3','zombie-cleanup','parcel-perch'])
     await click('[data-collection="0"]')
-    assert.equal((await ids()).length,14)
-    for (const [slug] of ads) assert((await ids()).includes(slug))
+    assert.equal((await ids()).length,16)
+    for (const [slug] of catalog) assert((await ids()).includes(slug))
     assert.deepEqual(errors,[])
     console.log('PASS',width,'collection, filters, wraparound, navigation, layout',root)
   } finally {await page.close()}
