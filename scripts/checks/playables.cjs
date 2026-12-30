@@ -54,6 +54,7 @@ async function check(browser, width, height) {
       assert.equal(await at('[data-work][aria-pressed=true]').getAttribute('data-work'),catalog[(index+1)%catalog.length][0])
     }
     await click('.wx-filter')
+    assert(await at('.wx-engines').isHidden())
     for(const [n,v] of [[1,'2D'],[2,'3D']]) {
       await click('[data-dimension="'+n+'"]')
       assert.deepEqual(await ids(),catalog.filter(a=>a[2]===v).map(a=>a[0]))

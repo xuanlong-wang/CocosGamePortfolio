@@ -12,14 +12,7 @@ async function catalog(page) {
   const at=s=>page.locator(s)
   await page.goto(home+'#works')
   await at('[data-layout="1"]').click()
-  await at('.wx-filter').click()
-  for(const [n,names] of [[1,ios],[2,titles],[3,titles]]) {
-    await at('[data-store="'+n+'"]').click()
-    const games=await at('[data-work]').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('aria-label')))
-    assert.deepEqual(games.sort(),[...names].sort())
-  }
-  await at('[data-store="0"]').click()
-  await at('.wx-filter').click()
+  assert.equal(await at('[data-store],[data-os]').count(),0)
   const cards=at('[data-work]')
   assert.equal(await cards.count(),16)
   for(const card of await cards.all()) {
@@ -146,7 +139,7 @@ async function check(browser,width,height) {
     await held()
     await catalog(p)
     assert.deepEqual(errors,[])
-    console.log('PASS',width,'7 releases, 17 checks, 16 details, filters, seamless wrap, native input, tabs and pause')
+    console.log('PASS',width,'7 releases, 17 checks, 16 details, seamless wrap, native input, tabs and pause')
   }finally{await p.close()}
 }
 ;(async()=>{

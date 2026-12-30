@@ -21,8 +21,10 @@
 #home .wx-genres button[aria-pressed=true] {background:#fbf9f5;color:#0b0c11;font-weight:600}
 #home .wx-genres .wx-filter {border-left:1px solid #ebf6ff70;border-radius:0;gap:8px;margin-left:5px}
 #home .wx-filter[aria-expanded=true] {color:var(--pop)}
-#home #wx-destinations {margin-top:13px;justify-content:center}
-#home #wx-destinations small {font-size:12px;color:#b6bbc8;margin-right:8px}
+#home #wx-destinations {width:min(100%,clamp(330px,38cqw,394px));margin:13px auto 0}
+#home #wx-destinations .wx-switch {display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:5px;margin:6px 0}
+#home #wx-destinations small {font-size:clamp(12px,1.28cqw,14px);letter-spacing:.03em;color:#b6bbc8;margin-right:8px}
+#home #wx-destinations button {justify-self:center;min-width:min(100%,4.5em);min-height:38px;padding:.45em .72em;white-space:nowrap}
 #home .wx-genres .wx-filter.wx-applied {color:var(--pop)}
 #home .wx-orbit {position:relative;height:32cqw;margin:1.1cqw auto .7cqw;touch-action:pan-y;user-select:none;isolation:isolate}
 #home .wx-orbit:before {content:"";position:absolute;inset:31% 13% 6%;border:1px solid color-mix(in srgb,var(--tint) 55%,transparent);border-radius:50%;box-shadow:0 2px 20px color-mix(in srgb,var(--tint) 13%,transparent),inset 0 1px 15px color-mix(in srgb,var(--tint) 11%,transparent)}
@@ -95,9 +97,10 @@
  #home .wx-collections button:after {display:none}
  #home .wx-collections small {font-size:.78em}
  #home .wx-genres button {padding:.55em .72em;min-height:42px}
- #home #wx-destinations small {flex-basis:100%;text-align:center;margin:0 0 6px}
- #home #wx-destinations {gap:0}
- #home #wx-destinations button {padding:6px 9px;min-height:38px}
+ #home #wx-destinations {margin-top:8px}
+ #home #wx-destinations .wx-switch {gap:2px;margin:2px 0}
+ #home #wx-destinations small {margin-right:2px}
+ #home #wx-destinations button {font-size:13px;padding:6px 7px;min-height:42px}
  #home .wx-shine svg {width:100%;height:82%;margin:-4% 0 0 -10%}
  #home .wx-shine:before {inset:26% 6% 8%}
  #home .wx-shine i {transform:translate(-37.3cqw,18.9cqw)}
@@ -221,7 +224,6 @@
 #home .wx-related a {font-size:16px}
 #home .wx-activate {letter-spacing:.08em}
 #home .wx-orbit .wx-none {font-size:clamp(14px,1.9cqw,22px)}
-#home .wx-genres .wx-filter.wx-applied {color:var(--pop)}
 #home .wx-orbit button:focus-visible {outline-color:var(--tint)}
 #home .wx-ring-bottom .wx-switch button {padding-inline:1em}
 @media(min-width:1000px) {

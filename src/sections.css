@@ -67,8 +67,6 @@
 #home .wx-go {margin-top:2.7cqw;gap:20px;flex-wrap:wrap}
 #home .wx-more {font-size:clamp(13px,1.6cqw,16px);color:#e0e2ea;padding-block:10px;border-bottom:1px solid #ffffff6b}
 #home .wx-related {display:flex;align-items:center;flex-wrap:wrap;gap:4px 1.5em}
-#home #wx-destinations .wx-switch {justify-content:center;gap:4px;margin:6px 0}
-#home #wx-destinations .wx-switch small {letter-spacing:.03em}
 #home #contact {background:radial-gradient(ellipse at 85% 100%,#1b1d2c,transparent 60%);overflow:hidden}
 #home #contact .wx-pad {width:65%;padding:0}
 #home #contact .wx-title {font-size:clamp(35px,6cqw,72px);margin:.25em 0 .16em}

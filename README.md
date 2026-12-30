@@ -10,6 +10,8 @@
 
 作品环沿圆弧连续轮播。超过 6 款时，远端图标逐渐虚化、隐去，前方保留约三分之二圈。可拖动、点击图标、使用左右箭头或暂停轮播。查看详情、展开筛选或离开作品环时自动暂停。网格、单件作品和开启「减少动态效果」时默认静止。
 
+作品可按玩法、画面维度（2D / 3D）和开发方式（Cocos / iOS 原生）筛选。开发方式与上方作品集标签联动。Cocos 只收录完整游戏，试玩广告有独立作品环，可按玩法和画面维度筛选。发行平台可在作品详情和发行表中查看。
+
 [Starpatch Pier](https://xuanlong-wang.github.io/CocosGamePortfolio/games/starpatch-pier/) 为第六款作品。[七星齐射演示](https://xuanlong-wang.github.io/CocosGamePortfolio/?case=starpatch-pier#lab) 展示首关同色连通、计分、击退和两种炮塔改装。
 
 在[作品专题](https://xuanlong-wang.github.io/CocosGamePortfolio/#series)查看已发行平台。当前 3 款 iOS 原生游戏已在 App Store、Google Play 和 TikTok 发行，4 款 Cocos 完整游戏已在 Google Play 和 TikTok 发行。Block Isle Solitaire 的开发平台为 iOS，发行记录保留 Google Play 和 TikTok。国内暂时展示抖音小游戏与 TapTap 的上线经历。
@@ -48,7 +50,7 @@ npm run dev -- --host 127.0.0.1 --port 5188
 - 姓名、职业介绍和搜索摘要在 `index.html` 中。入口与首页共用 `src/sculpture.ts` 中的场景，`src/entry/` 负责转场、光轨、模型和渲染。设备无法流畅运行 WebGL 时，使用同一组模型预渲染的 `controls.webp`，保留入场与拖动交互。
 - 「查看作品」的标题和图片组分别由 `headline` 和 `scenes` 提供。每组依次填写按钮文字、图片文件名、替代文字、玩法说明。图片放在 `public/images/<项目目录>/`，填写文件名时省略 `.webp`。
 - 作品数据在 `src/projects.ts` 中。完整游戏和独立试玩广告分别建档。每项的 `genres` 可填多个玩法。用 `engine` 区分引擎，用 `platforms` 记录开发平台。专题标记 `featured` 和项目形式 `format` 独立设置。没有技术演示的作品设为 `hasLab: false`。
-- `src/collections.ts` 负责合集条件。`src/releases.ts` 负责国内外平台、发行记录和筛选项，`src/release-scroll.ts` 负责循环滚动。
+- `src/collections.ts` 负责合集与开发方式的对应关系，`src/gallery.ts` 负责作品筛选。`src/releases.ts` 负责国内外平台和发行记录，`src/release-scroll.ts` 负责循环滚动。
 - 新增项目时，按 `AGENTS.md` 逐款列出发行平台选项，等本人确认后填写 `stores`。引擎和开发平台分别填入 `engine` 和 `platforms`，Web 试玩地址填入 `demoUrl`。仅有 Web 试玩时，`stores` 留空。新增发行渠道时，在对应市场的平台列表中同步登记。
 - 带录屏的 8 款广告数据在 `src/playables.ts`，详情页共用 `src/playable-page.ts` 和 `src/playable-page.css`。案例文案与示意图分别在 `src/playable-cases.ts` 和 `src/playable-lab.ts`。可用 `?collection=playable&work=playable-pin-rescue#works` 选中作品，用 `?case=playable-pin-rescue#lab` 打开技术拆解。
 - 新增作品时，在 `games/<项目目录>/index.html` 创建独立页面，把素材放入 `public/images/<项目目录>/`，再将该作品加入 `projects` 数组。构建时会自动发现新页面。核对详情页中的试玩链接与作品数据一致，返回链接指向 `../../#works`。

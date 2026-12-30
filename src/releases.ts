@@ -4,12 +4,6 @@ import { mountReleaseScroll } from './release-scroll'
 const overseas = ['App Store', 'Google Play', 'TikTok']
 const domestic = ['抖音小游戏', 'TapTap']
 
-export function releaseChannels(projects: Project[]) {
-  // Keep the saved index of Web 试玩 when a domestic release is added.
-  const available = domestic.filter(store => projects.some(p => p.stores.includes(store)))
-  return ['全部', ...overseas, 'Web 试玩', ...available]
-}
-
 function createMarket(name:string, stores:string[], projects:Project[]) {
   const entries = projects.filter(p=>stores.some(store=>p.stores.includes(store)))
   const head = document.createElement('thead')
