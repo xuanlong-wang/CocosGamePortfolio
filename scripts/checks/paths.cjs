@@ -46,7 +46,7 @@ const root='http://127.0.0.1:4188/CocosGamePortfolio/'
  await restricted.screenshot({path:'tmp/check320.png'})
  await restricted.locator('.cta').click()
  await restricted.locator('[data-collection="1"]').click()
- assert.equal(await restricted.locator('[data-work]').count(),4)
+ assert.equal(await restricted.locator('[data-work]').count(),5)
  await restricted.locator('[data-collection="5"]').click()
  await restricted.locator('#wx-project').click()
  await restricted.locator('#wx-official').click()

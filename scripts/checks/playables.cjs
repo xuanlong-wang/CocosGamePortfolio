@@ -3,7 +3,11 @@ const { chromium } = require('playwright')
 const { pathToFileURL } = require('node:url')
 const assert = require('node:assert/strict')
 const ads = require('./playable-list.cjs')
-const catalog = [...ads, ['playable-parcel-perch','Parcel Perch 试玩版','2D','parcel-perch/try']]
+const catalog = [
+  ...ads,
+  ['playable-parcel-perch','Parcel Perch 试玩版','2D','parcel-perch/try'],
+  ['playable-curly-yarn','Curly Yarn 试玩版','2D','curly-yarn-ad'],
+]
 const root = process.env.TEST_ROOT || 'http://127.0.0.1:4188/CocosGamePortfolio/'
 const local = root === 'local'
 const base = local ? pathToFileURL('preview').href + '/' : root
@@ -37,8 +41,8 @@ async function check(browser, width, height) {
     await page.goto(home+'?collection=playable#works')
     await ready()
     assert.deepEqual(await ids(),catalog.map(([slug])=>slug))
-    assert.equal(await at('[data-topic="2"] .wx-status').innerText(),'9 款')
-    assert.equal(await at('.wx-map tbody tr').count(),7)
+    assert.equal(await at('[data-topic="2"] .wx-status').innerText(),'10 款')
+    assert.equal(await at('.wx-map tbody tr').count(),8)
     await fit()
     assert(await at('.home-nav').evaluate(bar=>{
       const bounds = bar.getBoundingClientRect()
@@ -121,9 +125,9 @@ async function check(browser, width, height) {
     await ready()
     assert.equal(await at('[data-work][aria-pressed=true]').getAttribute('data-work'),ads[7][0])
     await click('[data-collection="1"]')
-    assert.deepEqual(await ids(),['block-isle','mobile-match3','zombie-cleanup','parcel-perch'])
+    assert.deepEqual(await ids(),['block-isle','mobile-match3','zombie-cleanup','parcel-perch','curly-yarn'])
     await click('[data-collection="0"]')
-    assert.equal((await ids()).length,16)
+    assert.equal((await ids()).length,18)
     for (const [slug] of catalog) assert((await ids()).includes(slug))
     assert.deepEqual(errors,[])
     console.log('PASS',width,'collection, filters, wraparound, navigation, layout',root)

@@ -151,6 +151,32 @@ async function check(browser, width, part) {
       console.log('PASS eight playable ads, entry, continuity and QR dialog cues')
       return
     }
+    if (part === 'yarn') {
+      await visit(base + 'games/curly-yarn/' + entry)
+      await checkMusic()
+      const saved = await at('#aud-music').inputValue()
+      const faded = () => page.waitForFunction(() => {
+        const signal = new Float32Array(meter.fftSize)
+        meter.getFloatTimeDomainData(signal)
+        return signal.every(v => Math.abs(v) < .0001)
+      })
+      await click('#watch')
+      await page.waitForFunction(() => document.querySelector('video').currentTime > .3)
+      assert(await at('video').evaluate(v => v.muted))
+      await checkMusic()
+      await at('video').evaluate(v => { v.muted = false })
+      await faded()
+      await at('video').evaluate(v => v.pause())
+      await checkMusic()
+      await at('video').evaluate(v => v.play())
+      await faded()
+      // Clearing the source during playback should restore the same music loop.
+      await click('dialog .close')
+      await checkMusic()
+      assert.equal(await at('#aud-music').inputValue(), saved)
+      console.log('PASS Curly Yarn, video audio, pause, close and music continuity')
+      return
+    }
     if (part === 'games') {
       for (const [slug, slot, selector] of [
         ['block-isle', 6, '#gallery .toggles button:last-child'],
@@ -270,12 +296,13 @@ async function check(browser, width, part) {
 ;(async () => {
   const launch = (...flags) => chromium.launch({ channel: 'chrome', headless: true,
     args: ['--disable-background-networking', '--mute-audio', '--autoplay-policy=no-user-gesture-required', ...flags] })
-  if (run('desktop') || run('mobile') || run('games') || run('ads') || run('preferences') || run('delayed')) {
+  if (run('desktop') || run('mobile') || run('games') || run('yarn') || run('ads') || run('preferences') || run('delayed')) {
     const browser = await launch('--disable-gpu')
     try {
       if (run('desktop')) await check(browser, 1440, 'desktop')
       if (run('mobile')) await check(browser, 390, 'mobile')
       if (run('games')) await check(browser, 390, 'games')
+      if (run('yarn')) await check(browser, 390, 'yarn')
       if (run('ads')) await check(browser, 390, 'ads')
       if (run('delayed') && base.startsWith('http://127.0.0.1:')) await check(browser, 1440, 'delayed')
       if (run('preferences')) {

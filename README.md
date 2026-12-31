@@ -4,7 +4,9 @@
 
 王璇珑的游戏客户端开发作品集。个人首页展示可拖动的 3D 场景，向下依次是作品集、作品专题、技术拆解、多端开发、AI 协作、简历与联系。每款游戏有独立官网，试玩在对应的 GitHub Pages 页面打开。
 
-共 7 款完整游戏和 9 款试玩广告。「Cocos」只收录 4 款用该引擎开发的完整游戏。「全部作品」和简历轮播均展示 16 项。
+共 8 款完整游戏和 10 款试玩广告。「Cocos」只收录 5 款用该引擎开发的完整游戏。「全部作品」和简历轮播均展示 18 项。
+
+[Curly Yarn 毛线小店](https://xuanlong-wang.github.io/CocosGamePortfolio/games/curly-yarn/)收录了 6 幅可切换的针织画、第 5 关实录、5 张海报和开发笔记。狐狸图标对应 [30 关完整版](https://xuanlong-wang.github.io/curly-yarn/)，小兔图标对应[首单试玩](https://xuanlong-wang.github.io/curly-yarn-ad/)。两个入口共用一个站内官网，广告入口直达[小兔的第一单](https://xuanlong-wang.github.io/CocosGamePortfolio/games/curly-yarn/#try)。
 
 [Parcel Perch 官网](https://xuanlong-wang.github.io/CocosGamePortfolio/games/parcel-perch/)和[首关广告介绍](https://xuanlong-wang.github.io/CocosGamePortfolio/games/parcel-perch/#try)共用一个页面。海鹦图标对应 [30 关完整版](https://xuanlong-wang.github.io/parcel-perch/)，橘猫图标对应[首关试玩](https://xuanlong-wang.github.io/parcel-perch/try/)。两个 Web 包由游戏仓库托管，作品集只发布官网和展示素材。
 
@@ -14,7 +16,7 @@
 
 [Starpatch Pier](https://xuanlong-wang.github.io/CocosGamePortfolio/games/starpatch-pier/) 为第六款作品。[七星齐射演示](https://xuanlong-wang.github.io/CocosGamePortfolio/?case=starpatch-pier#lab) 展示首关同色连通、计分、击退和两种炮塔改装。
 
-在[作品专题](https://xuanlong-wang.github.io/CocosGamePortfolio/#series)查看已发行平台。当前 3 款 iOS 原生游戏已在 App Store、Google Play 和 TikTok 发行，4 款 Cocos 完整游戏已在 Google Play 和 TikTok 发行。Block Isle Solitaire 的开发平台为 iOS，发行记录保留 Google Play 和 TikTok。国内暂时展示抖音小游戏与 TapTap 的上线经历。
+在[作品专题](https://xuanlong-wang.github.io/CocosGamePortfolio/#series)查看已发行平台。当前 3 款 iOS 原生游戏已在 App Store、Google Play 和 TikTok 发行，5 款 Cocos 完整游戏已在 Google Play 和 TikTok 发行。Block Isle Solitaire 的开发平台为 iOS，发行记录保留 Google Play 和 TikTok。国内暂时展示抖音小游戏与 TapTap 的上线经历。
 
 国内、海外列表分别保留阅读位置。内容超出可用高度时，表头固定，作品向上循环滚动。鼠标悬停、键盘聚焦或触摸可暂停，支持手动滚动和「暂停滚动」按钮。开启系统「减少动态效果」时，列表默认静止。
 
@@ -68,8 +70,11 @@ npm run dev -- --host 127.0.0.1 --port 5188
 | 僵尸清除计划 | `games/zombie-cleanup/` | Cocos Creator 3.8.8、TypeScript、Android |
 | Starpatch Pier | `games/starpatch-pier/` | iOS、Swift、SwiftUI、UIKit、Core Animation |
 | Parcel Perch | `games/parcel-perch/` | Cocos Creator 2.4.15、TypeScript、Web |
+| Curly Yarn | `games/curly-yarn/` | Cocos Creator 2.4.15、TypeScript、SpriteFrame、Graphics、Web |
 
 ### 试玩广告
+
+[Curly Yarn 试玩版](https://xuanlong-wang.github.io/CocosGamePortfolio/?work=playable-curly-yarn#works)复用完整版的 TypeScript 收线和订单逻辑，用 Canvas 2D 呈现 45 秒的一单挑战，仅提供 Web 试玩。
 
 [Parcel Perch 试玩版](https://xuanlong-wang.github.io/CocosGamePortfolio/?work=playable-parcel-perch#works)用 TypeScript 和 HTML 制作，复用首关装箱逻辑，官网展示首关打包、分拣和签收画面。
 
@@ -104,5 +109,7 @@ SITE_BASE=/CocosGamePortfolio/ npm run preview -- --host 127.0.0.1 --port 4188
 在已安装 Playwright 和 Chrome 的测试环境运行 `node scripts/checks/orbit.cjs`，检查圆弧轨迹、虚化、循环、手动暂停和分类切换。运行 `node scripts/checks/playables.cjs` 检查试玩广告筛选、详情、录屏、二维码图片和技术演示。运行 `node scripts/checks/parcel-perch.cjs` 检查双入口、图标、海报、试玩链接和返回时的作品选择。`TEST_ROOT=local` 检查双击版，也可以将 `TEST_ROOT` 设为带末尾斜杠的线上作品集地址。
 
 运行 `node scripts/checks/releases.cjs` 核对各款游戏的发行平台、列表循环衔接、触屏手势、鼠标滚轮、暂停与国内外切换。
+
+运行 `node scripts/checks/curly-yarn.cjs` 验证毛线小店和首单广告的分类、发行记录、回到作品集时的选中状态、简历轮播、关卡图鉴、海报浏览和实录字幕。
 
 运行 `node scripts/checks/entry.cjs` 验证入口、触摸和键盘操作、重播、静音与直达链接。运行 `node scripts/checks/sound.cjs` 可在静音浏览器中测量音乐和音效信号，检查允许和限制自动播放时的启动方式、静音偏好、站内续播及交互反馈。

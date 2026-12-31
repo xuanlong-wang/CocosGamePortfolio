@@ -10,6 +10,8 @@ const artwork: Record<string, string> = {
   'starpatch-pier': 'puffin.webp',
   'parcel-perch': 'x-harbor.webp',
   'playable-parcel-perch': 'kitten.webp',
+  'curly-yarn': 'valley.webp',
+  'playable-curly-yarn': 'wide.jpg',
 }
 
 export function mountResumeCarousel() {

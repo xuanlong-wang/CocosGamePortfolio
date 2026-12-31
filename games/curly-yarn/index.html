@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff4dd">
+  <meta name="description" content="和红帽狐狸经营毛线小店。从针织画里抽出毛线，给森林里的客人备货。体验 30 关完整版或小兔的第一单，观看第 5 关实录。">
+  <title>Curly Yarn · 毛线小店 | 王璇珑</title>
+  <link rel="icon" type="image/png" href="/images/curly-yarn/icon-32.png">
+  <link rel="stylesheet" href="../../src/curly-yarn/site.css">
+  <script type="module" src="../../src/curly-yarn/site.ts"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="top">
+    <div class="bar">
+      <a href="../../#works" class="back" aria-label="返回作品集"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg><span>作品集</span></a>
+      <a class="brand" href="#top" lang="en"><img src="/images/curly-yarn/icon.webp" width="50" height="50" alt=""><span>Curly <b>Yarn</b></span></a>
+      <nav id="menu" aria-label="毛线小店导航">
+        <a href="#how">玩法</a>
+        <a href="#pictures">关卡</a>
+        <a href="#try">试玩广告</a>
+        <a href="#posters">海报</a>
+        <a href="#questions">开发笔记</a>
+      </nav>
+      <a class="btn mini" href="https://xuanlong-wang.github.io/curly-yarn/" target="_blank" rel="noopener noreferrer">玩完整版</a>
+      <button id="menuKey" aria-controls="menu" aria-expanded="false" aria-label="菜单"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="name">
+      <img src="/images/curly-yarn/valley.webp" width="1921" height="819" fetchpriority="high" class="valley" alt="狐狸和蓝鸟坐着毛线热气球，飞过彩虹下的针织山谷">
+      <div class="welcome">
+        <h1 id="name"><img src="/images/curly-yarn/logo.webp" width="800" height="445" fetchpriority="high" alt="Curly Yarn"></h1>
+        <p class="lead">拆开一幅针织画，<br>帮小狐狸经营毛线小店。</p>
+        <div class="actions">
+          <a class="btn" href="https://xuanlong-wang.github.io/curly-yarn/" target="_blank" rel="noopener noreferrer">玩完整版</a>
+          <button id="watch" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8L16 12L10 16Z" fill="currentColor"/></svg>看实录</button>
+        </div>
+      </div>
+    </section>
+    <section id="how" class="entry" aria-labelledby="how-title">
+      <div class="wrap split">
+        <div class="tale">
+          <div class="photo"><img src="/images/curly-yarn/counter.webp" width="1536" height="1024" loading="lazy" alt="红帽狐狸把红毛线递给柜台前的小兔"></div>
+          <img class="pin" src="/images/curly-yarn/red.webp" alt="" loading="lazy">
+        </div>
+        <div class="story">
+          <p class="label"><img src="/images/curly-yarn/heart.webp" alt="">游戏玩法</p>
+          <h2 id="how-title">“想要三团红毛线！”</h2>
+          <p>小兔是今天的第一位客人。她要的红毛线，还织在一颗草莓里。</p>
+          <ol>
+            <li><img src="/images/curly-yarn/spool.webp" alt=""><div><h3>从下沿开始拆</h3><p>看清针织画底部的颜色，从每列的最前排选线轴。每抽走一针，就会露出上面的颜色。</p></div></li>
+            <li><img src="/images/curly-yarn/teal.webp" alt=""><div><h3>给下一卷留个空位</h3><p>架子上只能同时放四枚线轴。卷满的毛线会飞到小桌上，腾出位置给下一枚。</p></div></li>
+            <li><img src="/images/curly-yarn/bunny.webp" alt=""><div><h3>趁客人还在，点一下递货</h3><p>点桌上的红毛线，一次递出一团。交齐小兔的订单，下一位客人就会走到柜台前。</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    <section id="pictures" class="show" aria-labelledby="pictures-title">
+      <div class="wrap split">
+        <div class="picker">
+          <p class="label"><img src="/images/curly-yarn/gold.webp" alt="">关卡图鉴</p>
+          <h2 id="pictures-title">五座集市，三十幅画</h2>
+          <p>挑一块织片，看看这幅画上藏着什么订单。</p>
+          <div class="patches" role="group" aria-label="选择关卡画面">
+            <button class="pick" data-level="1" data-shot="red" data-name="草莓" data-tip="先收红线。等奶白色的针脚露出来，就能看到下一团红毛线藏在哪儿。" aria-label="第 1 关，草莓" aria-pressed="true"><img src="/images/curly-yarn/knit-1.webp" loading="lazy" width="580" height="336" alt=""></button>
+            <button class="pick" data-level="5" data-shot="lily" data-name="池塘荷叶" data-tip="从这关开始，柜台会预告下一单。给小鸭卷紫线的同时，就可以为小兔备绿线。" aria-label="第 5 关，池塘荷叶" aria-pressed="false"><img src="/images/curly-yarn/knit-5.webp" loading="lazy" width="580" height="336" alt=""></button>
+            <button class="pick" data-level="12" data-shot="cake" data-name="生日蛋糕" data-tip="别只盯着最下面一排。看一眼它上面的颜色，再决定先把哪枚线轴放上架。" aria-label="第 12 关，生日蛋糕" aria-pressed="false"><img src="/images/curly-yarn/knit-12.webp" loading="lazy" width="580" height="336" alt=""></button>
+            <button class="pick" data-level="15" data-shot="whale" data-name="鲸鱼之歌" data-tip="给下一位客人留个空位。把四个工作位都占满，可能会挡住接下来要收的颜色。" aria-label="第 15 关，鲸鱼之歌" aria-pressed="false"><img src="/images/curly-yarn/knit-15.webp" loading="lazy" width="580" height="336" alt=""></button>
+            <button class="pick" data-level="21" data-shot="hook" data-name="午夜猫头鹰" data-tip="这一关能借用一次钩针。试试越过前排，直接取出右下方的绿色线轴。" aria-label="第 21 关，午夜猫头鹰" aria-pressed="false"><img src="/images/curly-yarn/knit-21.webp" loading="lazy" width="580" height="336" alt=""></button>
+            <button class="pick" data-level="30" data-shot="sky" data-name="毛线热气球" data-tip="先加上第五个工作位，再用钩针把后排的线轴取出来，赶在最后一位客人离开前交货。" aria-label="第 30 关，毛线热气球" aria-pressed="false"><img src="/images/curly-yarn/knit-30.webp" loading="lazy" width="580" height="336" alt=""></button>
+          </div>
+          <div class="shelf">
+            <button class="turn prev" aria-label="上一幅针织画">←</button>
+            <div aria-live="polite" aria-atomic="true"><h3 id="stage">第 1 关 · 草莓</h3><p id="tip">先收红线。等奶白色的针脚露出来，就能看到下一团红毛线藏在哪儿。</p></div>
+            <button class="turn next" aria-label="下一幅针织画">→</button>
+          </div>
+        </div>
+        <div class="still">
+          <img src="/images/curly-yarn/play-red.webp" id="sample" width="747" height="1328" loading="lazy" alt="第 1 关，草莓">
+          <img class="ball" src="/images/curly-yarn/teal.webp" alt="" loading="lazy">
+          <img class="mail" src="/images/curly-yarn/letter.webp" alt="" loading="lazy">
+        </div>
+      </div>
+    </section>
+    <section id="try" aria-labelledby="try-title">
+      <div class="wrap split">
+        <div class="ad-copy">
+          <p class="label"><img src="/images/curly-yarn/heart.webp" alt="">试玩广告</p>
+          <h2 id="try-title">小兔的第一单</h2>
+          <p>一幅草莓织片，一张订单。你能在 45 秒内给小兔递上三团红毛线吗？</p>
+          <a class="btn" href="https://xuanlong-wang.github.io/curly-yarn-ad/" target="_blank" rel="noopener noreferrer">试玩这一单</a>
+          <div class="steps" role="group" aria-label="广告实机画面"></div>
+          <p id="ad-desc" aria-live="polite"></p>
+        </div>
+        <div class="ad-frame">
+          <img id="ad-shot" src="/images/playable-curly-yarn/order.webp" alt="小兔在等三团红毛线" width="680" height="1472" loading="lazy">
+          <img class="ad-yarn" src="/images/curly-yarn/red.webp" loading="lazy" alt="">
+        </div>
+      </div>
+    </section>
+    <section id="posters" aria-labelledby="posters-title">
+      <div class="wrap">
+        <p class="label"><img src="/images/curly-yarn/star.webp" alt="">宣传海报</p>
+        <h2 id="posters-title">小店的五张明信片</h2>
+        <div class="prints">
+          <button class="print" aria-haspopup="dialog" aria-label="放大海报，草莓拆线"><img src="/images/curly-yarn/poster-1-small.webp" width="498" height="1083" loading="lazy" alt="草莓拆线"></button>
+          <button class="print" aria-haspopup="dialog" aria-label="放大海报，狐狸的毛线铺"><img src="/images/curly-yarn/poster-2-small.webp" width="498" height="1083" loading="lazy" alt="狐狸的毛线铺"></button>
+          <button class="print" aria-haspopup="dialog" aria-label="放大海报，招待小鸭"><img src="/images/curly-yarn/poster-3-small.webp" width="498" height="1083" loading="lazy" alt="招待小鸭"></button>
+          <button class="print" aria-haspopup="dialog" aria-label="放大海报，越排取轴"><img src="/images/curly-yarn/poster-4-small.webp" width="498" height="1083" loading="lazy" alt="越排取轴"></button>
+          <button class="print" aria-haspopup="dialog" aria-label="放大海报，热气球终章"><img src="/images/curly-yarn/poster-5-small.webp" width="498" height="1083" loading="lazy" alt="热气球终章"></button>
+        </div>
+      </div>
+    </section>
+    <section class="notes" id="questions" aria-labelledby="notes-title">
+      <div>
+        <p class="label"><img src="/images/curly-yarn/star.webp" alt="">开发笔记</p>
+        <h2 id="notes-title">柜台背后的细节</h2>
+        <p class="tools">Cocos Creator 2.4.15 · TypeScript</p>
+        <img class="guide" src="/images/curly-yarn/satchel.webp" alt="" loading="lazy">
+      </div>
+      <div class="faqs">
+        <details open><summary>一针一针拆开，画面怎么跟上？</summary>
+          <p>我把整幅针织画按列切成精灵。每列只显示还没拆掉的部分，收一针就调整这一列的裁切高度，再用 Cocos 的 Graphics 把露出的线头连到工作架。抽线和线轴变厚都跟着同一批针脚走。</p>
+        </details>
+        <details><summary>毛线卷满了，为什么还不能递货？</summary>
+          <p>成团、飞向柜台、落桌入库是三个时刻。游戏只在落桌时增加库存。这样几团毛线同时飞过去，玩家也能点哪团就交哪团。</p>
+        </details>
+        <details><summary>怎么让后面的订单更有挑战？</summary>
+          <p>每关要完成六单。从第 5 关起，柜台会预告下一单，客人的等待时间也越来越短。第 21 关开始借用钩针，第 24 关可以借备用架，最后三关要把两件工具搭配起来。</p>
+        </details>
+        <details><summary>45 秒试玩和完整版共用了什么？</summary>
+          <p>我把选轴、收线和交单规则放在 TypeScript 模块里。完整版由 Cocos 绘制，广告复用同一套规则，用 Canvas 2D 绘制柜台、手势和结算画面。图片和音效都打进一个 HTML 文件，试玩进度和完整版分开。</p>
+        </details>
+        <details><summary>客人走了，已经递出的毛线怎么办？</summary>
+          <p>超时会扣 10 分，已经递出的毛线退回小桌，这一单排到队尾。把画拆完后，还要交齐剩下的订单才能过关。</p>
+        </details>
+        <details><summary>下次打开，还能接着玩吗？</summary>
+          <p>完整版保存在当前浏览器里。用同一台设备和浏览器打开原地址，点 Resume 继续。清除网站数据后，本地进度也会清除。</p>
+        </details>
+      </div>
+    </section>
+    <section class="end">
+      <div class="wrap">
+        <img src="/images/curly-yarn/bunny.webp" loading="lazy" alt="">
+        <h2>下一位客人在等你</h2>
+        <a class="btn" href="https://xuanlong-wang.github.io/curly-yarn/" target="_blank" rel="noopener noreferrer">玩完整版</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="#top" lang="en"><img src="/images/curly-yarn/icon.webp" width="42" height="42" alt=""><span>Curly <b>Yarn</b></span></a>
+      <div class="links"><a href="#try">试玩广告</a><a href="#top">回到顶部 ↑</a><a class="back" href="../../#works">返回作品集 ↗</a></div>
+    </div>
+  </footer>
+  <dialog aria-labelledby="viewer-title" id="viewer">
+    <div class="viewer-bar"><h2 id="viewer-title" aria-live="polite"></h2><button class="close" aria-label="关闭">×</button></div>
+    <video controls playsinline preload="none" muted aria-label="第 5 关荷叶实录" hidden>
+      <track kind="captions" srclang="zh" label="中文" default>
+    </video>
+    <img id="poster-image" hidden alt="">
+    <div class="viewer-nav" hidden>
+      <button class="turn" data-step="-1" aria-label="上一张海报">←</button>
+      <span id="poster-count"></span>
+      <button class="turn" data-step="1" aria-label="下一张海报">→</button>
+    </div>
+  </dialog>
+</body>
+</html>

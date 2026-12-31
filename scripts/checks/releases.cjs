@@ -5,7 +5,7 @@ const { pathToFileURL } = require('node:url')
 const root = process.env.TEST_ROOT || 'http://127.0.0.1:4188/CocosGamePortfolio/'
 const home = root === 'local' ? pathToFileURL('preview/index.html').href : root
 const ios = ['Block Skipper','Twigspan Ants','Starpatch Pier']
-const cocos = ['Block Isle Solitaire','MobileMatch3','僵尸清除计划','Parcel Perch']
+const cocos = ['Block Isle Solitaire','MobileMatch3','僵尸清除计划','Parcel Perch','Curly Yarn']
 const titles = [...ios,...cocos].sort()
 
 async function catalog(page) {
@@ -14,7 +14,7 @@ async function catalog(page) {
   await at('[data-layout="1"]').click()
   assert.equal(await at('[data-store],[data-os]').count(),0)
   const cards=at('[data-work]')
-  assert.equal(await cards.count(),16)
+  assert.equal(await cards.count(),18)
   for(const card of await cards.all()) {
     const name=await card.getAttribute('aria-label')
     await card.click()
@@ -80,7 +80,7 @@ async function check(browser,width,height) {
     const rows=await at('.wx-map tbody tr').evaluateAll(rs=>rs.map(r=>[r.cells[0].textContent,...[...r.cells].slice(1).map(c=>c.textContent)]))
     assert.deepEqual(rows.map(r=>r[0]).sort(),titles)
     for(const [name,...marks] of rows) assert.deepEqual(marks,[ios.includes(name)?'✓':'—','✓','✓'],name)
-    assert.equal(await at('.wx-map td[aria-label="已发行"]').count(),17)
+    assert.equal(await at('.wx-map td[aria-label="已发行"]').count(),19)
     assert.deepEqual((await at('.wx-map thead th').allTextContents()).slice(1),['App Store','Google Play','TikTok'])
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
   }
@@ -139,7 +139,7 @@ async function check(browser,width,height) {
     await held()
     await catalog(p)
     assert.deepEqual(errors,[])
-    console.log('PASS',width,'7 releases, 17 checks, 16 details, seamless wrap, native input, tabs and pause')
+    console.log('PASS',width,'8 releases, 19 checks, 18 details, seamless wrap, native input, tabs and pause')
   }finally{await p.close()}
 }
 ;(async()=>{

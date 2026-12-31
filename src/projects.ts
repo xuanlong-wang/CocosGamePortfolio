@@ -231,7 +231,60 @@ export const parcelAd: Project = {
   color: '#ffce75',
 }
 
+const yarnSite = base + 'games/curly-yarn/' + entry
+
+export const curlyYarn: Project = {
+  id: 'curly-yarn',
+  title: 'Curly Yarn',
+  genres: ['拆线解谜', '模拟经营'],
+  engine: 'Cocos Creator',
+  engineVersion: '2.4.15',
+  stack: 'TypeScript · SpriteFrame / Graphics',
+  dimension: '2D',
+  format: '完整游戏',
+  platforms: ['Web'],
+  stores: ['Google Play', 'TikTok'],
+  hasLab: false,
+  headline: '一幅针织画，六份毛线订单',
+  description: '帮红帽狐狸经营毛线小店。看准织物下沿的颜色，用四个工作位轮流收线，在客人等不及之前交齐订单。',
+  scenes: [
+    ['拆线成团', 'play-red', '草莓针织画下沿正在向第一个红色线轴收线', '第 1 关，小兔要 3 团红毛线。每拆掉一针，上一针就会露出来。红线被挡住时，先收走下方的其他颜色。'],
+    ['提前备货', 'play-lily', '第 5 关小鸭等待紫色毛线，下一单需要三团绿色毛线', '第 5 关开始，柜台会预告下一单。趁紫线还在卷，可以先给下一位客人备好绿线。毛线落桌后才算入库。'],
+    ['越排取轴', 'play-hook', '第 21 关猫头鹰图案下，钩针指向后排绿色线轴', '第 21 关可以借一枚钩针。平时只能取每列最前面的线轴，这次能直接钩出后排的绿轴，解开被挡住的颜色。'],
+    ['海报', 'poster-5-small', '第 30 关热气球针织画宣传海报', '最后一幅画是热气球。先用备用架添一个工作位，再用钩针拿到后排的线轴。官网可以翻看全部 5 张海报。'],
+  ],
+  icon: base + 'images/curly-yarn/icon.webp',
+  href: yarnSite,
+  demoUrl: 'https://xuanlong-wang.github.io/curly-yarn/',
+  color: '#ffb660',
+}
+
+export const curlyYarnAd: Project = {
+  id: 'playable-curly-yarn',
+  title: 'Curly Yarn 试玩版',
+  genres: ['拆线解谜'],
+  engine: 'HTML5',
+  stack: 'TypeScript · Canvas 2D',
+  dimension: '2D',
+  format: '试玩广告',
+  platforms: ['Web'],
+  stores: [],
+  hasLab: false,
+  headline: '小兔的第一单',
+  description: '把毛线小店的首单做成一份独立的 HTML 试玩广告。跟着手势选轴、收线，给小兔递上 3 团红毛线。',
+  scenes: [
+    ['接单', 'order', '小兔点了三团红毛线，手势指向第一排的红色线轴', '先看清草莓下沿的颜色，再点第一排的红色线轴。第一枚线轴上架时才开始计时。'],
+    ['收线', 'wind', '红色、奶白色和青色线轴同时拆解草莓图案', '先拆掉草莓下方的奶白线和青线，让更多红线露出来。四个工作位可以同时收线。'],
+    ['递货', 'serve', '柜台右侧出现一团可以交给小兔的红毛线', '红毛线落在右边的小桌上，点一下就能递出一团。其余线轴还在转，不用等它们全部停下。'],
+    ['完成', 'complete', '小兔收齐毛线后出现继续游戏和重新试玩两个入口', '交齐 3 团红毛线，就能看到小兔的好评。可以重玩这一单，也可以进入 30 关完整版。'],
+  ],
+  icon: base + 'images/playable-curly-yarn/icon.webp',
+  href: yarnSite + '#try',
+  demoUrl: 'https://xuanlong-wang.github.io/curly-yarn-ad/',
+  color: '#56dfd8',
+}
+
 export const projects: Project[] = [
   blockIsle, mobileMatch3, blockSkipper, twigspanAnts, zombieCleanup, starpatchPier,
-  ...playables, parcelPerch, parcelAd,
+  ...playables, parcelPerch, parcelAd, curlyYarn, curlyYarnAd,
 ]

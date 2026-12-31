@@ -11,8 +11,10 @@ const resume = base + 'resume/' + entry
 const games = ['zombie-cleanup', 'block-skipper', 'twigspan-ants', 'block-isle', 'mobile-match3', 'starpatch-pier']
 games.push(...require('./playable-list.cjs').map(([slug]) => slug))
 const urls = games.map(game => base + 'games/' + game + '/' + entry)
-const parcel = base + 'games/parcel-perch/' + entry
-urls.push(parcel, parcel + '#try')
+for (const game of ['parcel-perch', 'curly-yarn']) {
+  const shared = base + 'games/' + game + '/' + entry
+  urls.push(shared, shared + '#try')
+}
 
 // A moving viewport can contain fragments of two additional cards. Hit-test
 // the exposed art, including partial cards, rather than counting inert links.

@@ -20,6 +20,7 @@ let levels = readLevels()
 let waiting = document.documentElement.dataset.entry === 'waiting'
 let opening = !levels.muted && levels.effects > 0
 let engine: SoundEngine | undefined
+let recording: HTMLVideoElement | undefined
 let pendingPosition: number | undefined
 let refresh = () => {}
 
@@ -33,7 +34,10 @@ function activate(forAction = false) {
     engine.seek(pendingPosition)
     pendingPosition = undefined
   }
-  engine.enable(levels, forAction)
+  // An audible gameplay recording temporarily takes the music channel.
+  // Keep the user's volume and the background track's playhead intact.
+  const audible = recording && !recording.paused && !recording.muted && recording.volume > 0
+  engine.enable(audible ? { ...levels, music: 0 } : levels, forAction)
 }
 
 // Called synchronously by the entrance button, touch or Enter key. An
@@ -68,8 +72,16 @@ function channel(id: string, title: string) {
   </div>`
 }
 
-export function mountSound() {
+export function mountSound(video?: HTMLVideoElement) {
   if (!window.AudioContext) return
+  if (video) {
+    recording = video
+    // Removing the src on close can cancel the queued pause event. The
+    // emptied event also covers that reset and restores the music level.
+    for (const event of ['playing', 'pause', 'volumechange', 'ended', 'emptied']) {
+      video.addEventListener(event, () => { if (engine?.playing) activate(true) })
+    }
+  }
   const anchor = document.querySelector<HTMLElement>('header .site-mark, header .back')!
   const dock = document.createElement('div')
   dock.className = 'aud-dock'
