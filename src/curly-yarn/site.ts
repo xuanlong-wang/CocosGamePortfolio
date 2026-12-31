@@ -1,4 +1,5 @@
 import { curlyYarn, curlyYarnAd } from '../projects'
+import { lazyPictures } from '../nearby'
 import { mountSound, playCue } from '../sound'
 import captions from './lily-pad.zh.vtt?raw'
 
@@ -6,8 +7,9 @@ const get = <T extends HTMLElement = HTMLElement>(selector:string) => document.q
 const video = get<HTMLVideoElement>('video')
 const sample = get<HTMLImageElement>('#sample')
 const adFrame = get<HTMLImageElement>('#ad-shot')
-const art = new URL('./', sample.src)
-const adArt = new URL('./', adFrame.src)
+const art = new URL('../../images/curly-yarn/', document.baseURI)
+const adArt = new URL('../../images/playable-curly-yarn/', document.baseURI)
+lazyPictures()
 mountSound(video)
 
 // Remember which card opened this page, even when the visitor browses other sections.
@@ -108,7 +110,7 @@ function showAd(i:number) {
   adFrame.alt=alt
   get('#ad-desc').textContent=description
 }
-showAd(0)
+get('#ad-desc').textContent=curlyYarnAd.scenes[0][3]
 gallery(get('#try'),adFrame,steps,showAd)
 
 const viewer=get<HTMLDialogElement>('#viewer')

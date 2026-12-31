@@ -49,6 +49,8 @@ npm run dev -- --host 127.0.0.1 --port 5188
 
 ## 内容维护
 
+- 首页入口先绘制场景，随后按声音设置低优先级预取音频。打开作品集时预加载前方圆弧及两侧相邻图标。简历轮播按位置补图，横版封面通常使用项目目录下约 600 像素宽的 `card.webp`，例外在 `src/resume-carousel.ts` 中配置。
+- 游戏官网保留首屏主图的 `src`。后续图集可用 `data-src="../../images/项目目录/缩略图.webp"` 并写明宽高，再在页面初始化时调用 `lazyPictures()`。原图用独立的放大或下载链接，实录在点击播放时加载。
 - 姓名、职业介绍和搜索摘要在 `index.html` 中。入口与首页共用 `src/sculpture.ts` 中的场景，`src/entry/` 负责转场、光轨、模型和渲染。设备无法流畅运行 WebGL 时，使用同一组模型预渲染的 `controls.webp`，保留入场与拖动交互。
 - 「查看作品」的标题和图片组分别由 `headline` 和 `scenes` 提供。每组依次填写按钮文字、图片文件名、替代文字、玩法说明。图片放在 `public/images/<项目目录>/`，填写文件名时省略 `.webp`。
 - 作品数据在 `src/projects.ts` 中。完整游戏和独立试玩广告分别建档。每项的 `genres` 可填多个玩法。用 `engine` 区分引擎，用 `platforms` 记录开发平台。专题标记 `featured` 和项目形式 `format` 独立设置。没有技术演示的作品设为 `hasLab: false`。
@@ -109,6 +111,8 @@ SITE_BASE=/CocosGamePortfolio/ npm run preview -- --host 127.0.0.1 --port 4188
 在已安装 Playwright 和 Chrome 的测试环境运行 `node scripts/checks/orbit.cjs`，检查圆弧轨迹、虚化、循环、手动暂停和分类切换。运行 `node scripts/checks/playables.cjs` 检查试玩广告筛选、详情、录屏、二维码图片和技术演示。运行 `node scripts/checks/parcel-perch.cjs` 检查双入口、图标、海报、试玩链接和返回时的作品选择。`TEST_ROOT=local` 检查双击版，也可以将 `TEST_ROOT` 设为带末尾斜杠的线上作品集地址。
 
 运行 `node scripts/checks/releases.cjs` 核对各款游戏的发行平台、列表循环衔接、触屏手势、鼠标滚轮、暂停与国内外切换。
+
+运行 `node scripts/checks/lazy.cjs` 验证首次打开和恢复作品时的请求、作品环与简历轮播补图、音频优先级、海报放大和按需播放实录。
 
 运行 `node scripts/checks/curly-yarn.cjs` 验证毛线小店和首单广告的分类、发行记录、回到作品集时的选中状态、简历轮播、关卡图鉴、海报浏览和实录字幕。
 

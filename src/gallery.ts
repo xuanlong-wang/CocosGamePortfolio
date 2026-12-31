@@ -1,5 +1,6 @@
 import { projects, zombieCleanup, type Project } from './projects'
 import { playables as recordedAds } from './playables'
+import { lazyPictures, loadPicture, whenNear } from './nearby'
 import { createOrbit } from './orbit'
 import { playCue } from './sound'
 import { collections, mountCollections } from './collections'
@@ -97,7 +98,12 @@ export function mountGallery(root:HTMLElement, series:HTMLElement, go:(id:'works
     if (!selected) return
     const [,path,alt,text]=selected.scenes[index]
     view.scene=index
-    scene.src=art+selected.id+'/'+path+'.webp'
+    const url=art+selected.id+'/'+path+'.webp'
+    if (document.documentElement.dataset.entry==='waiting') {
+      // A restored detail panel is still behind the entrance on reload.
+      scene.dataset.src=url
+      whenNear(brief,()=>loadPicture(scene))
+    } else scene.src=url
     scene.alt=selected.title+' · '+alt
     get('#wx-scene-desc').textContent=text
     mark('scene',index)
@@ -168,16 +174,19 @@ export function mountGallery(root:HTMLElement, series:HTMLElement, go:(id:'works
     b.setAttribute('aria-label',project.title)
     const image=new Image()
     image.alt=''
-    image.src=project.icon
+    image.dataset.src=project===zombieCleanup && root.dataset.focus==='true'
+      ? art+project.id+'/cover.webp' : project.icon
     image.draggable=false
     b.append(image)
     if (project===zombieCleanup) {
       image.className='wx-chopper'
-      const logo=new Image()
-      logo.className='wx-game-logo'
-      logo.src=art+project.id+'/title.webp'
-      logo.alt=''
-      b.append(logo)
+      if (root.dataset.focus==='true') {
+        const logo=new Image()
+        logo.className='wx-game-logo'
+        logo.dataset.src=art+project.id+'/title.webp'
+        logo.alt=''
+        b.append(logo)
+      }
     }
     b.addEventListener('click',()=>{
       if(project===selected) showBrief(!view.brief,true)
@@ -315,5 +324,7 @@ export function mountGallery(root:HTMLElement, series:HTMLElement, go:(id:'works
     }
   })
   mountCollections(series,index=>{ switchGroup(index); go('works') })
+  lazyPictures(series.querySelector('[data-topic="1"]')!)
   render()
+  return orbit.prepare
 }

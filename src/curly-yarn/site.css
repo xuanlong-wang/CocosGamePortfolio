@@ -68,6 +68,7 @@ h1 img{width:100%}
 .entry,#try,.notes{background:var(--paper) var(--grain)}
 .entry:before,footer:before{content:"";height:14px;position:absolute;inset:-13px 0 auto;background:radial-gradient(ellipse 15px 13px at 50% 100%,#fff4e4 96%,transparent 100%) repeat-x center bottom/28px 14px}
 .split{display:grid;grid-template-columns:1.04fr 1fr;align-items:center;gap:8%}
+.split>*{min-width:0}
 .tale{position:relative}
 .photo{border:10px solid #fffbef;outline:1px solid #f0c98f;box-shadow:0 12px 18px #60380723,0 3px 0 #eec284;border-radius:24px;transform:rotate(-2.6deg);overflow:hidden}
 .pin{position:absolute;width:22%;right:-6%;bottom:-12%;transform:rotate(17deg);filter:drop-shadow(0 5px 4px #4e2d2229)}

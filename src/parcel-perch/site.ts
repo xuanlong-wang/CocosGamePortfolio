@@ -1,6 +1,8 @@
+import { lazyPictures } from '../nearby'
 import { mountSound, playCue } from '../sound'
 import { parcelAd, parcelPerch } from '../projects'
 
+lazyPictures()
 mountSound()
 const get = <T extends HTMLElement = HTMLElement>(selector:string) => document.querySelector<T>(selector)!
 const root = import.meta.env.MODE === 'portable' ? '../../index.html' : import.meta.env.BASE_URL
@@ -36,7 +38,7 @@ matchMedia('(max-width:720px)').addEventListener('change',()=>menuState(false))
 // The short playable is a separate Web link. Show its own in-game frames.
 const shots = parcelAd.scenes.slice(0,3)
 const still = get<HTMLImageElement>('#ad-shot')
-const folder = new URL('./',still.src)
+const folder = new URL('../../images/playable-parcel-perch/',document.baseURI)
 const prints = [...document.querySelectorAll<HTMLAnchorElement>('.print')]
 const dialog = get<HTMLDialogElement>('dialog')
 const poster = get<HTMLImageElement>('#poster-image')

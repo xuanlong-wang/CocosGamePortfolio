@@ -1,17 +1,17 @@
 import { projects } from './projects'
 import { playCue } from './sound'
+import { loadPicture, whenNear } from './nearby'
 
 // Prefer a landscape illustration. Newly added games can use their existing icon.
 const artwork: Record<string, string> = {
-  'zombie-cleanup': 'cover.webp',
-  'block-isle': 'bay.webp',
-  'block-skipper': 'harbor-wide.webp',
-  'twigspan-ants': 'bridge.webp',
-  'starpatch-pier': 'puffin.webp',
-  'parcel-perch': 'x-harbor.webp',
+  'zombie-cleanup': 'card.webp',
+  'block-isle': 'card.webp',
+  'block-skipper': 'card.webp',
+  'twigspan-ants': 'card.webp',
+  'starpatch-pier': 'card.webp',
+  'parcel-perch': 'card.webp',
   'playable-parcel-perch': 'kitten.webp',
-  'curly-yarn': 'valley.webp',
-  'playable-curly-yarn': 'wide.jpg',
+  'curly-yarn': 'card.webp',
 }
 
 export function mountResumeCarousel() {
@@ -26,7 +26,7 @@ export function mountResumeCarousel() {
 
   const ordered = [...projects].sort((a, b) => Number(!!b.featured) - Number(!!a.featured))
   for (const game of ordered) {
-    const art = artwork[game.id] ?? (game.format === '试玩广告' ? 'wide.webp' : undefined)
+    const art = artwork[game.id] ?? (game.format === '试玩广告' ? 'card.webp' : undefined)
     const link = document.createElement('a')
     link.dataset.game = game.id
     if (game.format === '试玩广告') link.setAttribute('aria-label', game.title + ' · 试玩广告')
@@ -37,7 +37,9 @@ export function mountResumeCarousel() {
       <span class="game-title"><span></span>
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
       </span>`
-    link.querySelector('img')!.src = art ? base + 'images/' + game.id + '/' + art
+    const image = link.querySelector('img')!
+    image.fetchPriority = 'low'
+    image.dataset.src = art ? base + 'images/' + game.id + '/' + art
       : (portable ? '../' : '') + game.icon
     link.querySelector('.game-title span')!.textContent = game.title
     track.append(link)
@@ -46,6 +48,7 @@ export function mountResumeCarousel() {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   let playing = !reduced.matches
   let inView = false
+  let nearby = false
   const speed = 36 // CSS pixels per second
   let stride = 0
   let offset = 0 // Fraction of one card and its gap, preserved across resizes.
@@ -63,6 +66,11 @@ export function mountResumeCarousel() {
     track.querySelectorAll('a').forEach((card, i) => {
       card.inert = i > count
       card.tabIndex = i < count ? 0 : -1
+      // The track recycles its nodes. Keep the previous card and the next
+      // two ready for swipes, without preloading every landscape illustration.
+      if (nearby && (i <= count + 1 || i === track.childElementCount - 1)) {
+        loadPicture(card.querySelector('img')!)
+      }
     })
   }
 
@@ -204,6 +212,10 @@ export function mountResumeCarousel() {
     schedule()
   }).observe(viewport)
   new ResizeObserver(resize).observe(viewport)
+  whenNear(viewport, () => {
+    nearby = true
+    updateLinks()
+  })
   setPlaying(playing)
   resize()
 }

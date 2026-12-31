@@ -1,4 +1,5 @@
 import { zombieCleanup } from './projects'
+import { lazyPictures } from './nearby'
 import { mountSound, playCue } from './sound'
 
 mountSound()
@@ -62,13 +63,14 @@ const frames = shots.map(([id, caption]) => {
   const item = document.createElement('button')
   item.className = 'frame'
   item.dataset.shot = id
-  item.innerHTML = '<img loading="lazy" alt=""><span></span><i><svg><use href="#expand"/></svg></i>'
-  item.querySelector('img')!.src = shotsURL + id + '-sm.webp'
+  item.innerHTML = '<img width="360" height="640" alt=""><span></span><i><svg><use href="#expand"/></svg></i>'
+  item.querySelector('img')!.dataset.src = shotsURL + id + '-sm.webp'
   item.querySelector('span')!.textContent = caption
   rail.append(item)
   return item
 })
 
+lazyPictures()
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 function pageBy(direction: number) {
   playCue('tactics')
@@ -131,7 +133,10 @@ for (const button of document.querySelectorAll<HTMLButtonElement>('[data-dialog]
   const dialog = get<HTMLDialogElement>('#' + button.dataset.dialog)
   button.addEventListener('click', () => {
     dialog.showModal()
-    if (dialog === replay) film.play().catch(() => { film.controls = true })
+    if (dialog === replay) {
+      film.src = film.dataset.src!
+      film.play().catch(() => { film.controls = true })
+    }
   })
 }
 for (const dialog of document.querySelectorAll('dialog')) {
@@ -145,5 +150,6 @@ for (const dialog of document.querySelectorAll('dialog')) {
 }
 replay.addEventListener('close', () => {
   film.pause()
-  film.currentTime = 0
+  film.removeAttribute('src')
+  film.load()
 })

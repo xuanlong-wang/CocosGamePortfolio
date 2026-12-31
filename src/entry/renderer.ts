@@ -170,6 +170,7 @@ export function createRenderer(canvas:HTMLCanvasElement):Draw|null {
 export function createFallback(ctx:CanvasRenderingContext2D, onReady:()=>void, onError:()=>void):Draw {
   const {canvas}=ctx
   const sheet=new Image()
+  sheet.fetchPriority='high'
   sheet.onload=onReady
   sheet.onerror=onError
   sheet.src=atlasUrl

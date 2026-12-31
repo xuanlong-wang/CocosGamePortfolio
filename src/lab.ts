@@ -1,4 +1,5 @@
 import './lab.css'
+import { whenNear } from './nearby'
 import { projects } from './projects'
 import { adCases } from './playable-cases'
 import { drawAdRule } from './playable-lab'
@@ -318,7 +319,7 @@ export function mountLab(root: HTMLElement): (id: string) => void {
     <div class="wx-two">
       <div class="wx-pad">
         <div class="wx-caption">03 &nbsp; / &nbsp; 技术拆解</div>
-        <div class="wx-small-project"><img alt="" id="wx-thumb"><span id="wx-game-name"></span></div>
+        <div class="wx-small-project"><img alt="" id="wx-thumb" decoding="async"><span id="wx-game-name"></span></div>
         <h2 class="wx-question" id="wx-q" tabindex="-1"></h2>
         <p class="wx-para" id="wx-desc"></p>
         <div class="wx-row wx-go">
@@ -357,8 +358,7 @@ export function mountLab(root: HTMLElement): (id: string) => void {
     const button = document.createElement('button')
     button.type = 'button'
     button.dataset.demo = String(index)
-    button.innerHTML = '<img alt=""><span><small></small></span>'
-    button.querySelector('img')!.src = project.icon
+    button.innerHTML = '<img alt="" decoding="async"><span><small></small></span>'
     button.querySelector('span')!.prepend(demo.topic)
     button.querySelector('small')!.textContent = project.title
     button.addEventListener('click', () => {
@@ -402,6 +402,14 @@ export function mountLab(root: HTMLElement): (id: string) => void {
     action.textContent = phase === 'aim' ? `开炮 · ${volley.shots} 发` : played ? demo.reset : demo.action
   }
 
+  let nearby = false
+  function loadIcons() {
+    get<HTMLImageElement>('#wx-thumb').src = active.project.icon
+    for (const {button, project} of examples) {
+      const icon = button.querySelector('img')!
+      if (!button.hidden && !icon.src) icon.src = project.icon
+    }
+  }
   function select(id: string) {
     active = examples.find(item => item.demo.id === id) ?? examples[0]
     played = false
@@ -414,7 +422,7 @@ export function mountLab(root: HTMLElement): (id: string) => void {
     for (const button of formats) button.setAttribute('aria-pressed',String(button.dataset.format === project.format))
     root.dataset.playable = String(project.format === '试玩广告')
     root.dataset.tower = String(demo.id === 'zombie-cleanup')
-    get<HTMLImageElement>('#wx-thumb').src = project.icon
+    if (nearby) loadIcons()
     get('#wx-game-name').textContent = project.title + ' · ' + demo.stack
     question.replaceChildren(demo.question[0], document.createElement('br'), demo.question[1])
     get('#wx-desc').textContent = demo.description
@@ -445,5 +453,6 @@ export function mountLab(root: HTMLElement): (id: string) => void {
   })
   explain.addEventListener('click', () => show(how.hidden))
   select(active.demo.id)
+  whenNear(root, () => { nearby = true; loadIcons() })
   return select
 }

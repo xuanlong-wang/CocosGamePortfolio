@@ -6,7 +6,7 @@ export const sections = {
 } as const
 export type Section = keyof typeof sections | 'resume'
 
-export function mountHeader(current: Section) {
+export function mountHeader(current: Section, contentReady?: Promise<void>) {
   const nav = document.createElement('header')
   nav.className = 'site-header'
   const local = import.meta.env.MODE === 'portable'
@@ -59,7 +59,7 @@ export function mountHeader(current: Section) {
     matchMedia('(max-width:730px)').addEventListener('change',close)
   }
   document.body.prepend(nav)
-  mountSound()
+  mountSound(undefined, contentReady)
   function setActive(page: Section) {
     nav.querySelectorAll('nav a').forEach(a => {
       if (a.getAttribute('data-page') === page) a.setAttribute('aria-current','page')

@@ -162,13 +162,13 @@ body {
   transition:transform .5s cubic-bezier(.22,.68,.24,1);
 }
 .resume-games [data-game="block-skipper"] img {object-position:right center}
-.resume-games [data-game="starpatch-pier"] .game-art {background:#09347e url(/images/starpatch-pier/sunset.webp) center/cover}
+.resume-games [data-game="starpatch-pier"] .game-art:has(img[src]) {background:#09347e url(/images/starpatch-pier/card-bg.webp) center/cover}
 .resume-games [data-game="starpatch-pier"] img {object-fit:contain;object-position:center}
 .resume-games [data-game="block-isle"] img {object-position:65% center}
 .resume-games [data-game="parcel-perch"] img {object-position:78% center}
 .resume-games [data-game="curly-yarn"] img {object-position:85% 42%}
 .resume-games [data-game="playable-curly-yarn"] img {object-position:center 44%}
-.resume-games [data-game="playable-parcel-perch"] .game-art {background:#ffcc70 url(/images/playable-parcel-perch/harbor.jpg) center 32%/cover}
+.resume-games [data-game="playable-parcel-perch"] .game-art:has(img[src]) {background:#ffcc70 url(/images/playable-parcel-perch/card-bg.webp) center 32%/cover}
 .resume-games [data-game="playable-parcel-perch"] img {object-fit:contain;object-position:center bottom;padding-top:4%}
 .resume-games [data-game="mobile-match3"] .game-art {background:linear-gradient(130deg,#d3efcf,#fffae3 65%,#bce9ff)}
 .resume-games [data-game="mobile-match3"] img {object-fit:contain;object-position:center;padding:3%}

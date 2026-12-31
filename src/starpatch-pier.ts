@@ -1,6 +1,8 @@
 import { starpatchPier } from './projects'
+import { lazyPictures } from './nearby'
 import { mountSound, playCue } from './sound'
 
+lazyPictures()
 mountSound()
 const get = <T extends HTMLElement = HTMLElement>(selector: string) => document.querySelector<T>(selector)!
 get<HTMLAnchorElement>('.play-now').href = starpatchPier.demoUrl

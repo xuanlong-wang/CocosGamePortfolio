@@ -3,7 +3,7 @@ import { setEntrySound } from '../sound'
 
 const duration = 1640
 
-export function mountEntrance(intro:HTMLElement, header:HTMLElement, reduced:MediaQueryList) {
+export function mountEntrance(intro:HTMLElement, header:HTMLElement, reduced:MediaQueryList, onOpen:()=>void) {
   const root = document.documentElement
   const gate = document.getElementById('entrance')!
   const button = document.getElementById('open-portfolio')!
@@ -77,6 +77,7 @@ export function mountEntrance(intro:HTMLElement, header:HTMLElement, reduced:Med
     if (animating || root.dataset.entry !== 'waiting') return
     // Resume Web Audio in the user activation itself, before any frame or fetch.
     setEntrySound(false)
+    onOpen()
     scene?.hover(false)
     top()
     transition(false,keyboard)

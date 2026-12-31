@@ -1,5 +1,6 @@
 import type { Project } from './projects'
 import { mountReleaseScroll } from './release-scroll'
+import { lazyPictures } from './nearby'
 
 const overseas = ['App Store', 'Google Play', 'TikTok']
 const domestic = ['抖音小游戏', 'TapTap']
@@ -18,7 +19,7 @@ function createMarket(name:string, stores:string[], projects:Project[]) {
   for (const project of entries) {
     const row = body.insertRow()
     row.innerHTML = '<th scope="row"><div class="wx-row"><img alt=""></div></th>'
-    row.querySelector('img')!.src = project.icon
+    row.querySelector('img')!.dataset.src = project.icon
     row.querySelector('div')!.append(project.title)
     for (const store of stores) {
       const cell = row.insertCell()
@@ -40,6 +41,7 @@ export function mountReleases(root: HTMLElement, projects: Project[]) {
   const table = get<HTMLTableElement>('.wx-map')
   const tabs = root.querySelectorAll<HTMLButtonElement>('[data-market]')
   const markets = [createMarket('海外',overseas,projects),createMarket('国内',domestic,projects)]
+  for (const market of markets) lazyPictures(market.body)
   const loop = mountReleaseScroll(scroll,table,get<HTMLButtonElement>('#wx-release-toggle'))
   let current = markets[0]
 

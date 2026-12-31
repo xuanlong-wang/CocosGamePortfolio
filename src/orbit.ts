@@ -1,3 +1,4 @@
+import { loadPicture, whenNear } from './nearby'
 import { playCue } from './sound'
 
 const mod = (n:number, length:number) => (n % length + length) % length
@@ -28,6 +29,28 @@ export function createOrbit(stage:HTMLElement, onSelect:(index:number)=>void) {
   const ring=()=>!grid && cards.length>1
   const autoplay=()=>ring() && !paused && !held && !drag && !pressing && !keyboard
 
+  let prepared=false
+
+  // The current arc spans at most seven cards. Warm one extra on both
+  // sides, including the wraparound, only when the centre card changes.
+  function loadWindow() {
+    if (!prepared || !cards.length) return
+    const load=(card:HTMLButtonElement)=>card.querySelectorAll<HTMLImageElement>('img[data-src]').forEach(loadPicture)
+    if (grid || cards.length<=9) return cards.forEach(load)
+    load(cards[chosen])
+    for (let offset=1;offset<=4;offset++) {
+      load(cards[mod(chosen+offset,cards.length)])
+      load(cards[mod(chosen-offset,cards.length)])
+    }
+  }
+  function prepare() {
+    if (prepared) return
+    prepared=true
+    loadWindow()
+  }
+  // A click warms the first arc. Also cover fragment links and back/forward.
+  whenNear(stage,prepare,document.documentElement.dataset.entry ? '0px' : '280px 0px')
+
   function updateControl() {
     control.hidden=!ring()
     const stopped=paused || held
@@ -39,6 +62,7 @@ export function createOrbit(stage:HTMLElement, onSelect:(index:number)=>void) {
   function choose(index:number) {
     if (index===chosen) return
     chosen=index
+    loadWindow()
     onSelect(index)
   }
 
@@ -248,10 +272,11 @@ export function createOrbit(stage:HTMLElement, onSelect:(index:number)=>void) {
     stage.classList.toggle('is-ring',ring())
     stage.dataset.total=String(cards.length)
     stage.dataset.overflow=String(cards.length>6)
+    loadWindow()
     resumeAt=lastTick=suppressClickUntil=0
     resize()
     updateControl()
     schedule()
   }
-  return {move,select,reset,hold,togglePlayback}
+  return {move,select,reset,hold,togglePlayback,prepare}
 }

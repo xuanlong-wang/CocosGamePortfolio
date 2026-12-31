@@ -53,7 +53,7 @@ figcaption strong,.ad-level strong {display:block;color:var(--paper);font-size:1
 .ad-tech dt,footer small {color:#a9adbb}
 .ad-tech dd {text-align:right}
 footer.ad-wrap {border-top:1px solid var(--edge);padding-block:36px;justify-content:space-between}
-footer img {width:60px;border-radius:24%}
+footer img {width:60px;height:auto;border-radius:24%}
 footer small {display:block;font-size:12px;margin-bottom:5px}
 footer a {min-height:44px;gap:14px;font-size:18px}
 dialog {position:fixed;background:none;max-width:100%;max-height:100%;border:0;padding:0;overflow:visible}

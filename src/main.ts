@@ -10,12 +10,12 @@ const intro=element('intro')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const active=mountHeader('home')
 const header=document.querySelector<HTMLElement>('.home-nav')!
-const hero=mountEntrance(intro,header,reduced)
+const hero=mountEntrance(intro,header,reduced,()=>prepareGallery())
 const areas=(Object.keys(sections) as (keyof typeof sections)[]).map(id=>({ id, node:element(id) }))
 
 const selectLab=mountLab(element('lab'))
 const selectPlatform=mountStory(element('platform'),element('ai'))
-mountGallery(element('works'),element('series'),(id,project)=>{
+const prepareGallery=mountGallery(element('works'),element('series'),(id,project)=>{
   if (id==='lab' && project) selectLab(project)
   if (id==='platform') selectPlatform('cocos')
   const target=element(id)

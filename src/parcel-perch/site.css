@@ -1,5 +1,5 @@
 @font-face{font-family:Fredoka;src:url("./Fredoka.ttf?inline");font-style:normal;font-weight:100 900;font-display:swap}
-*{box-sizing:border-box}html,body,p,h1,h2,h3{margin:0;padding:0}body{font-family:Fredoka,system-ui,sans-serif;color:#4b2a18}img{display:block;object-fit:contain}
+*{box-sizing:border-box}html,body,p,h1,h2,h3{margin:0;padding:0}body{font-family:Fredoka,system-ui,sans-serif;color:#4b2a18}img{display:block;height:auto;object-fit:contain}
 :root{--mint:#70e3b8;--ink:#472816;--cream:#fff8e9;--tea:#fffcf1}
 html{background:var(--cream);scroll-behavior:smooth}
 body{line-height:1.35;min-width:295px}

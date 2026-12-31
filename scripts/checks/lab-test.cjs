@@ -19,9 +19,17 @@ module.exports = async page => {
   const results = []
   await action.waitFor({state: 'visible', timeout: 8000})
   assert.equal(await lab.locator('[data-demo]:visible').count(), cases.length + 1)
-  await lab.evaluate(async section => {
-    await Promise.all(Array.from(section.querySelectorAll('img'), img => img.decode()))
-  })
+  await lab.evaluate(section => section.scrollIntoView({behavior: 'instant'}))
+  const checkActiveIcons = async () => {
+    const icons = lab.locator('#wx-thumb, [data-demo]:not([hidden]) img')
+    await page.waitForFunction(() => [...document.querySelectorAll('#wx-thumb, [data-demo]:not([hidden]) img')].every(img => img.src))
+    await icons.evaluateAll(images => Promise.all(images.map(img => img.decode())))
+  }
+  await checkActiveIcons()
+  for (const format of ['试玩广告','完整游戏']) {
+    await lab.locator('[data-format="'+format+'"]').click()
+    await checkActiveIcons()
+  }
   const select = async index => {
     const tab = tabs.nth(index)
     await tab.click()

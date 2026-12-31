@@ -1,6 +1,8 @@
 import { twigspanAnts } from './projects'
+import { lazyPictures } from './nearby'
 import { mountSound, playCue } from './sound'
 
+lazyPictures()
 mountSound()
 
 const get = <T extends HTMLElement = HTMLElement>(selector: string) => document.querySelector<T>(selector)!
@@ -64,7 +66,7 @@ const picture = get<HTMLImageElement>('dialog img')
 const shots = all('.shot')
 const screenshots = shots.map(button => {
   const img = button.querySelector('img')!
-  return [img.src, img.alt]
+  return [assets + img.dataset.full!, img.alt]
 })
 const posters = [
   ['01-Match-the-Colors.png', '匹配颜色'],

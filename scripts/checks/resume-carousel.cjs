@@ -19,13 +19,14 @@ for (const game of ['parcel-perch', 'curly-yarn']) {
 // A moving viewport can contain fragments of two additional cards. Hit-test
 // the exposed art, including partial cards, rather than counting inert links.
 async function snapshot(page) {
-  return page.locator('.resume-games').evaluate(track => {
+  return page.locator('.resume-games').evaluate(async track => {
+    await Promise.all([...track.querySelectorAll('img[src]')].map(img => img.decode()))
     const bounds = track.getBoundingClientRect()
     const cards = [...track.querySelectorAll('a')].map(a => {
       const art = a.querySelector('.game-art').getBoundingClientRect()
       const left = Math.max(art.left, bounds.left), right = Math.min(art.right, bounds.right)
       const x = (left + right) / 2, y = art.top + art.height / 2
-      if (!a.querySelector('img').naturalWidth) throw Error('Broken artwork: ' + a.href)
+      if (right - left > 0 && !a.querySelector('img').naturalWidth) throw Error('Broken visible artwork: ' + a.href)
       if (right - left > 4 && !a.contains(document.elementFromPoint(x, y)))
         throw Error('Visible artwork is not clickable: ' + a.href)
       return { href:a.href, left:art.left - bounds.left, width:art.width, exposed:right - left, x, y }
@@ -123,7 +124,9 @@ async function check(browser, mobile) {
     await page.goto(resume)
     await at('#pdf-page canvas').waitFor()
     await at('.resume-games').scrollIntoViewIfNeeded()
-    await at('.resume-games img').evaluateAll(images => Promise.all(images.map(img => img.decode())))
+    await page.waitForFunction(() => document.querySelector('.resume-games a:first-child img')?.naturalWidth)
+    const first = await at('.resume-games img[src]').count()
+    assert(first >= 3 && first < urls.length, 'Load only visible cards and neighbors on entry')
     const start = await snapshot(page)
     assert.deepEqual(start.cards.map(c => c.href).sort(), [...urls].sort())
     if (mobile) {

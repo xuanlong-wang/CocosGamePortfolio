@@ -1,4 +1,5 @@
 import './story.css'
+import { lazyPictures } from './nearby'
 import { blockSkipper, twigspanAnts, zombieCleanup, starpatchPier } from './projects'
 
 const images = import.meta.env.BASE_URL + 'images/'
@@ -90,18 +91,18 @@ const platformMarkup = `
   </div>
   <div class="wx-two">
     <figure class="wx-devices wx-droid" data-screens="cocos">
-      <div class="wx-handset back"><img loading="lazy" decoding="async" src="${images}zombie-cleanup/shots/camp-sm.webp" alt="工业园炮塔选址"></div>
-      <div class="wx-handset front"><img loading="lazy" decoding="async" src="${images}zombie-cleanup/shots/siege-sm.webp" alt="武装直升机与旧城尸潮"></div>
+      <div class="wx-handset back"><img data-src="${images}zombie-cleanup/shots/camp-sm.webp" alt="工业园炮塔选址"></div>
+      <div class="wx-handset front"><img data-src="${images}zombie-cleanup/shots/siege-sm.webp" alt="武装直升机与旧城尸潮"></div>
       <figcaption>《僵尸清除计划》 · Web 试玩画面</figcaption>
     </figure>
     <div class="wx-devices" data-screens="ios" hidden>
-      <div class="wx-handset back" style="--ar:.46"><img loading="lazy" decoding="async" src="${images}starpatch-pier/volley.webp" alt="Starpatch Pier 第一关七星齐射"></div>
-      <div class="wx-handset front"><img loading="lazy" decoding="async" src="${images}twigspan-ants/carry-8.webp" alt="Twigspan Ants 第八关"></div>
+      <div class="wx-handset back" style="--ar:.46"><img data-src="${images}starpatch-pier/volley.webp" alt="Starpatch Pier 第一关七星齐射"></div>
+      <div class="wx-handset front"><img data-src="${images}twigspan-ants/carry-8.webp" alt="Twigspan Ants 第八关"></div>
       <div class="wx-terminal"><i></i>FleetCheck.swift<br><b>✓</b> 30 / 60 / 120 Hz<br><b>✓</b> 1× → 2× → 1×</div>
     </div>
     <div class="wx-devices" data-screens="web" hidden>
-      <div class="wx-handset back" style="--ar:.56"><img loading="lazy" decoding="async" src="${images}block-isle/flight-1.webp" alt="卡牌接龙"></div>
-      <div class="wx-handset front" style="--ar:.56"><img loading="lazy" decoding="async" src="${images}story/grid.webp" alt="箭头解谜第一关"></div>
+      <div class="wx-handset back" style="--ar:.56"><img data-src="${images}block-isle/flight-1.webp" alt="卡牌接龙"></div>
+      <div class="wx-handset front" style="--ar:.56"><img data-src="${images}story/grid.webp" alt="箭头解谜第一关"></div>
     </div>
     <div class="wx-platform-info" aria-live="polite">
       <div id="wx-android-tag">Cocos Creator &nbsp; / &nbsp; Android</div>
@@ -114,7 +115,7 @@ const platformMarkup = `
 
 const aiMarkup = `
   <header class="vc-lead">
-    <img loading="lazy" decoding="async" class="vc-cover" src="${images}zombie-cleanup/cover.webp" alt="">
+    <img class="vc-cover" data-src="${images}zombie-cleanup/cover.webp" alt="">
     <div class="wx-caption">05 &nbsp; / &nbsp; AI 协作</div>
     <h2>Vibe Coding</h2>
     <p class="vc-game">《僵尸清除计划》<span>Cocos Creator + Android</span></p>
@@ -139,9 +140,9 @@ const aiMarkup = `
       <div class="vc-example">
         <figure class="vc-views" data-vc-pane="0">
           <div class="vc-stack">
-            <img loading="lazy" decoding="async" src="${images}zombie-cleanup/shots/siege-sm.webp" alt="旧城防守">
-            <img loading="lazy" decoding="async" src="${images}story/map.webp" alt="第 11 波选路界面，可向东前往工业园或向北前往雪镇">
-            <img loading="lazy" decoding="async" src="${images}story/escort.webp" alt="直升机护送车队穿过第 5 处伏击">
+            <img data-src="${images}zombie-cleanup/shots/siege-sm.webp" alt="旧城防守">
+            <img data-src="${images}story/map.webp" alt="第 11 波选路界面，可向东前往工业园或向北前往雪镇">
+            <img data-src="${images}story/escort.webp" alt="直升机护送车队穿过第 5 处伏击">
           </div>
           <figcaption>旧城防守　→　选择路线　→　空中护送</figcaption>
         </figure>
@@ -296,7 +297,9 @@ function renderSupport(ai: HTMLElement, index: number) {
 function renderScreen(ai: HTMLElement, index: number) {
   const [file, dimensions, shape, place] = resolutions[index]
   const img = element<HTMLImageElement>(ai, '#vc-screen-img')
-  img.src = `${images}story/${file}.webp`
+  const url = `${images}story/${file}.webp`
+  if (img.hasAttribute('src')) img.src = url
+  else img.dataset.src = url
   img.dataset.shape = file
   img.alt = `${place}守点界面，${shape}的开火、建设、战术地图和摇杆布局`
   element(ai, '#vc-screen-caption').textContent = `${place}　/　${dimensions}　·　编辑器预览`
@@ -361,5 +364,7 @@ export function mountStory(platform: HTMLElement, ai: HTMLElement): (id: Platfor
   choices(ai, 'data-vc-balance', 1, renderBalance, '#vc-counts')
   choices(ai, 'data-vc-support', 1, renderSupport, '.vc-tests')
   choices(ai, 'data-vc-screen', 3, renderScreen, '#vc-screen-img')
+  lazyPictures(platform)
+  lazyPictures(ai)
   return selectPlatform
 }

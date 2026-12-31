@@ -1,5 +1,6 @@
 import { playables } from './playables'
 import { adCases } from './playable-cases'
+import { lazyPictures } from './nearby'
 import { mountSound, playCue } from './sound'
 
 const get = <T extends HTMLElement = HTMLElement>(selector: string) => document.querySelector<T>(selector)!
@@ -41,7 +42,7 @@ get('main').insertAdjacentHTML('beforeend', `
       ${ad.scenes.map(([label, path, alt, text],i)=>`
         <figure>
           <button type="button" class="shot" aria-label="放大查看${label}">
-            <img loading="lazy" decoding="async" width="540" height="960" src="${media}${path}.webp" alt="${alt}">
+            <img width="540" height="960" data-src="${media}${path}.webp" alt="${alt}">
             <span aria-hidden="true">＋</span>
           </button>
           <figcaption><strong>${digits(i+1)}　${label}</strong>${text}</figcaption>
@@ -68,7 +69,7 @@ get('main').insertAdjacentHTML('beforeend', `
   </section>
   <footer class="ad-wrap">
     <a href="${root}${entry}?collection=playable&work=${ad.id}#works">← 试玩广告作品集</a>
-    <a href="${page(next.id)}"><img loading="lazy" src="${root}images/${next.id}/icon.webp" alt=""><span><small>下一款</small>${next.title} →</span></a>
+    <a href="${page(next.id)}"><img width="64" height="64" data-src="${root}images/${next.id}/icon.webp" alt=""><span><small>下一款</small>${next.title} →</span></a>
   </footer>
   <dialog aria-labelledby="ad-caption">
     <button type="button" class="close" aria-label="关闭">×</button>
@@ -83,6 +84,7 @@ get('main').insertAdjacentHTML('beforeend', `
     </div>
   </dialog>`)
 
+lazyPictures()
 mountSound()
 const viewer = get<HTMLDialogElement>('dialog')
 const picture = get<HTMLImageElement>('#ad-still')

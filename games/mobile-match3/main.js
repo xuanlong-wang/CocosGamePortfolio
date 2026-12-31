@@ -1,5 +1,7 @@
+import { lazyPictures } from '../../src/nearby'
 import { mountSound, playCue } from '../../src/sound'
 
+lazyPictures()
 mountSound()
 
 const one = s => document.querySelector(s)

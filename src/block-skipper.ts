@@ -1,6 +1,8 @@
 import { blockSkipper } from './projects'
+import { lazyPictures } from './nearby'
 import { mountSound, playCue } from './sound'
 
+lazyPictures()
 mountSound()
 const header = document.querySelector('header')!
 const updateHeader = () => header.classList.toggle('scrolled', scrollY > 32)
@@ -20,7 +22,7 @@ function showPoster(index: number) {
   if (viewer.open) playCue('filter')
   current = (index + posters.length) % posters.length
   const poster = posters[current]
-  image.src = new URL(poster.dataset.full!, poster.src).href
+  image.src = new URL('../../images/block-skipper/'+poster.dataset.full!, document.baseURI).href
   image.alt = poster.alt
   viewer.querySelector('span')!.textContent = (current + 1) + ' / ' + posters.length
 }

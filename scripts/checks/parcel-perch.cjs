@@ -40,7 +40,7 @@ async function check(browser, width, height) {
       await page.goto(home+'?work='+id+'#works')
       assert.equal(await selected(),id)
       assert.equal(await at('[data-work]').count(),ad ? 10 : 18)
-      await image('[data-work="'+id+'"] img',id+(ad ? '/icon.svg' : '/icon.png'))
+      await image('[data-work="'+id+'"] img',id+(ad ? '/icon.svg' : '/icon.webp'))
       assert.equal(await href('.wx-preview'),game+(ad ? 'try/' : ''))
       if(!ad) {
         await click('[data-collection="1"]')

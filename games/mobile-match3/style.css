@@ -67,7 +67,7 @@ svg.symbols { position: absolute; visibility: hidden; }
   isolation: isolate;
   display: flex;
   align-items: center;
-  background: #fff8da url('/images/mobile-match3/sunlight.png') left center / 58% 100% no-repeat;
+  background: #fff8da url('/images/mobile-match3/sunlight.webp') left center / 58% 100% no-repeat;
 }
 .garden, .garden img, .breeze { position: absolute; inset: 0; pointer-events: none; }
 .garden {

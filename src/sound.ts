@@ -24,7 +24,7 @@ let recording: HTMLVideoElement | undefined
 let pendingPosition: number | undefined
 let refresh = () => {}
 
-function activate(forAction = false) {
+function activate(forAction = false, deferLoad = false) {
   if (waiting || document.hidden || levels.muted || !(levels.music || levels.effects)) return
   if (!engine) {
     try { engine = new SoundEngine(() => refresh(), opening && pendingPosition === undefined) }
@@ -37,7 +37,7 @@ function activate(forAction = false) {
   // An audible gameplay recording temporarily takes the music channel.
   // Keep the user's volume and the background track's playhead intact.
   const audible = recording && !recording.paused && !recording.muted && recording.volume > 0
-  engine.enable(audible ? { ...levels, music: 0 } : levels, forAction)
+  engine.enable(audible ? { ...levels, music: 0 } : levels, forAction, deferLoad)
 }
 
 // Called synchronously by the entrance button, touch or Enter key. An
@@ -72,7 +72,7 @@ function channel(id: string, title: string) {
   </div>`
 }
 
-export function mountSound(video?: HTMLVideoElement) {
+export function mountSound(video?: HTMLVideoElement, contentReady?: Promise<void>) {
   if (!window.AudioContext) return
   if (video) {
     recording = video
@@ -142,12 +142,32 @@ export function mountSound(video?: HTMLVideoElement) {
     power.setAttribute('aria-label', power.title)
     for (const update of channels) update()
   }
-  function apply() {
+  // A new visit gives the first frame (or first PDF page) a head start.
+  // Gestures and a track handed off from another page never wait for it.
+  let painted = false
+  function afterPaint() {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      painted = true
+      if (document.hidden || levels.muted) return
+      if (waiting) prepareEntrance(levels)
+      else engine?.load(levels)
+    }))
+  }
+  if (contentReady) void contentReady.then(afterPaint, afterPaint)
+  else if (document.readyState === 'complete') afterPaint()
+  else window.addEventListener('load', afterPaint, {once:true})
+
+  function apply(initial = false) {
     if (levels.muted || !(levels.music || levels.effects)) {
       opening = false
       engine?.pause()
-    } else if(waiting) prepareEntrance(levels)
-    else activate()
+    } else if(waiting) {
+      if (painted && !document.hidden) prepareEntrance(levels)
+    } else {
+      // Check autoplay permission at startup. A background download must
+      // never change when the browser first checks for a user gesture.
+      activate(false, initial && pendingPosition === undefined)
+    }
     refresh()
   }
   function save() {
@@ -250,7 +270,7 @@ export function mountSound(video?: HTMLVideoElement) {
     } catch { /* Stay usable without storage. */ }
     engine?.pause()
   })
-  function restore() {
+  function restore(initial = false) {
     levels = readLevels()
     try {
       const cursor = JSON.parse(sessionStorage.getItem(cursorKey) || 'null')
@@ -259,7 +279,7 @@ export function mountSound(video?: HTMLVideoElement) {
         pendingPosition = cursor.at
       }
     } catch { /* A new gesture can always start audio. */ }
-    apply()
+    apply(initial)
   }
   // A new document can be interactive long before its images finish loading.
   // Only restored back/forward-cache documents need a second setup here.
@@ -275,5 +295,5 @@ export function mountSound(video?: HTMLVideoElement) {
     levels = readLevels()
     apply()
   })
-  restore()
+  restore(true)
 }

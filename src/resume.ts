@@ -4,10 +4,6 @@ import { mountHeader } from './header'
 import { mountResumeCarousel } from './resume-carousel'
 import type { PDFDocumentProxy, RenderTask } from 'pdfjs-dist'
 
-mountHeader('resume')
-
-mountResumeCarousel()
-
 const viewport = document.querySelector<HTMLElement>('#pdf-page')!
 const reader = document.querySelector<HTMLElement>('.resume-viewer')!
 const notice = document.querySelector<HTMLElement>('.resume-notice')!
@@ -128,14 +124,18 @@ async function loadResume() {
   viewport.setAttribute('aria-busy', 'true')
   message.textContent = '正在加载简历…'
   try {
-    const response = await fetch(download.href)
+    // Start the reader in parallel with the document and give the actual
+    // résumé priority over decorative images, especially on phone connections.
+    const [response, pdfjs] = await Promise.all([
+      fetch(download.href, { priority:'high' }), import('pdfjs-dist')
+    ])
     if (!response.ok || response.headers.get('content-type')?.includes('text/html')) {
       download.hidden = original.hidden = true
       unavailable()
       return
     }
     download.hidden = original.hidden = false
-    const [data, pdfjs] = await Promise.all([response.arrayBuffer(), import('pdfjs-dist')])
+    const data = await response.arrayBuffer()
     if (import.meta.env.MODE === 'portable') {
       const { default: InlineWorker } = await import('pdfjs-dist/build/pdf.worker.min.mjs?worker&inline')
       pdfjs.GlobalWorkerOptions.workerPort ??= new InlineWorker()
@@ -189,4 +189,7 @@ viewport.addEventListener('keydown', event => {
 })
 viewport.addEventListener('scroll', updatePosition, { passive:true })
 new ResizeObserver(() => void renderPage()).observe(viewport)
-void loadResume()
+// Mount all controls now. On a direct visit, reserve the initial bandwidth
+// for the first PDF page (or the fallback notice if it cannot be rendered).
+mountHeader('resume', loadResume())
+mountResumeCarousel()

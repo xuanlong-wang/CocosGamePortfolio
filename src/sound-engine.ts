@@ -8,8 +8,8 @@ const cues = ['nav', 'glass', 'orbit', 'filter', 'open', 'close', 'cards', 'arro
 export type Cue = typeof cues[number]
 export interface Levels { muted: boolean, music: number, effects: number }
 
-async function loadBytes(url: string) {
-  const response = await fetch(url)
+async function loadBytes(url: string, priority: RequestPriority) {
+  const response = await fetch(url, { priority })
   if (!response.ok) throw new Error('Audio unavailable')
   return response.arrayBuffer()
 }
@@ -17,10 +17,10 @@ async function loadBytes(url: string) {
 // Decode the entrance assets without opening an output device. The same
 // promises are used by the live context, even on a very fast first click.
 const buffers = new Map<string, Promise<AudioBuffer>>()
-function decode(url:string, decoder:BaseAudioContext) {
+function decode(url:string, decoder:BaseAudioContext, priority:RequestPriority = 'auto') {
   const cached=buffers.get(url)
   if (cached) return cached
-  const task=loadBytes(url).then(data=>decoder.decodeAudioData(data))
+  const task=loadBytes(url, priority).then(data=>decoder.decodeAudioData(data))
   buffers.set(url, task)
   task.catch(()=>buffers.delete(url))
   return task
@@ -31,8 +31,8 @@ export function prepareEntrance(levels: Levels) {
   if ((!levels.effects || buffers.has(effectsUrl)) && (!levels.music || buffers.has(musicUrl))) return
   try {
     const decoder=new OfflineAudioContext(2, 128, 48000)
-    if (levels.effects) void decode(effectsUrl,decoder)
-    if (levels.music) void decode(musicUrl,decoder)
+    if (levels.effects) void decode(effectsUrl,decoder,'low')
+    if (levels.music) void decode(musicUrl,decoder,'low')
   } catch { /* A live context can still load both files on entry. */ }
 }
 
@@ -96,7 +96,7 @@ export class SoundEngine {
 
   // Try on entry, then synchronously retry inside a trusted gesture if the
   // browser keeps this context suspended. Never wait on downloads to resume.
-  enable(levels: Levels, forAction: boolean) {
+  enable(levels: Levels, forAction: boolean, deferLoad = false) {
     clearTimeout(this.suspendTimer)
     this.active = true
     if (this.ctx.state !== 'running') void this.ctx.resume().catch(this.update)
@@ -107,7 +107,7 @@ export class SoundEngine {
     if (!this.effectsEnabled) this.requested = undefined
     this.music.gain.setTargetAtTime(this.musicLevel, now, .045)
     this.effects.gain.setTargetAtTime(.86 * levels.effects / 70, now, .012)
-    this.load(levels)
+    if (!deferLoad) this.load(levels)
     this.startReadyAudio()
   }
 
@@ -122,7 +122,10 @@ export class SoundEngine {
     }
     if (levels.music && !this.track && !this.loadingMusic) {
       this.loadingMusic = true
-      decode(musicUrl,this.ctx).then(buffer => {
+      // A deep link can autoplay without input. Give that transfer less
+      // priority than the game hero or the actual PDF on a fresh visit.
+      const priority = navigator.userActivation?.isActive ? 'auto' : 'low'
+      decode(musicUrl,this.ctx,priority).then(buffer => {
         if (buffer.duration < loopLength) throw new Error('Incomplete loop')
         this.track = buffer
         this.startReadyAudio()

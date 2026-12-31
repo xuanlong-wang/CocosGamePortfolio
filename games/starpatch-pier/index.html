@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#052b75">
   <meta name="description" content="Starpatch Pier 是一款 iOS 原生益智消除游戏。消除星星，发射星弹，抵御蟹王。在线试玩、观看首关实录，了解 30 关灯塔防守和拼块挑战。">
   <title>Starpatch Pier · 消除星星，守住灯塔</title>
-  <link rel="icon" href="/images/starpatch-pier/icon.png">
+  <link rel="icon" href="/images/starpatch-pier/favicon.png" type="image/png">
   <link rel="stylesheet" href="../../src/starpatch-pier.css">
   <script type="module" src="../../src/starpatch-pier.ts"></script>
 </head>
@@ -46,13 +46,13 @@
     <section id="play" class="play wrap" aria-labelledby="play-title">
       <h2 class="stars" id="play-title">灯塔保卫战</h2>
       <ol class="steps">
-        <li><img loading="lazy" src="/images/starpatch-pier/bridge.webp" width="398" height="398" alt="">
+        <li><img data-src="../../images/starpatch-pier/bridge.webp" width="398" height="398" alt="">
           <div><h3>点亮同色星星</h3>
           <p>点选两颗以上相邻的同色星星，预览分数，再点一次开炮。两组同色星之间只隔一颗杂色星时，可以用星桥把它们连起来。</p></div></li>
-        <li><img loading="lazy" src="/images/starpatch-pier/tower.webp" width="412" height="412" alt="">
+        <li><img data-src="../../images/starpatch-pier/tower.webp" width="412" height="412" alt="">
           <div><h3>改装灯塔大炮</h3>
           <p>每颗星变成一发炮弹，让敌人晚半秒抵达。一次消除至少六颗，且还有下一组可消，就能选择强化火力或冻结敌人。</p></div></li>
-        <li><img loading="lazy" src="/images/starpatch-pier/king.webp" width="432" height="432" alt="">
+        <li><img data-src="../../images/starpatch-pier/king.webp" width="432" height="432" alt="">
           <div><h3>拦住蟹王</h3>
           <p>每五关，蟹王就会出现。它只需 24 秒就能撞到灯塔。赶在第二次撞击前清空棋盘并达到目标分数，点亮下一盏灯。</p></div></li>
       </ol>
@@ -65,25 +65,25 @@
         <button aria-pressed="false" aria-controls="posters">宣传海报</button>
       </div>
       <div id="screens" class="shots wrap">
-        <a class="photo" href="../../images/starpatch-pier/volley.webp"><img loading="lazy" width="426" height="926" src="/images/starpatch-pier/volley-small.webp" alt="第一关七颗黄星化成星弹，飞向河豚"><span>七星齐射</span></a>
-        <a class="photo" href="../../images/starpatch-pier/upgrade.webp"><img loading="lazy" width="426" height="926" src="/images/starpatch-pier/upgrade-small.webp" alt="三连块可以放进金色横排或蓝色竖列"><span>改装炮塔</span></a>
-        <a class="photo" href="../../images/starpatch-pier/freeze.webp"><img loading="lazy" width="426" height="926" src="/images/starpatch-pier/freeze-small.webp" alt="冻结中的蟹王停在灯塔对面"><span>冰封蟹王</span></a>
-        <a class="photo" href="../../images/starpatch-pier/blocks.webp"><img loading="lazy" width="426" height="926" src="/images/starpatch-pier/blocks-small.webp" alt="九乘九棋盘下方放着三块待选拼块"><span>拼块挑战</span></a>
-        <a class="photo" href="../../images/starpatch-pier/chapter.webp"><img loading="lazy" width="426" height="926" src="/images/starpatch-pier/chapter-small.webp" alt="木栈道连接第一章的五座灯塔"><span>码头地图</span></a>
+        <a class="photo" href="../../images/starpatch-pier/volley.webp"><img width="426" height="926" data-src="../../images/starpatch-pier/volley-small.webp" alt="第一关七颗黄星化成星弹，飞向河豚"><span>七星齐射</span></a>
+        <a class="photo" href="../../images/starpatch-pier/upgrade.webp"><img width="426" height="926" data-src="../../images/starpatch-pier/upgrade-small.webp" alt="三连块可以放进金色横排或蓝色竖列"><span>改装炮塔</span></a>
+        <a class="photo" href="../../images/starpatch-pier/freeze.webp"><img width="426" height="926" data-src="../../images/starpatch-pier/freeze-small.webp" alt="冻结中的蟹王停在灯塔对面"><span>冰封蟹王</span></a>
+        <a class="photo" href="../../images/starpatch-pier/blocks.webp"><img width="426" height="926" data-src="../../images/starpatch-pier/blocks-small.webp" alt="九乘九棋盘下方放着三块待选拼块"><span>拼块挑战</span></a>
+        <a class="photo" href="../../images/starpatch-pier/chapter.webp"><img width="426" height="926" data-src="../../images/starpatch-pier/chapter-small.webp" alt="木栈道连接第一章的五座灯塔"><span>码头地图</span></a>
       </div>
       <div id="posters" class="shots wrap" hidden>
-        <a class="photo" href="../../images/starpatch-pier/poster-1.webp"><img loading="lazy" width="426" height="926" src="/images/starpatch-pier/poster-1-small.webp" alt="海鹦抱着星块，炮塔向河豚开火"><span>消星开炮</span></a>
-        <a class="photo" href="../../images/starpatch-pier/poster-2.webp"><img loading="lazy" width="426" height="926" src="/images/starpatch-pier/poster-2-small.webp" alt="冻结蟹王主题海报"><span>冻结蟹王</span></a>
-        <a class="photo" href="../../images/starpatch-pier/poster-3.webp"><img loading="lazy" width="426" height="926" src="/images/starpatch-pier/poster-3-small.webp" alt="炮塔改装主题海报"><span>火力强化</span></a>
-        <a class="photo" href="../../images/starpatch-pier/poster-4.webp"><img loading="lazy" width="426" height="926" src="/images/starpatch-pier/poster-4-small.webp" alt="摆放方块填满整行的拼块挑战海报"><span>拼块消行</span></a>
-        <a class="photo" href="../../images/starpatch-pier/poster-5.webp"><img loading="lazy" width="426" height="926" src="/images/starpatch-pier/poster-5-small.webp" alt="三十关码头冒险海报"><span>点亮灯塔</span></a>
+        <a class="photo" href="../../images/starpatch-pier/poster-1.webp"><img width="426" height="926" data-src="../../images/starpatch-pier/poster-1-small.webp" alt="海鹦抱着星块，炮塔向河豚开火"><span>消星开炮</span></a>
+        <a class="photo" href="../../images/starpatch-pier/poster-2.webp"><img width="426" height="926" data-src="../../images/starpatch-pier/poster-2-small.webp" alt="冻结蟹王主题海报"><span>冻结蟹王</span></a>
+        <a class="photo" href="../../images/starpatch-pier/poster-3.webp"><img width="426" height="926" data-src="../../images/starpatch-pier/poster-3-small.webp" alt="炮塔改装主题海报"><span>火力强化</span></a>
+        <a class="photo" href="../../images/starpatch-pier/poster-4.webp"><img width="426" height="926" data-src="../../images/starpatch-pier/poster-4-small.webp" alt="摆放方块填满整行的拼块挑战海报"><span>拼块消行</span></a>
+        <a class="photo" href="../../images/starpatch-pier/poster-5.webp"><img width="426" height="926" data-src="../../images/starpatch-pier/poster-5-small.webp" alt="三十关码头冒险海报"><span>点亮灯塔</span></a>
       </div>
       <div class="surf" aria-hidden="true"></div>
     </section>
     <section id="development" class="development wrap" aria-labelledby="tech-title">
       <div class="helper">
         <h2 id="tech-title">七颗星，七发炮弹</h2>
-        <img loading="lazy" src="/images/starpatch-pier/guide.webp" width="526" height="526" alt="">
+        <img data-src="../../images/starpatch-pier/guide.webp" width="526" height="526" alt="">
       </div>
       <div class="dev-copy">
         <h3>一次消除，如何同时算分和击退？</h3>
@@ -109,7 +109,7 @@
     </section>
   </main>
   <footer><div class="wrap">
-    <a class="brand" href="#top"><img src="/images/starpatch-pier/icon.png" alt="" width="42" height="42">Starpatch Pier</a>
+    <a class="brand" href="#top"><img src="/images/starpatch-pier/favicon.png" alt="" width="42" height="42">Starpatch Pier</a>
     <button data-dialog="privacy">iOS 隐私政策</button>
     <a href="../../#works">返回作品集</a>
     <a href="#top">回到顶部 ↑</a>

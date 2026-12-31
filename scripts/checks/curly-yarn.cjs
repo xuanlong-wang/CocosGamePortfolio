@@ -144,8 +144,12 @@ async function check(browser,width,height) {
     assert.equal(await at('[data-game]').count(),18)
     assert.equal(await href('[data-game="curly-yarn"]'),site)
     assert.equal(await href('[data-game="playable-curly-yarn"]'),site+'#try')
-    await picture('[data-game="curly-yarn"] img','/curly-yarn/valley.webp')
-    await picture('[data-game="playable-curly-yarn"] img','/playable-curly-yarn/wide.jpg')
+    await at('.resume-games').scrollIntoViewIfNeeded()
+    for (const id of ['curly-yarn', 'playable-curly-yarn']) {
+      const img = '[data-game="'+id+'"] img'
+      for (let step=0; step<18 && !await at(img).getAttribute('src'); step++) await click('#games-next')
+      await picture(img,'/'+id+'/card.webp')
+    }
     assert.deepEqual(errors,[])
     console.log('PASS',width,target,'Curly Yarn: both cards, filters, listings, 8 scenes, 6 levels, 5 posters, film, captions, ad, return and résumé')
   } finally {

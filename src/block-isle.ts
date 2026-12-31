@@ -1,6 +1,8 @@
 import { blockIsle } from './projects'
+import { lazyPictures, loadPicture, whenNear } from './nearby'
 import { mountSound, playCue } from './sound'
 
+lazyPictures()
 mountSound()
 
 const get = <T extends HTMLElement = HTMLElement>(selector: string) =>
@@ -89,8 +91,8 @@ function loadAlbum(album: number) {
     link.className = 'photo'
     link.setAttribute('aria-label', '放大查看' + title)
     link.href = '../../images/block-isle/' + filename
-    thumb.loading = 'lazy'
-    thumb.src = link.href
+    thumb.decoding = 'async'
+    thumb.dataset.src = link.href.replace(/\.(?:png|webp)$/, '-small.webp')
     thumb.alt = title
     thumb.width = album === 0 ? 1080 : 1206
     thumb.height = album === 0 ? 1920 : 2622
@@ -104,6 +106,9 @@ function loadAlbum(album: number) {
     return link
   })
   photos.replaceChildren(...entries)
+  whenNear(photos, () => {
+    photos.querySelectorAll<HTMLImageElement>('img[data-src]').forEach(loadPicture)
+  })
   photos.scrollLeft = 0
   showPosition()
 }
